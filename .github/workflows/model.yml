@@ -1,0 +1,36 @@
+name: Plant identifier model
+# Brings the on-phone plant identifier (Iris 9 by Bruno Paiva, CC BY 4.0) into the app's assets and commits it, so
+# every build (and F-Droid) uses the same files. Runs when this file changes, or by hand.
+# Source: https://huggingface.co/brunopaiva15/iris  (plants.tflite, labels.txt, model.json)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/model.yml']
+permissions:
+  contents: write
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download the model
+        run: |
+          set -e
+          dir=app/src/main/assets/iris
+          mkdir -p "$dir"
+          base=https://huggingface.co/brunopaiva15/iris/resolve/main
+          for f in plants.tflite labels.txt model.json; do
+            curl -fsSL --retry 3 -o "$dir/$f" "$base/$f"
+          done
+          ls -la "$dir"
+          sha256sum "$dir"/* | tee "$dir/SHA256SUMS"
+          head -c 600 "$dir/model.json"; echo
+          head -5 "$dir/labels.txt"; wc -l "$dir/labels.txt"
+      - name: Commit it
+        run: |
+          git config user.name "Declan Plenty"
+          git config user.email "support@plentysoftware.org"
+          git add app/src/main/assets/iris
+          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+          git commit -m "Plant identifier model (Iris 9, CC BY 4.0) in the app's assets"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
