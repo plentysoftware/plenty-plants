@@ -1,9 +1,9 @@
 # build: success
 
-- commit: e8b6e37944a3824bacdbead4163001660d82abe4
+- commit: 6b93d2ecc0fbe1864562b1df0f946231cc09141c
 - ref: dev
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47457990771
-- time: 2026-12-05T01:06:16Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47462257353
+- time: 2026-12-05T01:37:57Z
 
 ## Errors
 ```
@@ -100,8 +100,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugKotlin
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796432667250.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796434526623.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 52s
+BUILD SUCCESSFUL in 2m 31s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
