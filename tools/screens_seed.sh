@@ -4,6 +4,8 @@
 # Run by plenty-apps' screens.py after first open, with adb on hand and PLENTY_PKG set.
 set -euo pipefail
 PKG="${PLENTY_PKG:?}"
+# a release build can't be written to from adb: nothing to add (the check runs with the app as a new person sees it)
+if ! adb shell run-as "$PKG" true >/dev/null 2>&1; then echo "not a debug build: no test data"; exit 0; fi
 adb shell am force-stop "$PKG"
 python3 - > /tmp/plants-seed.json <<'PY'
 import json, time, uuid
