@@ -31,10 +31,20 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-What Plenty Plants fetches from the internet, and only when you ask: the recipe page at a link you give it (or
-share to it), and that recipe's photo. Nothing else, and nothing about you is sent. Scanned pages and PDFs are read
-by Tesseract on the phone itself: the pictures never leave it, except to your own Plenty Connect server if you keep
-the recipe there. Cooking timers stay on the phone and never sync.
+What Plenty Plants sends over the internet, and only for the sources you leave switched on (Settings, Sources and
+AI, where each one can be turned off):
+
+- **Identify**: your photos go to Pl@ntNet (with your own key), or a service or server you add. The built-in
+  identifier works on the phone and sends nothing.
+- **Diagnose**: close-up photos go to Pl@ntNet's disease service (with your key) or a service you add. The plant
+  checker works on the phone and sends nothing.
+- **Weather**: each home's position (the town you picked, not your phone's location) goes to Open-Meteo, or your own
+  Open-Meteo server. Your phone's location is never used.
+- **Plant info**: the plant's name goes to Wikipedia and GBIF when you open it.
+- **AI write-ups** (off to start with): the diagnosis facts and one photo go to the AI you set up, only when you run
+  Diagnose with it on. Your key stays on the phone.
+
+Keys and addresses you add are kept on the phone only: never in a settings file, an export or on the server.
 
 ## Reporting a problem
 
