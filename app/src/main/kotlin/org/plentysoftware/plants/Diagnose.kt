@@ -107,8 +107,8 @@ object Diagnose {
 
         // too much water, root rot
         run {
-            val n = score("mushy" in s to 3, "smell" in s to 3, "yellow" in s to 2, "droop" in s to 1, "black_spots" in s to 1,
-                "gnats" in s to 1, waterMore to 2, (a.drains == "no") to 2)
+            val n = score(("mushy" in s) to 3, ("smell" in s) to 3, ("yellow" in s) to 2, ("droop" in s) to 1, ("black_spots" in s) to 1,
+                ("gnats" in s) to 1, waterMore to 2, (a.drains == "no") to 2)
             val serious = "mushy" in s || "smell" in s
             verdict(n)?.let {
                 out.add(Cause("overwater", c.getString(R.string.pl_cause_overwater), it,
@@ -122,7 +122,7 @@ object Diagnose {
         }
         // too little water
         run {
-            val n = score("droop" in s to 2, "crispy" in s to 2, "curl" in s to 1, "brown_tips" in s to 1, "leaf_drop" in s to 1,
+            val n = score(("droop" in s) to 2, ("crispy" in s) to 2, ("curl" in s) to 1, ("brown_tips" in s) to 1, ("leaf_drop" in s) to 1,
                 waterLess to 2, (hot && a.outdoors) to 1, ("holiday" in a.changes) to 2)
             verdict(n)?.let {
                 out.add(Cause("underwater", c.getString(R.string.pl_cause_underwater), it,
@@ -134,7 +134,7 @@ object Diagnose {
         // heat and sun
         run {
             val tooBright = here != null && here.ordinal > need.ordinal
-            val n = score("curl" in s to 2, "crispy" in s to 1, "droop" in s to 1, "pale" in s to 1, hot to 2, (a.outdoors && tooBright) to 2, (tooBright && !a.outdoors) to 1)
+            val n = score(("curl" in s) to 2, ("crispy" in s) to 1, ("droop" in s) to 1, ("pale" in s) to 1, hot to 2, (a.outdoors && tooBright) to 2, (tooBright && !a.outdoors) to 1)
             verdict(n)?.let {
                 out.add(Cause("heat", c.getString(R.string.pl_cause_heat), it,
                     why(hot to c.getString(R.string.pl_why_hot, weather?.recentMax?.toInt() ?: 0), tooBright to c.getString(R.string.pl_why_too_bright),
@@ -145,7 +145,7 @@ object Diagnose {
         // not enough light
         run {
             val tooDark = here != null && here.ordinal < need.ordinal
-            val n = score("leggy" in s to 3, "pale" in s to 1, "slow" in s to 1, "leaf_drop" in s to 1, tooDark to 2)
+            val n = score(("leggy" in s) to 3, ("pale" in s) to 1, ("slow" in s) to 1, ("leaf_drop" in s) to 1, tooDark to 2)
             verdict(n)?.let {
                 out.add(Cause("lowlight", c.getString(R.string.pl_cause_lowlight), it,
                     why(tooDark to c.getString(R.string.pl_why_too_dark), ("leggy" in s) to c.getString(R.string.pl_why_leggy)).ifEmpty { c.getString(R.string.pl_why_lowlight) },
@@ -154,7 +154,7 @@ object Diagnose {
         }
         // cold
         run {
-            val n = score(cold to 3, "black_spots" in s to 1, "droop" in s to 1, "leaf_drop" in s to 1, "mushy" in s to 1)
+            val n = score(cold to 3, ("black_spots" in s) to 1, ("droop" in s) to 1, ("leaf_drop" in s) to 1, ("mushy" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("cold", c.getString(R.string.pl_cause_cold), it, c.getString(R.string.pl_why_cold),
                     listOf(c.getString(R.string.pl_fix_warm), c.getString(R.string.pl_fix_less_water_cold), c.getString(R.string.pl_fix_wait_cut))))
@@ -163,7 +163,7 @@ object Diagnose {
         // dry air
         run {
             val misty = (e?.mist ?: 0) > 0
-            val n = score("brown_tips" in s to 2, "crispy" in s to 1, misty to 1, (!a.outdoors && "curl" in s) to 1)
+            val n = score(("brown_tips" in s) to 2, ("crispy" in s) to 1, misty to 1, (!a.outdoors && "curl" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("dryair", c.getString(R.string.pl_cause_dryair), it,
                     if (misty) c.getString(R.string.pl_why_dryair_kind, e?.name ?: name) else c.getString(R.string.pl_why_dryair),
@@ -172,7 +172,7 @@ object Diagnose {
         }
         // hungry
         run {
-            val n = score("pale" in s to 2, "yellow" in s to 1, "slow" in s to 1, noFeed to 1, ("yellow_lower" in s) to 1)
+            val n = score(("pale" in s) to 2, ("yellow" in s) to 1, ("slow" in s) to 1, noFeed to 1, ("yellow_lower" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("hungry", c.getString(R.string.pl_cause_hungry), it,
                     if (noFeed) c.getString(R.string.pl_why_no_feed) else c.getString(R.string.pl_why_hungry),
@@ -181,7 +181,7 @@ object Diagnose {
         }
         // too much fertiliser
         run {
-            val n = score("fertilised" in a.changes to 3, "brown_tips" in s to 1, "crispy" in s to 1, "droop" in s to 1)
+            val n = score(("fertilised" in a.changes) to 3, ("brown_tips" in s) to 1, ("crispy" in s) to 1, ("droop" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("burn", c.getString(R.string.pl_cause_burn), it, c.getString(R.string.pl_why_burn),
                     listOf(c.getString(R.string.pl_fix_flush), c.getString(R.string.pl_fix_pause_feed))))
@@ -190,7 +190,7 @@ object Diagnose {
         // moved, repotted
         run {
             val moved = "moved" in a.changes || "repotted" in a.changes || "new_home" in a.changes
-            val n = score(moved to 3, "leaf_drop" in s to 2, "droop" in s to 1, "yellow" in s to 1)
+            val n = score(moved to 3, ("leaf_drop" in s) to 2, ("droop" in s) to 1, ("yellow" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("shock", c.getString(R.string.pl_cause_shock), it, c.getString(R.string.pl_why_shock),
                     listOf(c.getString(R.string.pl_fix_leave_be), c.getString(R.string.pl_fix_no_feed_month))))
@@ -198,7 +198,7 @@ object Diagnose {
         }
         // sap suckers: mealybug, scale, aphids
         run {
-            val n = score("sticky" in s to 3, "white_fluff" in s to 3, "bugs" in s to 2, "bumps" in s to 1, "curl" in s to 1)
+            val n = score(("sticky" in s) to 3, ("white_fluff" in s) to 3, ("bugs" in s) to 2, ("bumps" in s) to 1, ("curl" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("sapsuckers", c.getString(R.string.pl_cause_sapsuckers), it,
                     why(("white_fluff" in s) to c.getString(R.string.pl_why_fluff), ("sticky" in s) to c.getString(R.string.pl_why_sticky)).ifEmpty { c.getString(R.string.pl_why_bugs) },
@@ -208,7 +208,7 @@ object Diagnose {
         }
         // spider mites
         run {
-            val n = score("webbing" in s to 4, "pale" in s to 1, "crispy" in s to 1, (hot && !a.outdoors) to 1)
+            val n = score(("webbing" in s) to 4, ("pale" in s) to 1, ("crispy" in s) to 1, (hot && !a.outdoors) to 1)
             verdict(n)?.let {
                 out.add(Cause("mites", c.getString(R.string.pl_cause_mites), it, c.getString(R.string.pl_why_mites),
                     listOf(c.getString(R.string.pl_fix_isolate), c.getString(R.string.pl_fix_shower), c.getString(R.string.pl_fix_humidity_mites)),
@@ -217,7 +217,7 @@ object Diagnose {
         }
         // fungus gnats
         run {
-            val n = score("gnats" in s to 4, waterMore to 1)
+            val n = score(("gnats" in s) to 4, waterMore to 1)
             verdict(n)?.let {
                 out.add(Cause("gnats", c.getString(R.string.pl_cause_gnats), it, c.getString(R.string.pl_why_gnats),
                     listOf(c.getString(R.string.pl_fix_dry_top), c.getString(R.string.pl_fix_sticky_traps), c.getString(R.string.pl_fix_bottom_water))))
@@ -226,7 +226,7 @@ object Diagnose {
         // leaf spots
         run {
             val wet = (weather?.days?.sumOf { it.rain } ?: 0.0) > 20
-            val n = score("brown_spots" in s to 3, "black_spots" in s to 2, (wet && a.outdoors) to 1, "yellow" in s to 1)
+            val n = score(("brown_spots" in s) to 3, ("black_spots" in s) to 2, (wet && a.outdoors) to 1, ("yellow" in s) to 1)
             verdict(n)?.let {
                 out.add(Cause("leafspot", c.getString(R.string.pl_cause_leafspot), it,
                     if (wet && a.outdoors) c.getString(R.string.pl_why_leafspot_wet) else c.getString(R.string.pl_why_leafspot),
@@ -242,7 +242,7 @@ object Diagnose {
             c.getString(R.string.pl_why_chewers), listOf(c.getString(R.string.pl_fix_night_check), c.getString(R.string.pl_fix_pick_off)), c.getString(R.string.pl_fix_btk_if)))
         // root bound
         run {
-            val n = score("roots_out" in s to 3, "slow" in s to 1, "droop" in s to 1, waterMore.not() to 0)
+            val n = score(("roots_out" in s) to 3, ("slow" in s) to 1, ("droop" in s) to 1, waterMore.not() to 0)
             verdict(n)?.let {
                 out.add(Cause("rootbound", c.getString(R.string.pl_cause_rootbound), it, c.getString(R.string.pl_why_rootbound),
                     listOf(c.getString(R.string.pl_fix_repot_up), c.getString(R.string.pl_fix_tease_roots))))

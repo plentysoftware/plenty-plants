@@ -107,7 +107,7 @@ class HomesActivity : PlantsBaseActivity() {
             PlentyChoice(getString(R.string.pl_rename), h.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_home_name_hint), h.name) { n -> ensureBackgroundThread { store.saveHome(h.copy(name = n)); PlantsSync.soon(this) } }
             },
-            PlentyChoice(getString(R.string.pl_set_place), h.place.ifEmpty { getString(R.string.pl_set_place_info) }) { findPlace(this, h.place) { place -> savePlace(h, place) } },
+            PlentyChoice(getString(R.string.pl_set_place), h.place.ifEmpty { getString(R.string.pl_set_place_info) }) { findPlace(this, h.place) { place -> if (place != null) savePlace(h, place) } },
             PlentyChoice(getString(R.string.pl_climate), Bits.climateName(this, h.climate)) {
                 PlentyDialogs.choose(this, getString(R.string.pl_climate), getString(R.string.pl_climate_info), Climate.entries.map { cl ->
                     PlentyChoice(Bits.climateName(this, cl.key), climateInfo(cl)) { ensureBackgroundThread { store.saveHome(h.copy(climate = cl.key)); PlantsSync.soon(this) } }
