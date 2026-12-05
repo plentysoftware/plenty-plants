@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "checked": "2026-12",
+ "more": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/land-management/health-pests-weeds-diseases/weeds-diseases/invasive-plants/restricted",
+ "weeds": [
+  {
+   "key": "lantana",
+   "name": "Lantana",
+   "sci": "Lantana camara",
+   "match": [
+    "lantana"
+   ],
+   "status": "restricted",
+   "look": "Shrub or scrambler with prickly square stems, rough leaves that smell when crushed, and posies of small flowers in pink, yellow, orange or red.",
+   "why": "Forms thick thickets in bush and paddocks; poisonous to cattle and other stock.",
+   "remove": "Pull small plants by hand (wear gloves). Cut bigger ones low and dig out the crown. Bag berries; don't compost them."
+  },
+  {
+   "key": "mother-of-millions",
+   "name": "Mother of millions",
+   "sci": "Bryophyllum delagoense",
+   "match": [
+    "bryophyllum",
+    "kalanchoe delagoensis",
+    "kalanchoe daigremontiana",
+    "bryophyllum daigremontianum",
+    "kalanchoe x houghtonii",
+    "bryophyllum x houghtonii"
+   ],
+   "status": "restricted",
+   "look": "Succulent with grey-green tube or boat-shaped leaves edged with tiny plantlets; orange-red bell flowers in winter.",
+   "why": "Every leaf tip drops new plants; poisonous to stock, dogs and cats.",
+   "remove": "Pull up whole plants, bag them and let them rot in the sun or put them in the general waste bin. Don't compost. Check the spot again for months."
+  },
+  {
+   "key": "singapore-daisy",
+   "name": "Singapore daisy",
+   "sci": "Sphagneticola trilobata",
+   "match": [
+    "sphagneticola trilobata",
+    "wedelia trilobata"
+   ],
+   "status": "restricted",
+   "look": "Creeping groundcover with glossy three-lobed leaves and small yellow daisy flowers.",
+   "why": "Smothers gardens, creek banks and bush; grows from any piece of stem.",
+   "remove": "Rake or pull up every runner, bag it and put it in the general waste. Pieces left behind regrow."
+  },
+  {
+   "key": "rubber-vine",
+   "name": "Rubber vine",
+   "sci": "Cryptostegia grandiflora",
+   "match": [
+    "cryptostegia"
+   ],
+   "status": "restricted",
+   "look": "Woody vine or shrub with glossy dark leaves, milky sap and pinkish-purple trumpet flowers; pods in pairs.",
+   "why": "Strangles river trees across north Queensland; the sap is poisonous.",
+   "remove": "Wear gloves and eye protection (the sap irritates). Pull seedlings; call your council about bigger plants."
+  },
+  {
+   "key": "parthenium",
+   "name": "Parthenium",
+   "sci": "Parthenium hysterophorus",
+   "match": [
+    "parthenium"
+   ],
+   "status": "restricted",
+   "look": "Upright annual with deeply cut pale leaves and many tiny white flower heads.",
+   "why": "Causes dermatitis and asthma in people; spreads fast on disturbed ground.",
+   "remove": "Don't handle it bare-handed. Report infestations to your council; pull small ones with gloves before they flower."
+  },
+  {
+   "key": "cats-claw-creeper",
+   "name": "Cat's claw creeper",
+   "sci": "Dolichandra unguis-cati",
+   "match": [
+    "dolichandra unguis-cati",
+    "macfadyena unguis-cati"
+   ],
+   "status": "restricted",
+   "look": "Vine with pairs of leaflets and three-pronged claw tendrils; big yellow trumpet flowers in spring.",
+   "why": "Climbs and kills trees; grows from underground tubers.",
+   "remove": "Cut vines at the base and pull down; dig out tubers where you can. Repeat as it regrows."
+  },
+  {
+   "key": "madeira-vine",
+   "name": "Madeira vine",
+   "sci": "Anredera cordifolia",
+   "match": [
+    "anredera cordifolia"
+   ],
+   "status": "restricted",
+   "look": "Twining vine with fleshy heart-shaped leaves, cream flower spikes and knobbly aerial tubers along the stems.",
+   "why": "Every tuber grows a new plant; its weight pulls down trees.",
+   "remove": "Cut and bag vines without knocking off tubers. Collect fallen tubers; don't compost."
+  },
+  {
+   "key": "asparagus-fern",
+   "name": "Asparagus fern",
+   "sci": "Asparagus aethiopicus",
+   "match": [
+    "asparagus aethiopicus",
+    "asparagus africanus",
+    "asparagus plumosus",
+    "asparagus setaceus",
+    "asparagus densiflorus",
+    "asparagus scandens"
+   ],
+   "status": "restricted",
+   "look": "Fern-like plant (it isn't a fern) with needle or flat leaves, small spines on some, red or purple berries.",
+   "why": "Birds spread the berries into bush; it forms dense mats of tubers.",
+   "remove": "Dig out the whole crown and tubers; bag berries. Don't compost."
+  },
+  {
+   "key": "yellow-bells",
+   "name": "Yellow bells",
+   "sci": "Tecoma stans",
+   "match": [
+    "tecoma stans"
+   ],
+   "status": "restricted",
+   "look": "Shrub or small tree with saw-edged leaflets and bright yellow trumpet flowers; long thin seed pods.",
+   "why": "Seeds blow into bush and creeks and it forms thickets.",
+   "remove": "Pull seedlings; cut bigger plants and dig out the root. Sold for years as a garden plant."
+  },
+  {
+   "key": "chinese-celtis",
+   "name": "Chinese elm (Chinese celtis)",
+   "sci": "Celtis sinensis",
+   "match": [
+    "celtis sinensis"
+   ],
+   "status": "restricted",
+   "look": "Deciduous tree with glossy saw-edged leaves and small orange berries.",
+   "why": "Birds spread the berries along creeks, where it takes over.",
+   "remove": "Pull seedlings; ask an arborist or your council about grown trees."
+  },
+  {
+   "key": "camphor-laurel",
+   "name": "Camphor laurel",
+   "sci": "Cinnamomum camphora",
+   "match": [
+    "cinnamomum camphora"
+   ],
+   "status": "restricted",
+   "look": "Big tree with glossy leaves that smell of camphor when crushed, and small black berries.",
+   "why": "Takes over creeks and paddocks; the leaves and berries can harm waterways.",
+   "remove": "Pull seedlings. Grown trees: ask your council (removal rules vary)."
+  },
+  {
+   "key": "broad-leaved-pepper-tree",
+   "name": "Broad-leaved pepper tree",
+   "sci": "Schinus terebinthifolius",
+   "match": [
+    "schinus terebinthifolius",
+    "schinus terebinthifolia"
+   ],
+   "status": "restricted",
+   "look": "Shrub or small tree with leaflets that smell of pepper or turpentine, and bunches of bright red berries.",
+   "why": "Forms thickets in wetlands and bush; the sap can irritate skin.",
+   "remove": "Pull seedlings with gloves; cut and dig out bigger plants."
+  },
+  {
+   "key": "water-hyacinth",
+   "name": "Water hyacinth",
+   "sci": "Pontederia crassipes",
+   "match": [
+    "eichhornia crassipes",
+    "pontederia crassipes"
+   ],
+   "status": "restricted",
+   "look": "Floating water plant with glossy round leaves on swollen stalks and lilac flower spikes.",
+   "why": "Chokes ponds and waterways.",
+   "remove": "Never put it in a pond or waterway. Lift it out, let it dry and put it in the general waste."
+  },
+  {
+   "key": "salvinia",
+   "name": "Salvinia",
+   "sci": "Salvinia molesta",
+   "match": [
+    "salvinia"
+   ],
+   "status": "restricted",
+   "look": "Small floating fern with paired hairy leaves that fold up as it crowds.",
+   "why": "Covers dams and creeks in a thick mat.",
+   "remove": "Don't keep it in ponds or tanks. Scoop it out, dry it and put it in the general waste."
+  },
+  {
+   "key": "prickly-acacia",
+   "name": "Prickly acacia",
+   "sci": "Vachellia nilotica",
+   "match": [
+    "vachellia nilotica",
+    "acacia nilotica"
+   ],
+   "status": "restricted",
+   "look": "Thorny tree with fern-like leaves, yellow ball flowers and grey beaded pods.",
+   "why": "Turns grazing land into thorny scrub.",
+   "remove": "Call your council; small plants can be dug out."
+  },
+  {
+   "key": "bellyache-bush",
+   "name": "Bellyache bush",
+   "sci": "Jatropha gossypiifolia",
+   "match": [
+    "jatropha gossypiifolia"
+   ],
+   "status": "restricted",
+   "look": "Shrub with purple-bronze young leaves, sticky hairs and small red flowers.",
+   "why": "Poisonous to people and stock; forms dense thickets along creeks.",
+   "remove": "Wear gloves; pull small plants and bag the seed capsules."
+  },
+  {
+   "key": "pond-apple",
+   "name": "Pond apple",
+   "sci": "Annona glabra",
+   "match": [
+    "annona glabra"
+   ],
+   "status": "restricted",
+   "look": "Small tree with leathery leaves and big green apple-like fruit.",
+   "why": "Invades wetlands and mangroves in the north.",
+   "remove": "Report it to your council."
+  },
+  {
+   "key": "gamba-grass",
+   "name": "Gamba grass",
+   "sci": "Andropogon gayanus",
+   "match": [
+    "andropogon gayanus"
+   ],
+   "status": "restricted",
+   "look": "Very tall tussock grass (up to 4 m).",
+   "why": "Fuels hot, dangerous fires.",
+   "remove": "Report it to your council."
+  },
+  {
+   "key": "ochna",
+   "name": "Mickey Mouse plant (Ochna)",
+   "sci": "Ochna serrulata",
+   "match": [
+    "ochna serrulata"
+   ],
+   "status": "other",
+   "look": "Shrub with saw-edged leaves, yellow flowers and black berries on red 'ears'.",
+   "why": "Birds spread it into bush; roots are hard to pull.",
+   "remove": "Pull or dig seedlings early; lever out the whole crooked root."
+  },
+  {
+   "key": "easter-cassia",
+   "name": "Easter cassia",
+   "sci": "Senna pendula",
+   "match": [
+    "senna pendula",
+    "cassia coluteoides"
+   ],
+   "status": "other",
+   "look": "Shrub with leaflets in pairs and masses of yellow flowers around Easter.",
+   "why": "Spreads into bush and creeks.",
+   "remove": "Cut and dig out; pull seedlings."
+  },
+  {
+   "key": "wandering-trad",
+   "name": "Wandering trad",
+   "sci": "Tradescantia fluminensis",
+   "match": [
+    "tradescantia fluminensis"
+   ],
+   "status": "other",
+   "look": "Creeping groundcover with soft glossy leaves and small white three-petalled flowers.",
+   "why": "Smothers forest floors; can irritate dogs' skin.",
+   "remove": "Rake up every piece and bag it; pieces regrow."
+  },
+  {
+   "key": "zebrina",
+   "name": "Zebrina (silver inch plant)",
+   "sci": "Tradescantia zebrina",
+   "match": [
+    "tradescantia zebrina"
+   ],
+   "status": "other",
+   "look": "Trailing plant with purple and silver striped leaves.",
+   "why": "Spreads into gardens and bush from dumped cuttings.",
+   "remove": "Keep it in pots; bag cuttings rather than dumping them."
+  },
+  {
+   "key": "glory-lily",
+   "name": "Glory lily",
+   "sci": "Gloriosa superba",
+   "match": [
+    "gloriosa superba"
+   ],
+   "status": "other",
+   "look": "Climbing lily with wavy red-and-yellow flowers and tendrils at the leaf tips.",
+   "why": "Spreads in coastal dunes; every part is very poisonous.",
+   "remove": "Wear gloves; dig out tubers carefully and bag them."
+  },
+  {
+   "key": "coral-berry",
+   "name": "Coral berry",
+   "sci": "Rivina humilis",
+   "match": [
+    "rivina humilis"
+   ],
+   "status": "other",
+   "look": "Small shrub with soft leaves and spikes of shiny red berries.",
+   "why": "Shade-loving; spreads under trees in bush.",
+   "remove": "Pull by hand; bag berries."
+  },
+  {
+   "key": "leucaena",
+   "name": "Leucaena",
+   "sci": "Leucaena leucocephala",
+   "match": [
+    "leucaena leucocephala"
+   ],
+   "status": "other",
+   "look": "Fast shrub or tree with feathery leaves, white puffball flowers and flat brown pods.",
+   "why": "Forms thickets along roads and creeks.",
+   "remove": "Pull seedlings; cut and dig out the stump."
+  }
+ ]
+}

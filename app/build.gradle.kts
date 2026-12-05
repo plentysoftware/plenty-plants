@@ -91,6 +91,8 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.exifinterface)
     implementation(libs.tflite)
+    implementation(libs.zxing.core)
+    implementation(libs.zxing.embedded) { isTransitive = false }
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
 }

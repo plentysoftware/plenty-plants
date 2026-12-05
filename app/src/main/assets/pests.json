@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "pests": [
+  {
+   "key": "mealybugs",
+   "name": "Mealybugs",
+   "signs": "White cottony fluff in leaf joints and under leaves; sticky leaves.",
+   "what": "Sap-sucking insects hiding in a waxy coat.",
+   "steps": [
+    "Wipe them off with a cotton bud dipped in methylated spirits (rubbing alcohol).",
+    "Rinse the plant in the shower, then repeat every 5–7 days for three weeks.",
+    "Keep it away from your other plants until it's clean."
+   ],
+   "ifNeeded": "If they keep coming back: insecticidal soap or a horticultural oil, following the label."
+  },
+  {
+   "key": "scale",
+   "name": "Scale",
+   "signs": "Small brown or white bumps on stems and under leaves that scrape off; sticky leaves, sooty mould.",
+   "what": "Sap-sucking insects under a hard or waxy shell.",
+   "steps": [
+    "Scrape them off with a fingernail or soft toothbrush.",
+    "Wipe stems with soapy water.",
+    "Check every week; young scale crawl to new spots."
+   ],
+   "ifNeeded": "A horticultural oil (e.g. white oil) smothers them; follow the label and keep it out of hot sun."
+  },
+  {
+   "key": "aphids",
+   "name": "Aphids",
+   "signs": "Clusters of small green, black or grey insects on new shoots and buds; curled new leaves.",
+   "what": "Sap-sucking insects that breed fast in spring.",
+   "steps": [
+    "Squash or hose them off.",
+    "Spray soapy water (a teaspoon of pure soap in a litre of water).",
+    "Ladybirds and hoverflies eat them: leave them be."
+   ],
+   "ifNeeded": "Insecticidal soap or neem oil if there are lots."
+  },
+  {
+   "key": "spider-mites",
+   "name": "Spider mites",
+   "signs": "Fine webbing under leaves and between stems; leaves speckled pale, dull or bronze.",
+   "what": "Tiny mites that love hot, dry air.",
+   "steps": [
+    "Rinse leaves (especially underneath) in the shower.",
+    "Raise the humidity: group plants, use a pebble tray.",
+    "Wipe leaves weekly for a month."
+   ],
+   "ifNeeded": "A miticide or neem oil for bad cases; isolate the plant."
+  },
+  {
+   "key": "fungus-gnats",
+   "name": "Fungus gnats",
+   "signs": "Small black flies around the pot; tiny larvae in the top of the mix.",
+   "what": "Gnats breeding in soggy potting mix.",
+   "steps": [
+    "Let the top 3–5 cm of mix dry out between waterings.",
+    "Water from below for a while.",
+    "Yellow sticky traps catch the adults."
+   ],
+   "ifNeeded": "A layer of coarse sand on top, or a Bti (Bacillus thuringiensis israelensis) drench, stops the larvae."
+  },
+  {
+   "key": "thrips",
+   "name": "Thrips",
+   "signs": "Silvery streaks and black specks on leaves; distorted flowers.",
+   "what": "Tiny slender insects that rasp leaves.",
+   "steps": [
+    "Rinse the plant well.",
+    "Blue sticky traps catch them.",
+    "Cut off badly marked flowers and leaves."
+   ],
+   "ifNeeded": "Insecticidal soap or spinosad, following the label."
+  },
+  {
+   "key": "whitefly",
+   "name": "Whitefly",
+   "signs": "Clouds of tiny white flies when the plant is moved; sticky leaves.",
+   "what": "Sap-sucking flies, worst in warm weather.",
+   "steps": [
+    "Yellow sticky traps.",
+    "Hose under the leaves.",
+    "Vacuum adults gently from the leaves in the cool morning."
+   ],
+   "ifNeeded": "Insecticidal soap or horticultural oil under the leaves."
+  },
+  {
+   "key": "caterpillars",
+   "name": "Caterpillars",
+   "signs": "Holes chewed in leaves, droppings, rolled leaves.",
+   "what": "Moth and butterfly larvae.",
+   "steps": [
+    "Pick them off (look under leaves at dusk).",
+    "Net veggie beds from moths.",
+    "Encourage birds and wasps."
+   ],
+   "ifNeeded": "Bt (Bacillus thuringiensis) spray only affects caterpillars."
+  },
+  {
+   "key": "snails",
+   "name": "Snails and slugs",
+   "signs": "Ragged holes and slime trails, worst after rain.",
+   "what": "Night feeders.",
+   "steps": [
+    "Go out with a torch after dark and collect them.",
+    "Beer traps sunk in the soil.",
+    "Copper tape around pots."
+   ],
+   "ifNeeded": "Iron-based (iron phosphate) pellets are safer for pets than older baits."
+  },
+  {
+   "key": "powdery-mildew",
+   "name": "Powdery mildew",
+   "signs": "White powdery coating on leaves.",
+   "what": "A fungus that likes still, humid air and dry roots.",
+   "steps": [
+    "Pick off the worst leaves.",
+    "Give it more air and sun.",
+    "Water the soil, not the leaves."
+   ],
+   "ifNeeded": "A spray of 1 part milk to 9 parts water, or potassium bicarbonate, weekly."
+  },
+  {
+   "key": "root-rot",
+   "name": "Root rot",
+   "signs": "Wilting even though the mix is wet, yellow leaves, mushy brown roots, a sour smell.",
+   "what": "Roots drowning in wet mix with no air.",
+   "steps": [
+    "Take it out of the pot and cut off soft brown roots with clean scissors.",
+    "Repot in fresh, free-draining mix in a pot with holes.",
+    "Water only when the top of the mix is dry."
+   ],
+   "ifNeeded": "If most of the roots are gone, take cuttings from healthy stems."
+  }
+ ]
+}
