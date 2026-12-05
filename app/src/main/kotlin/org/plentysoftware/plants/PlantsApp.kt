@@ -139,7 +139,7 @@ object Bits {
     }
 
     /** A chip: picked ones are filled with the accent. */
-    fun chip(c: Context, text: String, on: Boolean, onClick: (View) -> Unit): TextView {
+    fun chip(c: Context, text: String, on: Boolean, toggle: Boolean = true, onClick: (View) -> Unit): TextView {
         val accent = PlentyTheme.buttonColor(c)
         val card = PlentyUi.cardColor(c)
         return TextView(c).apply {
@@ -152,7 +152,18 @@ object Bits {
             minWidth = dp(c, 48)
             setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6))
             background = if (on) PlentyUi.rounded(c, accent, 22) else PlentyUi.rounded(c, card, 22, stroke = PlentyTheme.mix(c.getProperTextColor(), card, 0.8f))
-            contentDescription = text + if (on) ", " + c.getString(R.string.pl_selected) else ""
+            // read out as a tick box that's ticked or not (WCAG 4.1.2), not as words with "selected" stuck on
+            contentDescription = text
+            accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    if (toggle) {
+                        info.className = android.widget.CheckBox::class.java.name
+                        info.isCheckable = true
+                        info.isChecked = on
+                    } else info.className = android.widget.Button::class.java.name
+                }
+            }
             clickable(this, onClick)
         }
     }
