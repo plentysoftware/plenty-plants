@@ -36,16 +36,16 @@ light: tab Today, tab 1 of 4
 ![light: tab Plants, tab 2 of 4](shots/007-light-tab-plants-tab-2-of-4.png)  
 light: tab Plants, tab 2 of 4
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days](shots/008-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-water-.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days](shots/008-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days
 
-- light: tab Plants, tab 2 of 4: opened From your old phone (plant). Water In 4 days
+- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water In 4 days
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days > Edit (changed)](shots/009-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-water-.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days > Edit (changed)
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Edit (changed)](shots/009-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Edit (changed)
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days > More (changed)](shots/010-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-water-.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). Water In 4 days > More (changed)
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > More (changed)](shots/010-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > More (changed)
 
 ![light: tab Scan, tab 3 of 4](shots/011-light-tab-scan-tab-3-of-4.png)  
 light: tab Scan, tab 3 of 4
@@ -191,7 +191,7 @@ Settings > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_tkmcj1f8.", "removed", null], ["Work phone", "dev_8t9Sd3rm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_pYzK_f90.", "on", null]], "records": {"planthomes": {"dev_8t9Sd3rm.": 1, "dev_pYzK_f90.": 1}, "plants": {"dev_8t9Sd3rm.": 1, "dev_pYzK_f90.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_DdELKCmW.", "removed", null], ["Work phone", "dev_Nd6z7DeD.", "on", null], ["Google sdk_gphone64_x86_64", "dev_9MeSaMn-.", "on", null]], "records": {"planthomes": {"dev_9MeSaMn-.": 1, "dev_Nd6z7DeD.": 1}, "plants": {"dev_9MeSaMn-.": 1, "dev_Nd6z7DeD.": 1}}}
 
 ![reinstalled: first open 1](shots/041-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -205,7 +205,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/044-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_tkmcj1f8.", "removed", null], ["Work phone", "dev_8t9Sd3rm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_pYzK_f90.", "removed", "dev_iN8fZR5bVSye"], ["Google sdk_gphone64_x86_64", "dev_iN8fZR5b.", "on", null]], "records": {"planthomes": {"dev_8t9Sd3rm.": 1, "dev_iN8fZR5b.": 1}, "plants": {"dev_8t9Sd3rm.": 1, "dev_iN8fZR5b.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_DdELKCmW.", "removed", null], ["Work phone", "dev_Nd6z7DeD.", "on", null], ["Google sdk_gphone64_x86_64", "dev_9MeSaMn-.", "removed", "dev_gF7jvvJC9Y2B"], ["Google sdk_gphone64_x86_64", "dev_gF7jvvJC.", "on", null]], "records": {"planthomes": {"dev_Nd6z7DeD.": 1, "dev_gF7jvvJC.": 1}, "plants": {"dev_Nd6z7DeD.": 1, "dev_gF7jvvJC.": 1}}}
 
 ![reinstalled: main screen](shots/045-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -216,7 +216,7 @@ Plenty Connect page
 ![left Plenty Connect](shots/047-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_tkmcj1f8.", "removed", null], ["Work phone", "dev_8t9Sd3rm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_pYzK_f90.", "removed", "dev_iN8fZR5bVSye"], ["Google sdk_gphone64_x86_64", "dev_iN8fZR5b.", "on", null]], "records": {"planthomes": {"dev_8t9Sd3rm.": 1, "dev_iN8fZR5b.": 1}, "plants": {"dev_8t9Sd3rm.": 1, "dev_iN8fZR5b.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_DdELKCmW.", "removed", null], ["Work phone", "dev_Nd6z7DeD.", "on", null], ["Google sdk_gphone64_x86_64", "dev_9MeSaMn-.", "removed", "dev_gF7jvvJC9Y2B"], ["Google sdk_gphone64_x86_64", "dev_gF7jvvJC.", "on", null]], "records": {"planthomes": {"dev_Nd6z7DeD.": 1, "dev_gF7jvvJC.": 1}, "plants": {"dev_Nd6z7DeD.": 1, "dev_gF7jvvJC.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -233,5 +233,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-6zuk77
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-U5pEDO
 ```
