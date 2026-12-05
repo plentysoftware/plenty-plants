@@ -105,11 +105,20 @@ object Bits {
         v.setOnClickListener { onClick(it) }
     }
 
-    /** A pill-shaped button: filled with the accent (main actions) or outlined. */
+    /**
+     * A pill-shaped button: filled with the accent (main actions) or outlined. The icon sits right beside the words
+     * and the two are centred together (not the icon pinned to the left edge with the words floating in the middle).
+     */
     fun button(c: Context, text: String, filled: Boolean, icon: Int? = null, onClick: (View) -> Unit): TextView {
         val accent = PlentyTheme.buttonColor(c)
         val ink = if (filled) PlentyTheme.onColor(accent) else c.getProperTextColor()
-        return TextView(c).apply {
+        return PillButton(c).apply {
+            accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = android.widget.Button::class.java.name
+                }
+            }
             this.text = text
             gravity = Gravity.CENTER
             textSize = 15f
@@ -130,7 +139,7 @@ object Bits {
     }
 
     /** A chip: picked ones are filled with the accent. */
-    fun chip(c: Context, text: String, on: Boolean, onClick: (View) -> Unit): TextView {
+    fun chip(c: Context, text: String, on: Boolean, toggle: Boolean = true, onClick: (View) -> Unit): TextView {
         val accent = PlentyTheme.buttonColor(c)
         val card = PlentyUi.cardColor(c)
         return TextView(c).apply {
@@ -139,24 +148,95 @@ object Bits {
             textSize = 14f
             setTextColor(if (on) PlentyTheme.onColor(accent) else c.getProperTextColor())
             if (on) setTypeface(typeface, android.graphics.Typeface.BOLD)
-            minHeight = dp(c, 44)
+            minHeight = dp(c, 48)
             minWidth = dp(c, 48)
             setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6))
             background = if (on) PlentyUi.rounded(c, accent, 22) else PlentyUi.rounded(c, card, 22, stroke = PlentyTheme.mix(c.getProperTextColor(), card, 0.8f))
-            contentDescription = text + if (on) ", " + c.getString(R.string.pl_selected) else ""
+            // read out as a tick box that's ticked or not (WCAG 4.1.2), not as words with "selected" stuck on
+            contentDescription = text
+            accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    if (toggle) {
+                        info.className = android.widget.CheckBox::class.java.name
+                        info.isCheckable = true
+                        info.isChecked = on
+                    } else info.className = android.widget.Button::class.java.name
+                }
+            }
             clickable(this, onClick)
         }
+    }
+
+    /**
+     * A search box in a page (care library, add by name): the same pill, magnifier and colours as the search bar in
+     * Settings, so every search in the app looks alike.
+     */
+    fun searchField(c: Context, hint: String, initial: String = "", onText: (String) -> Unit): android.widget.EditText {
+        val ink = c.getProperTextColor()
+        val card = PlentyUi.cardColor(c)
+        val field = android.widget.EditText(c).apply {
+            this.hint = hint
+            contentDescription = hint
+            setText(initial)
+            isSingleLine = true
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            setTextColor(ink)
+            // the hint at full readable contrast (WCAG 1.4.3), not the washed-out default
+            setHintTextColor(PlentyTheme.mix(ink, card, 0.32f))
+            background = null
+            setPadding(dp(c, 10), 0, dp(c, 8), 0)
+        }
+        field.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) = onText(s?.toString().orEmpty())
+        })
+        field.setOnEditorActionListener { v, _, _ -> PlentyUi.hideKeyboard(v); true }
+        return field
+    }
+
+    /** [field] in its pill, with the magnifier. */
+    fun searchBox(c: Context, field: android.widget.EditText): View = LinearLayout(c).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(c, 52)
+        setPadding(dp(c, 16), 0, dp(c, 8), 0)
+        val ink = c.getProperTextColor()
+        background = PlentyUi.rounded(c, PlentyUi.cardColor(c), 26, stroke = PlentyTheme.mix(ink, PlentyUi.cardColor(c), 0.8f))
+        addView(ImageView(c).apply {
+            setImageResource(org.fossify.commons.R.drawable.ic_search_vector)
+            imageTintList = ColorStateList.valueOf(PlentyTheme.mix(ink, PlentyUi.cardColor(c), 0.3f))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(dp(c, 22), dp(c, 22)))
+        addView(field, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { setMargins(0, dp(c, 4), 0, dp(c, 4)) }
+    }
+
+    /**
+     * A page that scrolls: its last card clears the gesture bar or the buttons at the bottom of the screen (with
+     * edge-to-edge drawing the end of the page could sit under them).
+     */
+    fun clearNavBar(scroll: View) {
+        val base = scroll.paddingBottom
+        (scroll as? ViewGroup)?.clipToPadding = false
+        ViewCompat.setOnApplyWindowInsetsListener(scroll) { v, insets ->
+            val bottom = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars() or androidx.core.view.WindowInsetsCompat.Type.ime()).bottom
+            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, base + bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(scroll)
     }
 
     /** Chips that wrap onto more lines. */
     fun flow(c: Context, views: List<View>, gap: Int = 8): View = FlowLayout(c, dp(c, gap)).apply { views.forEach { addView(it) } }
 
-    /** Two or more buttons side by side, sharing the width. */
+    /** Two or more buttons side by side, sharing the width and always the same height (even if one wraps). */
     fun row(c: Context, vararg views: View): LinearLayout = LinearLayout(c).apply {
         orientation = LinearLayout.HORIZONTAL
         setPadding(0, dp(c, 4), 0, dp(c, 4))
         views.forEachIndexed { i, v ->
-            addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (i > 0) marginStart = dp(c, 8) })
+            addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { if (i > 0) marginStart = dp(c, 8) })
         }
     }
 
@@ -271,6 +351,28 @@ object Bits {
     }
 
     fun everyWords(c: Context, n: Int): String = if (n <= 0) c.getString(R.string.pl_due_off) else c.resources.getQuantityString(R.plurals.pl_every_days, n, n)
+}
+
+/** [Bits.button]'s view: keeps its icon and words together in the middle, however wide the button is. */
+class PillButton(context: Context) : androidx.appcompat.widget.AppCompatTextView(context) {
+    private val edge = PlentyUi.dp(context, 16)
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        val icon = compoundDrawablesRelative[0] ?: return
+        val l = layout ?: return
+        var words = 0f
+        for (i in 0 until l.lineCount) words = maxOf(words, l.getLineWidth(i))
+        val content = icon.bounds.width() + compoundDrawablePadding + kotlin.math.ceil(words).toInt()
+        val side = maxOf(edge, (width - content) / 2)
+        if (side != paddingStart) post { setPaddingRelative(side, paddingTop, side, paddingBottom) }
+    }
+
+    override fun setText(text: CharSequence?, type: BufferType?) {
+        // new words: measure again from the usual padding
+        if (compoundDrawablesRelative.getOrNull(0) != null) setPaddingRelative(edge, paddingTop, edge, paddingBottom)
+        super.setText(text, type)
+    }
 }
 
 /** Lays children out in rows, wrapping to the next line when a row is full (chips). */

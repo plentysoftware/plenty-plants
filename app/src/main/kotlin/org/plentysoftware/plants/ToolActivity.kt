@@ -20,7 +20,6 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -69,7 +68,7 @@ class ToolActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         PlantStore.onChange(listener)
         val home = store.home(prefs.home) ?: store.homes().firstOrNull()
@@ -147,7 +146,7 @@ class ToolActivity : PlantsBaseActivity() {
         })
         val plants = growing()
         if (plants.isNotEmpty()) col.addView(Bits.button(this, getString(R.string.pl_use_for_plant), true, R.drawable.pl_ic_plants) {
-            PlentyDialogs.choose(this, getString(R.string.pl_use_for_plant), getString(R.string.pl_use_for_plant_info, Bits.everyWords(this, every)), plants.filter { !it.viewOnly }.map { p ->
+            Sheet.choose(this, getString(R.string.pl_use_for_plant), getString(R.string.pl_use_for_plant_info, Bits.everyWords(this, every)), plants.filter { !it.viewOnly }.map { p ->
                 PlentyChoice(p.name, Bits.everyWords(this, p.every(Task.WATER))) {
                     ensureBackgroundThread {
                         // the plant's numbers are its warm-season ones: put back what the cool season stretched
@@ -182,9 +181,9 @@ class ToolActivity : PlantsBaseActivity() {
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(PlentyUi.text(context, getString(R.string.pl_change), 0.9f, color = Bits.accentText(context), bold = true))
             Bits.clickable(this) {
-                PlentyDialogs.choose(this@ToolActivity, getString(R.string.pl_dx_which_plant), null, growing().map { x ->
+                Sheet.choose(this@ToolActivity, getString(R.string.pl_dx_which_plant), null, growing().map { x ->
                     PlentyChoice(x.name) { repotPlant = x; draw() }
-                } + PlentyChoice(getString(R.string.pl_any_plant)) { repotPlant = null; draw() })
+                } + PlentyChoice(getString(R.string.pl_any_plant)) { repotPlant = null; draw() }, picked = p?.let { x -> growing().indexOfFirst { it.id == x.id } } ?: growing().size)
             }
         })
         col.addView(Bits.label(this, getString(R.string.pl_repot_signs)))
@@ -217,7 +216,7 @@ class ToolActivity : PlantsBaseActivity() {
             }
         })
         if (p != null && score >= 1 && !p.viewOnly) col.addView(Bits.button(this, getString(R.string.pl_mark_repotted), true, R.drawable.pl_ic_pot) {
-            PlentyDialogs.choose(this, getString(R.string.pl_new_pot_size), null, listOf(0, 12, 15, 18, 20, 25, 30, 35, 40, 50).map { cm ->
+            Sheet.choose(this, getString(R.string.pl_new_pot_size), null, listOf(0, 12, 15, 18, 20, 25, 30, 35, 40, 50).map { cm ->
                 PlentyChoice(if (cm == 0) getString(R.string.pl_same_pot) else getString(R.string.pl_cm, cm)) {
                     ensureBackgroundThread {
                         store.logCare(p.id, Task.REPOT, LogEntry(kind = LogEntry.REPOT, by = PlantsSync.myName(this)))
@@ -256,10 +255,10 @@ class ToolActivity : PlantsBaseActivity() {
             for (p in unknown) col.addView(plantLine(p, getString(R.string.pl_safety_check), Bits.warm(this)))
         }
         // pet-safe plants to try, from the care library
-        val safe = Library.all(this).filter { it.toxic == "safe" && it.kind == "indoor" }.map { it.name }
+        val safe = Library.all(this).filter { it.toxic == "safe" && it.kind == "indoor" }.sortedBy { it.name }
         if (safe.isNotEmpty()) {
             col.addView(Bits.label(this, getString(R.string.pl_safe_to_try)))
-            col.addView(Bits.card(this, vertical = true) { addView(PlentyUi.text(context, safe.joinToString(", "), 0.9f)) })
+            col.addView(Bits.flow(this, safe.map { e -> Bits.chip(this, e.name, false, toggle = false) { libraryEntry(e) } }))
         }
         col.addView(Bits.label(this, getString(R.string.pl_if_eaten)))
         col.addView(Bits.card(this, vertical = true) {
@@ -317,10 +316,17 @@ class ToolActivity : PlantsBaseActivity() {
     }
 
     /** A card that opens to show more. */
-    private fun expander(key: String, title: String, sub: String, body: LinearLayout.() -> Unit): View = Bits.card(this, vertical = true) {
+    private fun expander(key: String, title: String, sub: String, icon: Int? = null, body: LinearLayout.() -> Unit): View = Bits.card(this, vertical = true) {
+        gravity = Gravity.CENTER_VERTICAL
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = Bits.dp(context, 36)
+            if (icon != null) addView(android.widget.ImageView(context).apply {
+                setImageResource(icon)
+                imageTintList = android.content.res.ColorStateList.valueOf(Bits.green(context))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(Bits.dp(context, 22), Bits.dp(context, 22)).apply { marginEnd = Bits.dp(context, 12) })
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 addView(PlentyUi.text(context, title, 1f, bold = true))
@@ -330,6 +336,7 @@ class ToolActivity : PlantsBaseActivity() {
         })
         if (open == key) body()
         contentDescription = title + ", " + getString(if (open == key) R.string.pl_open_word else R.string.pl_closed_word)
+        androidx.core.view.ViewCompat.setStateDescription(this, getString(if (open == key) R.string.pl_open_word else R.string.pl_closed_word))
         Bits.clickable(this) { open = if (open == key) "" else key; draw() }
     }
 
@@ -345,7 +352,7 @@ class ToolActivity : PlantsBaseActivity() {
             if (p.ifNeeded.isNotEmpty()) addView(PlentyUi.text(context, p.ifNeeded, 0.86f).apply { alpha = 0.85f; setPadding(0, Bits.dp(context, 6), 0, 0) })
         })
         gap()
-        col.addView(Bits.button(this, getString(R.string.pl_diagnose_a_plant), true, R.drawable.pl_ic_diagnose) { startActivity(Intent(this, DiagnoseActivity::class.java)) })
+        col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_diagnose_a_plant), true, R.drawable.pl_ic_diagnose) { startActivity(Intent(this, DiagnoseActivity::class.java)) }))
     }
 
     // -------------------------------------------------------------------------------------------- soil sensors
@@ -362,8 +369,8 @@ class ToolActivity : PlantsBaseActivity() {
     }
 
     private fun sensors() {
-        col.addView(Bits.note(this, getString(R.string.pl_sensors_info)))
         val list = sensors
+        if (!list.isNullOrEmpty()) col.addView(Bits.note(this, getString(R.string.pl_sensors_info)))
         if (list == null) {
             col.addView(Bits.empty(this, getString(R.string.pl_loading)))
             return
@@ -371,9 +378,9 @@ class ToolActivity : PlantsBaseActivity() {
         if (list.isEmpty()) {
             col.addView(Bits.card(this, vertical = true) {
                 addView(Bits.iconLine(context, R.drawable.pl_ic_sensor, Sensors.problem ?: getString(R.string.pl_sensors_none), Bits.warm(context), bold = true))
-                addView(PlentyUi.text(context, getString(R.string.pl_sensors_setup), 0.88f).apply { setPadding(0, Bits.dp(context, 8), 0, 0) })
+                addView(PlentyUi.text(context, getString(R.string.pl_sensors_setup), 0.88f).apply { setPadding(Bits.dp(context, 32), Bits.dp(context, 6), 0, 0) })
             })
-            col.addView(Bits.button(this, getString(R.string.pl_try_again), false) { sensors = null; draw(); loadSensors(true) })
+            col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_try_again), false) { sensors = null; draw(); loadSensors(true) }))
             return
         }
         val plants = store.all()
@@ -391,8 +398,8 @@ class ToolActivity : PlantsBaseActivity() {
                 addView(PlentyUi.text(context, "${s.value}%", 1.15f, color = if (dry) Bits.warm(context) else Bits.green(context), bold = true))
                 contentDescription = s.name + ", " + s.value + "%"
                 Bits.clickable(this) {
-                    PlentyDialogs.choose(this@ToolActivity, getString(R.string.pl_sensor_for), s.name, growing().filter { !it.viewOnly }.map { p ->
-                        PlentyChoice(p.name + if (p.sensor == s.entity) " ✓" else "") {
+                    Sheet.choose(this@ToolActivity, getString(R.string.pl_sensor_for), s.name, growing().filter { !it.viewOnly }.map { p ->
+                        PlentyChoice(p.name, if (p.sensor == s.entity) getString(R.string.pl_sensor_in_use) else null) {
                             ensureBackgroundThread { store.get(p.id)?.let { x -> store.save(x.copy(sensor = if (x.sensor == s.entity) "" else s.entity)) }; PlantsSync.soon(this@ToolActivity) }
                         }
                     })
@@ -411,7 +418,7 @@ class ToolActivity : PlantsBaseActivity() {
         val away = until > System.currentTimeMillis()
         val fmt = DateFormat.getDateInstance(DateFormat.MEDIUM)
         col.addView(Bits.card(this, vertical = true) {
-            addView(Bits.iconLine(context, R.drawable.pl_ic_away, if (away) getString(R.string.pl_away_until, fmt.format(Date(until))) else getString(R.string.pl_away_off), if (away) Bits.warm(context) else Bits.green(context), bold = true))
+            addView(Bits.iconLine(context, if (away) R.drawable.pl_ic_away else R.drawable.pl_ic_home, if (away) getString(R.string.pl_away_until, fmt.format(Date(until))) else getString(R.string.pl_away_off), if (away) Bits.warm(context) else Bits.green(context), bold = true))
             addView(PlentyUi.text(context, getString(R.string.pl_away_info), 0.88f).apply { setPadding(0, Bits.dp(context, 8), 0, 0) })
         })
         if (away) col.addView(Bits.button(this, getString(R.string.pl_im_home), true, R.drawable.pl_ic_home) {
@@ -421,8 +428,8 @@ class ToolActivity : PlantsBaseActivity() {
         }) else {
             col.addView(Bits.label(this, getString(R.string.pl_away_for)))
             col.addView(Bits.flow(this, listOf(3, 7, 14, 21).map { d ->
-                Bits.chip(this, resources.getQuantityString(R.plurals.pl_days, d, d), false) { setAway(Care.startOfDay() + (d + 1) * 86_400_000L) }
-            } + Bits.chip(this, getString(R.string.pl_pick_date), false) {
+                Bits.chip(this, resources.getQuantityString(R.plurals.pl_days, d, d), false, toggle = false) { setAway(Care.startOfDay() + (d + 1) * 86_400_000L) }
+            } + Bits.chip(this, getString(R.string.pl_pick_date), false, toggle = false) {
                 val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 7) }
                 DatePickerDialog(this, { _, y, m, d ->
                     setAway(Care.startOfDay(Calendar.getInstance().apply { set(y, m, d) }.timeInMillis) + 86_400_000L)
@@ -505,7 +512,7 @@ class ToolActivity : PlantsBaseActivity() {
         col.addView(Bits.button(this, getString(R.string.pl_add_cutting), true, R.drawable.pl_ic_cutting) {
             val parents = all.filter { it.status == Plant.GROWING }.sortedBy { it.name.lowercase() }
             if (parents.isEmpty()) toast(R.string.pl_no_plants_yet)
-            else PlentyDialogs.choose(this, getString(R.string.pl_cutting_from_which), null, parents.map { p -> PlentyChoice(p.name) { PlantActivity.addCutting(this, p) } })
+            else Sheet.choose(this, getString(R.string.pl_cutting_from_which), null, parents.map { p -> PlentyChoice(p.name) { PlantActivity.addCutting(this, p) } })
         })
         col.addView(Bits.label(this, getString(R.string.pl_on_the_go)))
         if (going.isEmpty()) col.addView(Bits.empty(this, getString(R.string.pl_no_cuttings)))
@@ -558,7 +565,7 @@ class ToolActivity : PlantsBaseActivity() {
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(PlentyUi.text(context, getString(R.string.pl_change), 0.9f, color = Bits.accentText(context), bold = true))
             Bits.clickable(this) {
-                PlentyDialogs.choose(this@ToolActivity, getString(R.string.pl_climate), null, Climate.entries.map { x -> PlentyChoice(Bits.climateName(this@ToolActivity, x.key)) { climate = x; draw() } })
+                Sheet.choose(this@ToolActivity, getString(R.string.pl_climate), null, Climate.entries.map { x -> PlentyChoice(Bits.climateName(this@ToolActivity, x.key)) { climate = x; draw() } }, picked = Climate.entries.indexOf(c))
             }
         })
         val months = java.text.DateFormatSymbols.getInstance().shortMonths.take(12)
@@ -610,7 +617,7 @@ class ToolActivity : PlantsBaseActivity() {
                 val sub = listOf(s.amount, s.note).filter { it.isNotBlank() }.joinToString(" · ")
                 if (sub.isNotEmpty()) addView(PlentyUi.text(context, sub, 0.85f).apply { alpha = 0.8f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(Bits.chip(context, getString(if (s.low) R.string.pl_running_low else R.string.pl_plenty_left), s.low) {
+            addView(Bits.chip(context, getString(if (s.low) R.string.pl_running_low else R.string.pl_plenty_left), s.low, toggle = false) {
                 ensureBackgroundThread { store.saveSupply(s.copy(low = !s.low)) }
             })
             contentDescription = s.name + if (s.low) ", " + getString(R.string.pl_running_low) else ""
@@ -623,7 +630,7 @@ class ToolActivity : PlantsBaseActivity() {
             PlentyDialogs.ask(this, getString(R.string.pl_add_supply), getString(R.string.pl_supply_hint)) { n -> ensureBackgroundThread { store.saveSupply(Supply(name = n)) } }
             return
         }
-        PlentyDialogs.choose(this, s.name, null, listOf(
+        Sheet.choose(this, s.name, null, listOf(
             PlentyChoice(getString(R.string.pl_rename)) { PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_supply_hint), s.name) { n -> ensureBackgroundThread { store.saveSupply(s.copy(name = n)) } } },
             PlentyChoice(getString(R.string.pl_amount), s.amount.ifEmpty { null }) { PlentyDialogs.ask(this, getString(R.string.pl_amount), getString(R.string.pl_amount_hint), s.amount) { n -> ensureBackgroundThread { store.saveSupply(s.copy(amount = n)) } } },
             PlentyChoice(getString(R.string.pl_note), s.note.ifEmpty { null }) { PlentyDialogs.ask(this, getString(R.string.pl_note), getString(R.string.pl_supply_note_hint), s.note) { n -> ensureBackgroundThread { store.saveSupply(s.copy(note = n)) } } },
@@ -636,29 +643,17 @@ class ToolActivity : PlantsBaseActivity() {
     private fun guides() {
         for (g in Guides.all(this)) {
             val icon = resources.getIdentifier(g.icon, "drawable", packageName).takeIf { it != 0 } ?: R.drawable.pl_ic_note
-            col.addView(Bits.card(this, vertical = true) {
-                addView(Bits.iconLine(context, icon, g.title, Bits.green(context), bold = true))
-                if (open == g.title) g.points.forEach { bullet(this, it) }
-                contentDescription = g.title
-                Bits.clickable(this) { open = if (open == g.title) "" else g.title; draw() }
+            col.addView(expander(g.title, g.title, "", icon) {
+                addView(View(context), LinearLayout.LayoutParams(1, Bits.dp(context, 6)))
+                g.points.forEach { bullet(this, it) }
             })
         }
         col.addView(Bits.label(this, getString(R.string.pl_care_library)))
-        val field = EditText(this).apply {
-            hint = getString(R.string.pl_search_library)
-            contentDescription = hint
-            setText(query)
-            isSingleLine = true
-            setTextColor(getProperTextColor())
-            setHintTextColor(PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.4f))
-            minHeight = Bits.dp(context, 52)
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 16)
-            setPadding(Bits.dp(context, 16), Bits.dp(context, 8), Bits.dp(context, 16), Bits.dp(context, 8))
-        }
-        col.addView(field)
         val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        lateinit var fill: () -> Unit
+        col.addView(Bits.searchBox(this, Bits.searchField(this, getString(R.string.pl_search_library), query) { query = it; fill() }))
         col.addView(results)
-        fun fill() {
+        fill = {
             results.removeAllViews()
             val list = if (query.isBlank()) Library.all(this).sortedBy { it.name } else Library.search(this, query)
             for (e in list.take(80)) results.addView(Bits.card(this) {
@@ -670,27 +665,24 @@ class ToolActivity : PlantsBaseActivity() {
                 if (e.isToxic) addView(PlentyUi.text(context, getString(R.string.pl_toxic_badge), 0.75f, color = Bits.danger(context), bold = true))
                 contentDescription = e.name
                 Bits.clickable(this) {
-                    val msg = buildString {
-                        if (e.sci.isNotEmpty()) append(e.sci).append("\n\n")
-                        append(e.about)
-                        if (e.tips.isNotEmpty()) append("\n\n").append(e.tips.joinToString("\n") { "• $it" })
-                        if (e.toxicNote.isNotEmpty()) append("\n\n").append(e.toxicNote)
-                    }
-                    PlentyDialogs.show(this@ToolActivity, e.name, msg, getString(R.string.pl_add_to_plants), {
-                        AddPlantActivity.create(this@ToolActivity, e.name, e.sci, "", e, null, false)
-                    }, getString(R.string.pl_close))
+                    libraryEntry(e)
                 }
             })
         }
-        field.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: android.text.Editable?) {
-                query = s?.toString().orEmpty()
-                fill()
-            }
-        })
         fill()
+    }
+
+    /** A care library plant: what it is, how to keep it, and Add to my plants. */
+    private fun libraryEntry(e: Library.Entry) {
+        val msg = buildString {
+            if (e.sci.isNotEmpty()) append(e.sci).append("\n\n")
+            append(e.about)
+            if (e.tips.isNotEmpty()) append("\n\n").append(e.tips.joinToString("\n") { "• $it" })
+            if (e.toxicNote.isNotEmpty()) append("\n\n").append(e.toxicNote)
+        }
+        PlentyDialogs.show(this, e.name, msg, getString(R.string.pl_add_to_plants), {
+            AddPlantActivity.create(this, e.name, e.sci, "", e, null, false)
+        }, getString(R.string.pl_close))
     }
 
     companion object {

@@ -22,7 +22,6 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 
 /**
  * Diagnose: a photo of the whole plant and up to three close-ups, a few answers (most filled in from the plant's
@@ -69,7 +68,7 @@ class DiagnoseActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         intent.getStringExtra(EXTRA_SCAN)?.let { reopen(it) }
         if (report == null) usePlant(store.get(intent.getStringExtra(EXTRA_PLANT)))
@@ -190,21 +189,21 @@ class DiagnoseActivity : PlantsBaseActivity() {
                 outdoors = !outdoors; draw()
             })
             addView(answer(getString(R.string.pl_dx_light), if (light.isEmpty()) getString(R.string.pl_dont_know) else Bits.lightName(context, light), lightFrom) {
-                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_light), null, Light.entries.map { l ->
+                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_light), null, Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this@DiagnoseActivity, l.key)) { light = l.key; lightFrom = ""; draw() }
-                } + PlentyChoice(getString(R.string.pl_dont_know)) { light = ""; lightFrom = ""; draw() })
+                } + PlentyChoice(getString(R.string.pl_dont_know)) { light = ""; lightFrom = ""; draw() }, picked = if (light.isEmpty()) Light.entries.size else Light.entries.indexOf(Light.of(light)))
             })
             addView(answer(getString(R.string.pl_dx_water), if (waterDays > 0) Bits.everyWords(context, waterDays) else getString(R.string.pl_dont_know), waterFrom) {
-                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_water), null, listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).map { n ->
+                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_water), null, listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).map { n ->
                     PlentyChoice(Bits.everyWords(this@DiagnoseActivity, n)) { waterDays = n; waterFrom = ""; draw() }
-                } + PlentyChoice(getString(R.string.pl_dont_know)) { waterDays = 0; waterFrom = ""; draw() })
+                } + PlentyChoice(getString(R.string.pl_dont_know)) { waterDays = 0; waterFrom = ""; draw() }, picked = if (waterDays > 0) listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).indexOf(waterDays) else 10)
             })
             addView(answer(getString(R.string.pl_dx_drains), when (drains) { "yes" -> getString(R.string.pl_yes); "no" -> getString(R.string.pl_no); else -> getString(R.string.pl_dont_know) }, "") {
-                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_drains), getString(R.string.pl_dx_drains_info), listOf(
+                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_drains), getString(R.string.pl_dx_drains_info), listOf(
                     PlentyChoice(getString(R.string.pl_yes)) { drains = "yes"; draw() },
                     PlentyChoice(getString(R.string.pl_no)) { drains = "no"; draw() },
                     PlentyChoice(getString(R.string.pl_dont_know)) { drains = ""; draw() },
-                ))
+                ), picked = when (drains) { "yes" -> 0; "no" -> 1; else -> 2 })
             })
             weather?.let { wx ->
                 addView(answer(getString(R.string.pl_dx_weather), getString(R.string.pl_dx_weather_value, wx.recentMax.toInt(), wx.days.sumOf { it.rain }.toInt()), getString(R.string.pl_from_weather)) {})
@@ -231,9 +230,9 @@ class DiagnoseActivity : PlantsBaseActivity() {
             setText(note)
             imeOptions = EditorInfo.IME_ACTION_DONE
             setTextColor(getProperTextColor())
-            setHintTextColor(PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.4f))
+            setHintTextColor(PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.32f))
             minHeight = Bits.dp(context, 52)
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 16)
+            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 16, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.8f))
             setPadding(Bits.dp(context, 16), Bits.dp(context, 8), Bits.dp(context, 16), Bits.dp(context, 8))
         }
         noteField = field
@@ -245,7 +244,7 @@ class DiagnoseActivity : PlantsBaseActivity() {
             setPadding(0, Bits.dp(context, 12), 0, Bits.dp(context, 12))
             addView(ProgressBar(context), LinearLayout.LayoutParams(Bits.dp(context, 36), Bits.dp(context, 36)))
             addView(PlentyUi.text(context, getString(R.string.pl_checking), 1f, bold = true).apply { setPadding(Bits.dp(context, 12), 0, 0, 0) })
-        }) else col.addView(Bits.button(this, getString(R.string.pl_check_my_plant), true, R.drawable.pl_ic_diagnose) { run() })
+        }) else col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_check_my_plant), true, R.drawable.pl_ic_diagnose) { run() }))
         val dx = Sources.active(this, Sources.DIAGNOSE).filter { !(it.id == Sources.DX_PLANTNET && Sources.plantNetKey(this).isEmpty()) }.map { it.name }
         col.addView(Bits.note(this, getString(R.string.pl_dx_uses, dx.joinToString(", ").ifEmpty { "-" }) + " " +
             getString(if (Sources.Ai.ready(this)) R.string.pl_dx_ai_on else R.string.pl_dx_ai_off)))
@@ -271,13 +270,13 @@ class DiagnoseActivity : PlantsBaseActivity() {
 
     private fun pickPlant() {
         val list = store.all().filter { it.isGrowing }.sortedBy { it.name.lowercase() }
-        PlentyDialogs.choose(this, getString(R.string.pl_dx_which_plant), null, list.map { x ->
+        Sheet.choose(this, getString(R.string.pl_dx_which_plant), null, list.map { x ->
             PlentyChoice(x.name, Bits.where(this, x, store.homes())) { usePlant(x); draw() }
         } + PlentyChoice(getString(R.string.pl_dx_any_plant), getString(R.string.pl_dx_any_plant_info)) { usePlant(null); draw() })
     }
 
     private fun addPhoto() {
-        PlentyDialogs.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_dx_photos_info), listOf(
+        Sheet.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_dx_photos_info), listOf(
             PlentyChoice(getString(R.string.pl_take_photo)) { photos.take() },
             PlentyChoice(getString(R.string.pl_pick_photo)) { photos.pick() },
         ))
@@ -416,12 +415,11 @@ class DiagnoseActivity : PlantsBaseActivity() {
                 toast(R.string.pl_saved_journal)
             },
         ))
-        if (p != null) col.addView(Bits.button(this, getString(R.string.pl_open_plant, p.name), false) {
+        // open the plant and start again side by side, the same as the buttons above
+        val again = Bits.button(this, getString(R.string.pl_diagnose_again), false) { report = null; writeUp = null; draw() }
+        col.addView(if (p != null) Bits.row(this, Bits.button(this, getString(R.string.pl_open_plant_short), false, R.drawable.pl_ic_plants) {
             startActivity(Intent(this, PlantActivity::class.java).putExtra(PlantActivity.EXTRA_ID, p.id))
-        }.apply { layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(context, 8) } })
-        col.addView(Bits.button(this, getString(R.string.pl_diagnose_again), false) { report = null; writeUp = null; draw() }.apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(context, 8) }
-        })
+        }.apply { contentDescription = getString(R.string.pl_open_plant, p.name) }, again) else Bits.row(this, again))
         if (r.problems.isNotEmpty()) col.addView(Bits.note(this, getString(R.string.pl_some_sources_failed) + "\n" + r.problems.joinToString("\n")))
         col.addView(Bits.note(this, getString(R.string.pl_dx_checked_with, r.sources.joinToString(", ").ifEmpty { "-" })))
     }
