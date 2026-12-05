@@ -72,6 +72,7 @@ class PlantActivity : PlantsBaseActivity() {
         super.onResume()
         paint(top)
         draw()
+        store.get(intent.getStringExtra(EXTRA_ID))?.let { p -> if (p.isGrowing && !p.viewOnly && p.every.values.any { it > 0 }) Reminders.askOnce(this) }
     }
 
     private fun draw() {
