@@ -1,9 +1,9 @@
 # build: failure
 
-- commit: a88a252079caaf2d02939adf8ddd1fb2ab2d0867
+- commit: 8a66c9c89bf5ee0d4659c5021dc2c40c346166e9
 - ref: dev
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47450887236
-- time: 2026-12-05T00:04:27Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47455519536
+- time: 2026-12-05T00:38:15Z
 
 ## Errors
 ```
@@ -99,10 +99,10 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796428864430.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796430981259.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -136,6 +136,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 33s
-40 actionable tasks: 40 executed
+BUILD FAILED in 1m 58s
+39 actionable tasks: 39 executed
 ```
