@@ -64,7 +64,7 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         sensors = getSystemService(SensorManager::class.java)
         sensor = sensors?.getDefaultSensor(Sensor.TYPE_LIGHT)
@@ -112,19 +112,19 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
             addView(big, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             band = PlentyUi.text(context, "", 1.15f, bold = true).apply { gravity = Gravity.CENTER }
             addView(band, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-            meter = Meter(context)
+            meter = Meter(context).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
             addView(meter, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Bits.dp(context, 44)).apply { topMargin = Bits.dp(context, 12) })
             bandInfo = PlentyUi.text(context, "", 0.9f).apply { gravity = Gravity.CENTER; setPadding(0, Bits.dp(context, 10), 0, 0) }
             addView(bandInfo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         })
         col.addView(Bits.note(this, getString(R.string.pl_light_how)))
-        chart = Chart(this)
+        chart = Chart(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
         col.addView(Bits.card(this, vertical = true) {
             addView(PlentyUi.text(context, getString(R.string.pl_light_graph), 0.85f, bold = true).apply { alpha = 0.85f })
-            addView(chart, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Bits.dp(context, 120)).apply { topMargin = Bits.dp(context, 8) })
+            addView(chart, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Bits.dp(context, 88)).apply { topMargin = Bits.dp(context, 8) })
         })
         measureButton = Bits.button(this, getString(R.string.pl_measure), true, R.drawable.pl_ic_sun) { toggleMeasure() }
-        col.addView(measureButton)
+        col.addView(Bits.row(this, measureButton))
         result = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(result)
         guide()
@@ -261,8 +261,12 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
         private fun pos(v: Float, w: Float) = (ln(max(v, 10f) / 10f) / ln(120000f / 10f) * w).coerceIn(0f, w)
 
         override fun onDraw(canvas: Canvas) {
-            val w = width.toFloat()
             val h = height.toFloat()
+            // room for the knob at both ends (it was cut in half at 0 lux)
+            val knob = h * 0.22f
+            canvas.save()
+            canvas.translate(knob, 0f)
+            val w = width.toFloat() - 2 * knob
             val r = Bits.dp(context, 8).toFloat()
             val track = PlentyTheme.mix(PlentyUi.cardColor(context), getProperTextColor(), 0.12f)
             val sun = 0xFFE8B23A.toInt()
@@ -280,6 +284,7 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
             canvas.drawCircle(pos(lux, w), h / 2, h * 0.22f, p)
             p.color = sun
             canvas.drawCircle(pos(lux, w), h / 2, h * 0.14f, p)
+            canvas.restore()
         }
     }
 

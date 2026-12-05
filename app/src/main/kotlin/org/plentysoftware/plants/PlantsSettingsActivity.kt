@@ -16,7 +16,6 @@ import org.plentysoftware.settings.SharedPages
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 
 /**
  * Plenty Plants' settings: the same layout, names and behaviour as every Plenty app, with Plants and care, and
@@ -73,14 +72,14 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
             description = s(R.string.ps_desc),
             appSections = listOf(
                 SettingsSection(
+                    // where plants live first, then how they're cared for, then where answers come from. No words
+                    // under the rows (the family's rule; they were cut off with "…" anyway)
                     s(R.string.ps_section_plants), listOf(
-                        SettingsRow.Page(s(R.string.ps_care), R.drawable.pl_ic_water, CARE, summary = { s(R.string.ps_care_summary) }),
-                        SettingsRow.Page(s(R.string.ps_sources), R.drawable.pl_ic_sources, SOURCES, summary = {
-                            s(if (Sources.Ai.on(this)) R.string.ps_sources_summary_ai else R.string.ps_sources_summary)
-                        }),
                         SettingsRow.Action(s(R.string.pl_tool_homes), icon = R.drawable.pl_ic_home, value = { store().homes().size.toString() }) { a ->
                             a.startActivity(Intent(a, HomesActivity::class.java))
                         },
+                        SettingsRow.Page(s(R.string.ps_care), R.drawable.pl_ic_water, CARE),
+                        SettingsRow.Page(s(R.string.ps_sources), R.drawable.pl_ic_sources, SOURCES),
                     )
                 ),
             ),
@@ -130,10 +129,10 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
             ),
             SettingsSection(
                 s(R.string.ps_section_screens), listOf(
-                    SettingsRow.Choice(s(R.string.ps_sort), null, {
+                    SettingsRow.Choice(s(R.string.ps_sort), s(R.string.ps_sort_info), {
                         listOf("care" to s(R.string.pl_sort_care), "name" to s(R.string.pl_sort_name), "recent" to s(R.string.pl_sort_recent))
                     }, { prefs.sort }, { prefs.sort = it }),
-                    SettingsRow.Choice(s(R.string.ps_light_unit), null, {
+                    SettingsRow.Choice(s(R.string.ps_light_unit), s(R.string.ps_light_unit_info), {
                         listOf("lux" to s(R.string.ps_lux), "fc" to s(R.string.ps_fc))
                     }, { prefs.lightUnit }, { prefs.lightUnit = it }),
                 )
@@ -159,7 +158,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                             Reminders.schedule(this)
                             if (it) askNotifications()
                         }),
-                        SettingsRow.Choice(s(R.string.ps_remind_at), null, {
+                        SettingsRow.Choice(s(R.string.ps_remind_at), s(R.string.ps_remind_at_info), {
                             listOf(6 * 60, 7 * 60, 8 * 60, 9 * 60, 12 * 60, 17 * 60, 18 * 60, 19 * 60).map { it to timeName(it) }
                         }, { prefs.remindAt }, { prefs.remindAt = it; Reminders.schedule(this) }, visible = { prefs.remind }),
                         SettingsRow.Action(s(R.string.pl_tool_away), s(R.string.pl_away_info), value = {
@@ -308,7 +307,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
             askSource(a, area, kinds.first(), null)
             return
         }
-        PlentyDialogs.choose(a, s(R.string.ps_add_source), areaName(area), kinds.map { k -> PlentyChoice(kindName(k), kindInfo(k)) { askSource(a, area, k, null) } })
+        Sheet.choose(a, s(R.string.ps_add_source), areaName(area), kinds.map { k -> PlentyChoice(kindName(k), kindInfo(k)) { askSource(a, area, k, null) } })
     }
 
     /** Name, address and key, one at a time. [old] is the source being changed (null for a new one). */
@@ -337,7 +336,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                     if (!url.startsWith("https://") && !url.startsWith("http://")) toast(R.string.ps_bad_address) else afterUrl(url)
                 }
                 // Pl@ntNet: a server of your own that answers like it, or blank for Pl@ntNet itself
-                else -> PlentyDialogs.choose(a, s(R.string.ps_source_address), s(R.string.ps_plantnet_where), listOf(
+                else -> Sheet.choose(a, s(R.string.ps_source_address), s(R.string.ps_plantnet_where), listOf(
                     PlentyChoice("my-api.plantnet.org") { afterUrl("") },
                     PlentyChoice(s(R.string.ps_own_server)) {
                         PlentyDialogs.ask(a, s(R.string.ps_source_address), urlHint, old?.url.orEmpty()) { url ->
@@ -357,7 +356,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
     }
 
     private fun editSource(a: Activity, src: Sources.Source) {
-        PlentyDialogs.choose(a, src.name, kindName(src.kind) + if (src.url.isNotEmpty()) "\n" + src.url else "", listOf(
+        Sheet.choose(a, src.name, kindName(src.kind) + if (src.url.isNotEmpty()) "\n" + src.url else "", listOf(
             PlentyChoice(s(R.string.ps_change_source)) { askSource(a, src.area, src.kind, src) },
             PlentyChoice(s(R.string.ps_remove_source), danger = true) {
                 PlentyDialogs.show(a, s(R.string.ps_remove_source), getString(R.string.ps_remove_source_q, src.name), s(R.string.pl_delete), {
@@ -370,9 +369,9 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
 
     private fun reorder(a: Activity, area: String) {
         val list = Sources.inArea(this, area)
-        PlentyDialogs.choose(a, s(R.string.ps_change_order), s(R.string.ps_which_to_move), list.mapIndexed { i, src ->
+        Sheet.choose(a, s(R.string.ps_change_order), s(R.string.ps_which_to_move), list.mapIndexed { i, src ->
             PlentyChoice("${i + 1}.  ${src.name}") {
-                PlentyDialogs.choose(a, src.name, null, listOfNotNull(
+                Sheet.choose(a, src.name, null, listOfNotNull(
                     PlentyChoice(s(R.string.ps_move_first)) { Sources.move(this, area, src.id, -list.size); redraw() }.takeIf { i > 0 },
                     PlentyChoice(s(R.string.ps_move_up)) { Sources.move(this, area, src.id, -1); redraw() }.takeIf { i > 0 },
                     PlentyChoice(s(R.string.ps_move_down)) { Sources.move(this, area, src.id, 1); redraw() }.takeIf { i < list.size - 1 },
@@ -441,7 +440,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
     }
 
     private fun pickAi(a: Activity) {
-        PlentyDialogs.choose(a, s(R.string.ps_ai_kind), s(R.string.ps_ai_kind_info), listOf(
+        Sheet.choose(a, s(R.string.ps_ai_kind), s(R.string.ps_ai_kind_info), listOf(
             PlentyChoice(s(R.string.ps_ai_openai), s(R.string.ps_ai_openai_info)) {
                 Sources.Ai.set(this, Sources.Ai.OPENAI, Sources.Ai.url(this), Sources.Ai.key(this), Sources.Ai.model(this).ifEmpty { "gpt-4o-mini" }); redraw()
             },
@@ -465,7 +464,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                 null, listOf(
                     SettingsRow.Action(s(R.string.ps_version), value = { BuildConfig.VERSION_NAME }) {},
                     SettingsRow.Action(s(R.string.ps_licence), value = { "GPL-3.0" }) { SharedPages.openLink(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.ps_source_code), value = { REPO.removePrefix("https://") }) { SharedPages.openLink(it, REPO) },
+                    SettingsRow.Action(s(R.string.ps_source_code), value = { "GitHub" }) { SharedPages.openLink(it, REPO) },
                 )
             ),
             SettingsSection(
@@ -484,7 +483,6 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                     SettingsRow.Action("ZXing", value = { "Apache-2.0" }) { SharedPages.openLink(it, "https://github.com/zxing/zxing") },
                 )
             ),
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.ps_privacy)))),
         )
     )
 

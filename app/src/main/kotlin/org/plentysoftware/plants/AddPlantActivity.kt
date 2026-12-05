@@ -36,26 +36,11 @@ class AddPlantActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        field = EditText(this).apply {
-            hint = getString(R.string.pl_plant_name_search)
-            contentDescription = hint
-            isSingleLine = true
-            imeOptions = EditorInfo.IME_ACTION_DONE
-            setTextColor(getProperTextColor())
-            setHintTextColor(PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.4f))
-            minHeight = Bits.dp(context, 52)
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 16, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.7f))
-            setPadding(Bits.dp(context, 16), 0, Bits.dp(context, 16), 0)
-            addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-                override fun afterTextChanged(s: Editable?) = draw()
-            })
-        }
-        box.addView(field)
+        field = Bits.searchField(this, getString(R.string.pl_plant_name_search)) { draw() }
+        box.addView(Bits.searchBox(this, field))
         col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         box.addView(col)
-        root.addView(ScrollView(this).apply { addView(Wide.centred(box, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(box, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         draw()
     }
@@ -87,10 +72,12 @@ class AddPlantActivity : PlantsBaseActivity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(Bits.dp(context, 12), 0, 0, 0)
                 addView(PlentyUi.text(context, e.name, 1f, bold = true))
-                addView(PlentyUi.text(context, e.sci + (if (e.aka.isNotEmpty()) " · " + e.aka.joinToString(", ") else ""), 0.82f).apply { alpha = 0.8f })
-                if (e.isToxic) addView(PlentyUi.text(context, getString(R.string.pl_toxic_badge), 0.78f, color = Bits.danger(context), bold = true))
+                // the scientific name and other names, without repeating the name already shown ("Agave · Agave")
+                val names = (listOf(e.sci) + e.aka).filter { it.isNotBlank() && !it.equals(e.name, ignoreCase = true) }.distinctBy { it.lowercase() }
+                if (names.isNotEmpty()) addView(PlentyUi.text(context, names.joinToString(" · "), 0.82f).apply { alpha = 0.8f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            contentDescription = e.name + ", " + e.sci
+            if (e.isToxic) addView(PlentyUi.text(context, getString(R.string.pl_toxic_badge), 0.78f, color = Bits.danger(context), bold = true).apply { setPadding(Bits.dp(context, 8), 0, 0, 0) })
+            contentDescription = listOfNotNull(e.name, e.sci.ifEmpty { null }, if (e.isToxic) getString(R.string.pl_toxic_badge) else null).joinToString(", ")
             Bits.clickable(this) { create(this@AddPlantActivity, e.name, e.sci, "", e, null, wishlist) }
         })
     }
