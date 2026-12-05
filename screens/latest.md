@@ -1,18 +1,15 @@
 # screens: success
 
-- commit: 805e267916c129317fc06523889b9efdf6e980af
-- ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47501620639
-- time: 2026-12-05T09:30:25Z
+- commit: 97d3cd627a48b73f6ce3cf830a68e48da2742fa5
+- ref: dev
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47513846485
+- time: 2026-12-05T11:43:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
@@ -26,8 +23,11 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
+
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:163:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -36,7 +36,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796461310930.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796469582659.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -46,7 +46,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 37s
+BUILD SUCCESSFUL in 2m 30s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -74,10 +74,8 @@ Screen: normal, 1080x2400
 - light: main screen: opened Monstera. Water · Lounge · 1 day late
 - light: tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
 - light: tab Plants, tab 2 of 4: opened Basil. Home. Needs care
-- light: tab Scan, tab 3 of 4: opened Identify a plant. Take a photo and find out what it is
-- light: tab Tools, tab 4 of 4: opened Light meter
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
+- light: tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
+- light: tab Tools, tab 4 of 4: opened Pet and kid safety
 - Settings > Homes and spots, 1: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Edit Home: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Lounge · 3200 lux: opened a new screen or dialog
@@ -85,6 +83,8 @@ Screen: normal, 1080x2400
 - Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors: opened a new screen or dialog
 - Settings > Homes and spots, 1 > + Add a spot: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Add a home: opened a new screen or dialog
+- Settings > Plants and care: opened a new screen or dialog
+- Settings > Sources and AI: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
@@ -107,11 +107,11 @@ Screen: normal, 1080x2400
 - dark (true black): main screen: opened Monstera. Water · Lounge · 1 day late
 - dark (true black): tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
-- dark (true black): tab Scan, tab 3 of 4: opened Identify a plant. Take a photo and find out what it is
-- dark (true black): tab Tools, tab 4 of 4: opened Light meter
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
+- dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
+- dark (true black): tab Tools, tab 4 of 4: opened Pet and kid safety
 - Settings > Homes and spots, 1: opened a new screen or dialog
+- Settings > Plants and care: opened a new screen or dialog
+- Settings > Sources and AI: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
