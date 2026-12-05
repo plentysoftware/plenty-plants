@@ -57,6 +57,19 @@ object Reminders {
         }
     }
 
+    /**
+     * The daily reminder is on to start with, but Android 13+ needs notifications allowed: asked once, the first time
+     * a plant with a schedule is opened (so the question comes with a reason).
+     */
+    fun askOnce(a: org.fossify.commons.activities.BaseSimpleActivity) {
+        if (Build.VERSION.SDK_INT < 33 || !PlantsPrefs(a).remind) return
+        val p = a.getSharedPreferences("plenty_plants", Context.MODE_PRIVATE)
+        if (p.getBoolean("asked_notifications", false)) return
+        if (ContextCompat.checkSelfPermission(a, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        p.edit().putBoolean("asked_notifications", true).apply()
+        a.handleNotificationPermission { granted -> if (granted) schedule(a) }
+    }
+
     /** Builds and shows today's reminder (background thread). */
     fun show(c: Context) {
         val prefs = PlantsPrefs(c)
