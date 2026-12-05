@@ -20,7 +20,6 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 import java.text.DateFormat
 import java.util.Date
 
@@ -58,7 +57,7 @@ class PlantActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 760)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 760)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         PlantStore.onChange(changed)
     }
@@ -93,7 +92,31 @@ class PlantActivity : PlantsBaseActivity() {
         top.colour()
         col.removeAllViews()
 
-        // the photo (tap to add another)
+        // the photo (tap to add another); no photo yet: a short tile to add one, not a big empty box
+        if (p.photos.isEmpty()) {
+            if (!p.viewOnly) col.addView(noPhotoTile())
+        } else col.addView(photoHeader(p))
+        nameBlock(p, homes)
+        afterHeader(p, homes, home)
+    }
+
+    private fun noPhotoTile(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER
+        background = PlentyUi.rounded(context, Bits.soft(context, 0xFF2D6A45.toInt()), 20)
+        minimumHeight = Bits.dp(context, 88)
+        setPadding(Bits.dp(context, 16), Bits.dp(context, 12), Bits.dp(context, 16), Bits.dp(context, 12))
+        addView(ImageView(context).apply {
+            setImageResource(R.drawable.pl_ic_photo)
+            imageTintList = ColorStateList.valueOf(Bits.green(context))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(Bits.dp(context, 24), Bits.dp(context, 24)).apply { marginEnd = Bits.dp(context, 10) })
+        addView(PlentyUi.text(context, getString(R.string.pl_add_photo), 1f, color = Bits.green(context), bold = true))
+        contentDescription = getString(R.string.pl_add_photo)
+        Bits.clickable(this) { addPhoto() }
+    }
+
+    private fun photoHeader(p: Plant): View {
         val header = FrameLayout(this)
         val pic = Bits.photo(this, p, 220, radiusDp = 24, widthMatch = true)
         header.addView(pic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Bits.dp(this, if (PlentyUi.isShort(this)) 150 else 220)))
@@ -106,10 +129,12 @@ class PlantActivity : PlantsBaseActivity() {
             Bits.clickable(this) { timeline(p) }
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.START).apply { setMargins(Bits.dp(this@PlantActivity, 10), 0, 0, Bits.dp(this@PlantActivity, 14)) })
         pic.contentDescription = getString(R.string.pl_photo_of, p.name)
-        if (p.photos.isNotEmpty()) Bits.clickable(pic) { timeline(p) }
-        col.addView(header)
+        Bits.clickable(pic) { timeline(p) }
+        return header
+    }
 
-        // name and where it lives
+    /** The name, scientific name and family, and chips for where it lives, its status and whose it is. */
+    private fun nameBlock(p: Plant, homes: List<Home>) {
         col.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 6), Bits.dp(context, 14), Bits.dp(context, 6), Bits.dp(context, 4))
@@ -128,7 +153,9 @@ class PlantActivity : PlantsBaseActivity() {
             Bits.whose(context, p.owner, p.share)?.let { w -> chips.add(Bits.chip(context, w + if (p.viewOnly) " · " + getString(R.string.pl_view_only) else "", false) {}) }
             addView(Bits.flow(context, chips).apply { setPadding(0, Bits.dp(context, 10), 0, 0) })
         })
+    }
 
+    private fun afterHeader(p: Plant, homes: List<Home>, home: Home?) {
         safetyCard(p)?.let { col.addView(it) }
 
         if (p.isGrowing && !p.viewOnly) col.addView(Bits.row(this,
@@ -141,9 +168,9 @@ class PlantActivity : PlantsBaseActivity() {
                 startActivity(Intent(this, DiagnoseActivity::class.java).putExtra(DiagnoseActivity.EXTRA_PLANT, p.id))
             },
         ))
-        if (p.status == Plant.WISHLIST) col.addView(Bits.button(this, getString(R.string.pl_got_it_now), true, org.fossify.commons.R.drawable.ic_check_vector) {
+        if (p.status == Plant.WISHLIST && !p.viewOnly) col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_got_it_now), true, org.fossify.commons.R.drawable.ic_check_vector) {
             ensureBackgroundThread { store.save(p.copy(status = Plant.GROWING, created = System.currentTimeMillis(), last = Task.entries.associate { it.key to System.currentTimeMillis() })) }
-        })
+        }))
 
         if (p.checkAt > 0) col.addView(Bits.card(this) {
             background = PlentyUi.rounded(context, Bits.soft(context, 0xFF8A4A00.toInt()), 18)
@@ -286,7 +313,7 @@ class PlantActivity : PlantsBaseActivity() {
         if (p.every(t) > 0) choices.add(PlentyChoice(getString(R.string.pl_turn_off_task), getString(R.string.pl_turn_off_task_info)) {
             ensureBackgroundThread { store.save(p.copy(every = p.every - t.key)) }
         })
-        PlentyDialogs.choose(this, Care.taskName(this, t), null, choices)
+        Sheet.choose(this, Care.taskName(this, t), null, choices)
     }
 
     private fun howOften(p: Plant, t: Task) {
@@ -296,11 +323,11 @@ class PlantActivity : PlantsBaseActivity() {
             Task.MIST -> listOf(1, 2, 3, 5, 7)
             else -> listOf(7, 14, 30, 60)
         }
-        PlentyDialogs.choose(this, getString(R.string.pl_how_often), getString(R.string.pl_how_often_info), options.map { n ->
-            PlentyChoice(Bits.everyWords(this, n) + if (p.every(t) == n) " ✓" else "") {
+        Sheet.choose(this, getString(R.string.pl_how_often), getString(R.string.pl_how_often_info), options.map { n ->
+            PlentyChoice(Bits.everyWords(this, n)) {
                 ensureBackgroundThread { store.save(p.copy(every = p.every + (t.key to n), last = if (p.last(t) == 0L) p.last + (t.key to System.currentTimeMillis()) else p.last)) }
             }
-        })
+        }, picked = options.indexOf(p.every(t)))
     }
 
     private fun safetyCard(p: Plant): View? {
@@ -312,8 +339,8 @@ class PlantActivity : PlantsBaseActivity() {
                 val who = if (e?.toxic == "cats-severe") getString(R.string.pl_toxic_cats) else getString(R.string.pl_toxic_pets)
                 addView(Bits.iconLine(context, R.drawable.pl_ic_shield, who, Bits.danger(context), bold = true))
                 if (p.toxicNote.isNotEmpty()) addView(PlentyUi.text(context, p.toxicNote, 0.9f).apply { setPadding(Bits.dp(context, 32), Bits.dp(context, 4), 0, 0) })
-                if (prefs.hasPets || prefs.household.contains("kids")) addView(PlentyUi.text(context, getString(R.string.pl_toxic_keep_away), 0.88f, bold = true).apply { setPadding(Bits.dp(context, 32), Bits.dp(context, 6), 0, 0) })
-                addView(PlentyUi.text(context, getString(R.string.pl_toxic_source), 0.78f).apply { alpha = 0.75f; setPadding(Bits.dp(context, 32), Bits.dp(context, 6), 0, 0) })
+                val keep = if (prefs.hasPets || prefs.household.contains("kids")) getString(R.string.pl_toxic_keep_away) + " " else ""
+                addView(PlentyUi.text(context, keep + getString(R.string.pl_toxic_source), 0.85f).apply { alpha = 0.85f; setPadding(Bits.dp(context, 32), Bits.dp(context, 4), 0, 0) })
             }
             p.toxicity == Plant.SAFE -> Bits.card(this) {
                 addView(Bits.iconLine(context, R.drawable.pl_ic_shield, getString(R.string.pl_safe_pets), Bits.green(context)), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -350,7 +377,13 @@ class PlantActivity : PlantsBaseActivity() {
             if (wikiOn) {
                 val w = wiki
                 if (w != null && w.isNotEmpty()) {
-                    addView(PlentyUi.text(context, w, 0.9f).apply { setPadding(0, Bits.dp(context, if (e != null) 12 else 0), 0, 0) })
+                    addView(PlentyUi.text(context, w, 0.9f).apply {
+                        setPadding(0, Bits.dp(context, if (e != null) 12 else 0), 0, 0)
+                        maxLines = 4
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        contentDescription = w
+                        Bits.clickable(this) { maxLines = if (maxLines == 4) Int.MAX_VALUE else 4 }
+                    })
                     addView(PlentyUi.text(context, getString(R.string.pl_from_wikipedia), 0.78f, color = Bits.accentText(context), bold = true).apply {
                         setPadding(0, Bits.dp(context, 6), 0, 0)
                         minHeight = Bits.dp(context, 40)
@@ -417,7 +450,7 @@ class PlantActivity : PlantsBaseActivity() {
     // ------------------------------------------------------------------------------------------------ actions
 
     private fun addPhoto() {
-        PlentyDialogs.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_add_photo_info), listOf(
+        Sheet.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_add_photo_info), listOf(
             PlentyChoice(getString(R.string.pl_take_photo)) { photos.take() },
             PlentyChoice(getString(R.string.pl_pick_photo)) { photos.pick() },
         ))
@@ -431,7 +464,7 @@ class PlantActivity : PlantsBaseActivity() {
     }
 
     private fun edit(p: Plant) {
-        PlentyDialogs.choose(this, getString(R.string.pl_edit), null, listOf(
+        Sheet.choose(this, getString(R.string.pl_edit), null, listOf(
             PlentyChoice(getString(R.string.pl_edit_name), p.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_edit_name), getString(R.string.pl_name_hint), p.name) { n -> ensureBackgroundThread { store.save(p.copy(name = n)) } }
             },
@@ -445,16 +478,16 @@ class PlantActivity : PlantsBaseActivity() {
             },
             PlentyChoice(getString(R.string.pl_edit_care_from), Library.get(this, p.careKey)?.name ?: getString(R.string.pl_not_set)) { pickLibrary(p) },
             PlentyChoice(getString(R.string.pl_edit_safety), when (p.toxicity) { Plant.TOXIC -> getString(R.string.pl_toxic_badge); Plant.SAFE -> getString(R.string.pl_safe_short); else -> getString(R.string.pl_not_known) }) {
-                PlentyDialogs.choose(this, getString(R.string.pl_edit_safety), getString(R.string.pl_edit_safety_info), listOf(
+                Sheet.choose(this, getString(R.string.pl_edit_safety), getString(R.string.pl_edit_safety_info), listOf(
                     PlentyChoice(getString(R.string.pl_toxic_badge)) { ensureBackgroundThread { store.save(p.copy(toxicity = Plant.TOXIC)) } },
                     PlentyChoice(getString(R.string.pl_safe_short)) { ensureBackgroundThread { store.save(p.copy(toxicity = Plant.SAFE)) } },
                     PlentyChoice(getString(R.string.pl_not_known)) { ensureBackgroundThread { store.save(p.copy(toxicity = "")) } },
-                ))
+                ), picked = when (p.toxicity) { Plant.TOXIC -> 0; Plant.SAFE -> 1; else -> 2 })
             },
             PlentyChoice(getString(R.string.pl_edit_light_need), Bits.lightName(this, p.lightNeed)) {
-                PlentyDialogs.choose(this, getString(R.string.pl_edit_light_need), null, Light.entries.map { l ->
+                Sheet.choose(this, getString(R.string.pl_edit_light_need), null, Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this, l.key)) { ensureBackgroundThread { store.save(p.copy(lightNeed = l.key)) } }
-                })
+                }, picked = Light.entries.indexOf(Light.of(p.lightNeed)))
             },
             PlentyChoice(getString(R.string.pl_edit_pot), if (p.potCm > 0) getString(R.string.pl_cm, p.potCm) else getString(R.string.pl_not_set)) {
                 PlentyDialogs.ask(this, getString(R.string.pl_edit_pot), getString(R.string.pl_pot_hint), if (p.potCm > 0) p.potCm.toString() else "") { v ->
@@ -470,7 +503,7 @@ class PlantActivity : PlantsBaseActivity() {
 
     private fun pickLibrary(p: Plant) {
         val entries = Library.all(this).sortedBy { it.name }
-        PlentyDialogs.choose(this, getString(R.string.pl_edit_care_from), getString(R.string.pl_edit_care_from_info), entries.map { e ->
+        Sheet.choose(this, getString(R.string.pl_edit_care_from), getString(R.string.pl_edit_care_from_info), entries.map { e ->
             PlentyChoice(e.name, e.sci) {
                 ensureBackgroundThread { store.save(Library.applyTo(p, e).copy(last = p.last, scientific = p.scientific.ifEmpty { e.sci })) }
             }
@@ -486,40 +519,39 @@ class PlantActivity : PlantsBaseActivity() {
                     PlentyDialogs.show(this, getString(R.string.pl_edit_sensor), Sensors.problem ?: getString(R.string.pl_sensors_none), getString(org.fossify.commons.R.string.ok), {})
                     return@runOnUiThread
                 }
-                PlentyDialogs.choose(this, getString(R.string.pl_edit_sensor), getString(R.string.pl_sensor_pick_info), list.map { s ->
+                Sheet.choose(this, getString(R.string.pl_edit_sensor), getString(R.string.pl_sensor_pick_info), list.map { s ->
                     PlentyChoice(s.name, getString(R.string.pl_percent, s.value)) { ensureBackgroundThread { store.save(p.copy(sensor = s.entity)) } }
                 } + PlentyChoice(getString(R.string.pl_no_sensor)) { ensureBackgroundThread { store.save(p.copy(sensor = "")) } })
             }
         }
     }
 
+    @Suppress("UNUSED_PARAMETER")
     private fun more(p: Plant, anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.pl_move)
-        menu.menu.add(0, 2, 1, R.string.pl_change_status)
-        menu.menu.add(0, 3, 2, R.string.pl_add_cutting)
-        menu.menu.add(0, 4, 3, R.string.pl_share_plant)
-        menu.menu.add(0, 5, 4, R.string.pl_pot_label)
-        menu.menu.add(0, 6, 5, R.string.pl_delete)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                1 -> move(p)
-                2 -> status(p)
-                3 -> addCutting(p)
-                4 -> share(p)
-                5 -> Labels.share(this, listOf(p))
-                6 -> PlentyDialogs.show(this, getString(R.string.pl_delete_x, p.name), getString(R.string.pl_delete_info), getString(R.string.pl_delete), {
+        Sheet.list(this, p.name, null, listOf(
+            Sheet.Item(getString(R.string.pl_move), Bits.where(this, p, store.homes()), icon = org.fossify.commons.R.drawable.ic_move_vector) { move(p) },
+            Sheet.Item(getString(R.string.pl_change_status), statusName(p.status), icon = R.drawable.pl_ic_plants) { status(p) },
+            Sheet.Item(getString(R.string.pl_add_cutting), icon = R.drawable.pl_ic_cutting) { addCutting(p) },
+            Sheet.Item(getString(R.string.pl_share_plant), icon = org.fossify.commons.R.drawable.ic_share_vector) { share(p) },
+            Sheet.Item(getString(R.string.pl_pot_label), icon = R.drawable.pl_ic_qr) { Labels.share(this, listOf(p)) },
+            Sheet.Item(getString(R.string.pl_delete), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
+                PlentyDialogs.show(this, getString(R.string.pl_delete_x, p.name), getString(R.string.pl_delete_info), getString(R.string.pl_delete), {
                     ensureBackgroundThread {
                         store.delete(p)
                         if (p.remote.isNotEmpty()) PlantsSync.deleteRemote(this, PlantsSync.PLANTS, p.remote) else PlantsSync.soon(this)
                     }
                     finish()
                 }, getString(org.fossify.commons.R.string.cancel))
-            }
-            true
-        }
-        menu.show()
+            },
+        ))
     }
+
+    private fun statusName(s: String) = getString(when (s) {
+        Plant.PROPAGATING -> R.string.pl_status_propagating
+        Plant.WISHLIST -> R.string.pl_status_wishlist
+        Plant.GONE -> R.string.pl_status_gone
+        else -> R.string.pl_status_growing
+    })
 
     private fun move(p: Plant) {
         PlacePicker.pick(this, p.homeId, p.spotId) { homeId, spotId ->
@@ -534,12 +566,12 @@ class PlantActivity : PlantsBaseActivity() {
     }
 
     private fun status(p: Plant) {
-        PlentyDialogs.choose(this, getString(R.string.pl_change_status), null, listOf(
+        Sheet.choose(this, getString(R.string.pl_change_status), null, listOf(
             PlentyChoice(getString(R.string.pl_status_growing), getString(R.string.pl_status_growing_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.GROWING)) } },
             PlentyChoice(getString(R.string.pl_status_propagating), getString(R.string.pl_status_propagating_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.PROPAGATING)) } },
             PlentyChoice(getString(R.string.pl_status_wishlist), getString(R.string.pl_status_wishlist_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.WISHLIST)) } },
             PlentyChoice(getString(R.string.pl_status_gone), getString(R.string.pl_status_gone_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.GONE)) } },
-        ))
+        ), picked = listOf(Plant.GROWING, Plant.PROPAGATING, Plant.WISHLIST, Plant.GONE).indexOf(p.status))
     }
 
     private fun addCutting(p: Plant) = addCutting(this, p)

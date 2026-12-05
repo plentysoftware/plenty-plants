@@ -19,7 +19,6 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 import java.io.File
 
 /**
@@ -55,7 +54,7 @@ class IdentifyActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         Photos.sweep(this)
         intent.getStringExtra(EXTRA_SCAN)?.let { reopen(it) }
@@ -112,11 +111,11 @@ class IdentifyActivity : PlantsBaseActivity() {
                 setPadding(0, Bits.dp(context, 16), 0, Bits.dp(context, 16))
                 addView(ProgressBar(context), LinearLayout.LayoutParams(Bits.dp(context, 36), Bits.dp(context, 36)))
                 addView(PlentyUi.text(context, getString(R.string.pl_identifying), 1f, bold = true).apply { setPadding(Bits.dp(context, 12), 0, 0, 0) })
-            }) else col.addView(Bits.button(this, getString(R.string.pl_identify), true, R.drawable.pl_ic_identify) { run() })
+            }) else col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_identify), true, R.drawable.pl_ic_identify) { run() }))
         }
         col.addView(Bits.label(this, getString(R.string.pl_tips_for_photos)))
         col.addView(Bits.card(this, vertical = true) {
-            addView(PlentyUi.text(context, getString(R.string.pl_photo_tips), 0.9f))
+            addView(PlentyUi.text(context, getString(R.string.pl_photo_tips), 0.9f).apply { setLineSpacing(Bits.dp(context, 4).toFloat(), 1f) })
         })
         sourcesNote()
     }
@@ -144,15 +143,15 @@ class IdentifyActivity : PlantsBaseActivity() {
     }
 
     private fun photoMenu(i: Int) {
-        PlentyDialogs.choose(this, getString(R.string.pl_photo_n, i + 1), getString(R.string.pl_organ_info), ORGANS.map { o ->
-            PlentyChoice(organName(o) + if (shots[i].organ == o) " ✓" else "") {
+        Sheet.choose(this, getString(R.string.pl_photo_n, i + 1), getString(R.string.pl_organ_info), ORGANS.map { o ->
+            PlentyChoice(organName(o)) {
                 shots[i] = ScanPhoto(shots[i].file, o)
                 draw()
             }
         } + PlentyChoice(getString(R.string.pl_remove_photo), danger = true) {
             shots.removeAt(i)
             draw()
-        })
+        }, picked = ORGANS.indexOf(shots[i].organ))
     }
 
     private fun organName(o: String) = getString(when (o) {
@@ -316,7 +315,7 @@ class IdentifyActivity : PlantsBaseActivity() {
 /** Small pieces of the Sources settings that other screens use too. */
 object SourcesUi {
     fun plantNetKey(a: android.app.Activity, then: () -> Unit) {
-        PlentyDialogs.choose(a, "Pl@ntNet", a.getString(R.string.pl_plantnet_key_how), listOf(
+        Sheet.choose(a, "Pl@ntNet", a.getString(R.string.pl_plantnet_key_how), listOf(
             PlentyChoice(a.getString(R.string.pl_plantnet_get_key), "my.plantnet.org") { Photos.openUrl(a, "https://my.plantnet.org/") },
             PlentyChoice(a.getString(R.string.pl_plantnet_paste_key)) {
                 PlentyDialogs.ask(a, a.getString(R.string.pl_plantnet_paste_key), a.getString(R.string.pl_api_key_hint), Sources.plantNetKey(a), password = true,
