@@ -1,18 +1,15 @@
 # screens-sideways: success
 
-- commit: 805e267916c129317fc06523889b9efdf6e980af
-- ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47501620639
-- time: 2026-12-05T09:25:25Z
+- commit: 97d3cd627a48b73f6ce3cf830a68e48da2742fa5
+- ref: dev
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47513846485
+- time: 2026-12-05T11:34:21Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
@@ -50,8 +47,11 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
+
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:163:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -60,7 +60,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796461310930.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796469582659.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -70,7 +70,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 37s
+BUILD SUCCESSFUL in 2m 30s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -82,8 +82,6 @@ Screen: sideways, 2400x1080
 ## light
 
 - test data from tools/screens_seed.sh: added
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
 - Settings > Homes and spots, 1: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Edit Home: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Lounge · 3200 lux: opened a new screen or dialog
@@ -91,6 +89,8 @@ Screen: sideways, 2400x1080
 - Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors: opened a new screen or dialog
 - Settings > Homes and spots, 1 > + Add a spot: opened a new screen or dialog
 - Settings > Homes and spots, 1 > Add a home: opened a new screen or dialog
+- Settings > Plants and care: opened a new screen or dialog
+- Settings > Sources and AI: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
@@ -109,9 +109,9 @@ Screen: sideways, 2400x1080
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
 - Settings > Homes and spots, 1: opened a new screen or dialog
+- Settings > Plants and care: opened a new screen or dialog
+- Settings > Sources and AI: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog

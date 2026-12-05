@@ -38,50 +38,50 @@ light: top bar Change home
 ![light: settings](shots/009-light-settings.png)  
 light: settings
 
-![Settings > Plants and care, Seasons, weather, household](shots/010-settings-plants-and-care-seasons-weather-household.png)  
-Settings > Plants and care, Seasons, weather, household
-
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-
-![Settings > Sources and AI, Where answers come from · AI off](shots/011-settings-sources-and-ai-where-answers-come-from-ai-off.png)  
-Settings > Sources and AI, Where answers come from · AI off
-
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
-
-![Settings > Homes and spots, 1](shots/012-settings-homes-and-spots-1.png)  
+![Settings > Homes and spots, 1](shots/010-settings-homes-and-spots-1.png)  
 Settings > Homes and spots, 1
 
 - Settings > Homes and spots, 1: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > Edit Home](shots/013-settings-homes-and-spots-1-edit-home.png)  
+![Settings > Homes and spots, 1 > Edit Home](shots/011-settings-homes-and-spots-1-edit-home.png)  
 Settings > Homes and spots, 1 > Edit Home
 
 - Settings > Homes and spots, 1 > Edit Home: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > Lounge · 3200 lux](shots/014-settings-homes-and-spots-1-lounge-3200-lux.png)  
+![Settings > Homes and spots, 1 > Lounge · 3200 lux](shots/012-settings-homes-and-spots-1-lounge-3200-lux.png)  
 Settings > Homes and spots, 1 > Lounge · 3200 lux
 
 - Settings > Homes and spots, 1 > Lounge · 3200 lux: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > Bedroom · Medium light](shots/015-settings-homes-and-spots-1-bedroom-medium-light.png)  
+![Settings > Homes and spots, 1 > Bedroom · Medium light](shots/013-settings-homes-and-spots-1-bedroom-medium-light.png)  
 Settings > Homes and spots, 1 > Bedroom · Medium light
 
 - Settings > Homes and spots, 1 > Bedroom · Medium light: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors](shots/016-settings-homes-and-spots-1-back-patio-full-sun-outdoors.png)  
+![Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors](shots/014-settings-homes-and-spots-1-back-patio-full-sun-outdoors.png)  
 Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors
 
 - Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > + Add a spot](shots/017-settings-homes-and-spots-1-add-a-spot.png)  
+![Settings > Homes and spots, 1 > + Add a spot](shots/015-settings-homes-and-spots-1-add-a-spot.png)  
 Settings > Homes and spots, 1 > + Add a spot
 
 - Settings > Homes and spots, 1 > + Add a spot: opened a new screen or dialog
 
-![Settings > Homes and spots, 1 > Add a home](shots/018-settings-homes-and-spots-1-add-a-home.png)  
+![Settings > Homes and spots, 1 > Add a home](shots/016-settings-homes-and-spots-1-add-a-home.png)  
 Settings > Homes and spots, 1 > Add a home
 
 - Settings > Homes and spots, 1 > Add a home: opened a new screen or dialog
+
+![Settings > Plants and care](shots/017-settings-plants-and-care.png)  
+Settings > Plants and care
+
+- Settings > Plants and care: opened a new screen or dialog
+
+![Settings > Sources and AI](shots/018-settings-sources-and-ai.png)  
+Settings > Sources and AI
+
+- Settings > Sources and AI: opened a new screen or dialog
 
 ![Settings > Make it yours](shots/019-settings-make-it-yours.png)  
 Settings > Make it yours
@@ -180,20 +180,20 @@ dark (true black): top bar Change home
 ![dark (true black): settings](shots/039-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plants and care, Seasons, weather, household](shots/040-settings-plants-and-care-seasons-weather-household.png)  
-Settings > Plants and care, Seasons, weather, household
-
-- Settings > Plants and care, Seasons, weather, household: opened a new screen or dialog
-
-![Settings > Sources and AI, Where answers come from · AI off](shots/041-settings-sources-and-ai-where-answers-come-from-ai-off.png)  
-Settings > Sources and AI, Where answers come from · AI off
-
-- Settings > Sources and AI, Where answers come from · AI off: opened a new screen or dialog
-
-![Settings > Homes and spots, 1](shots/042-settings-homes-and-spots-1.png)  
+![Settings > Homes and spots, 1](shots/040-settings-homes-and-spots-1.png)  
 Settings > Homes and spots, 1
 
 - Settings > Homes and spots, 1: opened a new screen or dialog
+
+![Settings > Plants and care](shots/041-settings-plants-and-care.png)  
+Settings > Plants and care
+
+- Settings > Plants and care: opened a new screen or dialog
+
+![Settings > Sources and AI](shots/042-settings-sources-and-ai.png)  
+Settings > Sources and AI
+
+- Settings > Sources and AI: opened a new screen or dialog
 
 ![Settings > Make it yours](shots/043-settings-make-it-yours.png)  
 Settings > Make it yours
