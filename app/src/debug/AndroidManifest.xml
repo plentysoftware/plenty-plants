@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets the screen tour (tools/tour.py) open each screen straight from adb. Release builds keep
+     every one of these screens private to the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:name="org.plentysoftware.plants.PlantActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.AddPlantActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.IdentifyActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.DiagnoseActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.LightMeterActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.ToolActivity" android:exported="true" tools:replace="android:exported" />
+        <activity android:name="org.plentysoftware.plants.HomesActivity" android:exported="true" tools:replace="android:exported" />
+    </application>
+</manifest>

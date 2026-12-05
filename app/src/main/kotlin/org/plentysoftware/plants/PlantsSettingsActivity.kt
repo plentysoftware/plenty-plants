@@ -223,8 +223,8 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
             SettingsSection(
                 s(R.string.ps_section_areas), Sources.AREAS.map { area ->
                     SettingsRow.Page(areaName(area), areaIcon(area), AREA + area, summary = {
-                        val on = Sources.active(this, area)
-                        resources.getQuantityString(R.plurals.ps_sources_on, on.size, on.size) + if (on.isNotEmpty()) ": " + on.joinToString(", ") { it.name } else ""
+                        val on = Sources.active(this, area).size
+                        resources.getQuantityString(R.plurals.ps_sources_on, on, on)
                     })
                 }
             ),
