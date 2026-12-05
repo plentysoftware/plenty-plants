@@ -1,9 +1,9 @@
 # build: success
 
-- commit: 97d3cd627a48b73f6ce3cf830a68e48da2742fa5
+- commit: 171ef0ac60a779c3da9ba2bd6e23d635ed599d4d
 - ref: dev
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47513837084
-- time: 2026-12-05T11:21:21Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47514948977
+- time: 2026-12-05T11:35:03Z
 
 ## Errors
 ```
@@ -94,8 +94,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 > Task :app:mergeLibDexFossDebug
 
@@ -106,8 +106,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796469565893.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796470346340.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 56s
+BUILD SUCCESSFUL in 2m 35s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
