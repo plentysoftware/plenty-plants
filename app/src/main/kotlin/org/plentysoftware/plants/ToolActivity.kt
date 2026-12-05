@@ -258,7 +258,7 @@ class ToolActivity : PlantsBaseActivity() {
         val safe = Library.all(this).filter { it.toxic == "safe" && it.kind == "indoor" }.sortedBy { it.name }
         if (safe.isNotEmpty()) {
             col.addView(Bits.label(this, getString(R.string.pl_safe_to_try)))
-            col.addView(Bits.flow(this, safe.map { e -> Bits.chip(this, e.name, false) { libraryEntry(e) } }))
+            col.addView(Bits.flow(this, safe.map { e -> Bits.chip(this, e.name, false, toggle = false) { libraryEntry(e) } }))
         }
         col.addView(Bits.label(this, getString(R.string.pl_if_eaten)))
         col.addView(Bits.card(this, vertical = true) {
@@ -428,8 +428,8 @@ class ToolActivity : PlantsBaseActivity() {
         }) else {
             col.addView(Bits.label(this, getString(R.string.pl_away_for)))
             col.addView(Bits.flow(this, listOf(3, 7, 14, 21).map { d ->
-                Bits.chip(this, resources.getQuantityString(R.plurals.pl_days, d, d), false) { setAway(Care.startOfDay() + (d + 1) * 86_400_000L) }
-            } + Bits.chip(this, getString(R.string.pl_pick_date), false) {
+                Bits.chip(this, resources.getQuantityString(R.plurals.pl_days, d, d), false, toggle = false) { setAway(Care.startOfDay() + (d + 1) * 86_400_000L) }
+            } + Bits.chip(this, getString(R.string.pl_pick_date), false, toggle = false) {
                 val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 7) }
                 DatePickerDialog(this, { _, y, m, d ->
                     setAway(Care.startOfDay(Calendar.getInstance().apply { set(y, m, d) }.timeInMillis) + 86_400_000L)
@@ -617,7 +617,7 @@ class ToolActivity : PlantsBaseActivity() {
                 val sub = listOf(s.amount, s.note).filter { it.isNotBlank() }.joinToString(" · ")
                 if (sub.isNotEmpty()) addView(PlentyUi.text(context, sub, 0.85f).apply { alpha = 0.8f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(Bits.chip(context, getString(if (s.low) R.string.pl_running_low else R.string.pl_plenty_left), s.low) {
+            addView(Bits.chip(context, getString(if (s.low) R.string.pl_running_low else R.string.pl_plenty_left), s.low, toggle = false) {
                 ensureBackgroundThread { store.saveSupply(s.copy(low = !s.low)) }
             })
             contentDescription = s.name + if (s.low) ", " + getString(R.string.pl_running_low) else ""

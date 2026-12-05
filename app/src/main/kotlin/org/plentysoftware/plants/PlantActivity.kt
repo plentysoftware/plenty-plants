@@ -144,13 +144,13 @@ class PlantActivity : PlantsBaseActivity() {
                 alpha = 0.85f
             })
             val chips = ArrayList<View>()
-            chips.add(Bits.chip(context, Bits.where(context, p, homes), false) { if (!p.viewOnly) move(p) })
+            chips.add(Bits.chip(context, Bits.where(context, p, homes), false, toggle = false) { if (!p.viewOnly) move(p) })
             when (p.status) {
-                Plant.WISHLIST -> chips.add(Bits.chip(context, getString(R.string.pl_status_wishlist), true) { status(p) })
-                Plant.PROPAGATING -> chips.add(Bits.chip(context, getString(R.string.pl_status_propagating), true) { status(p) })
-                Plant.GONE -> chips.add(Bits.chip(context, getString(R.string.pl_status_gone), true) { status(p) })
+                Plant.WISHLIST -> chips.add(Bits.chip(context, getString(R.string.pl_status_wishlist), true, toggle = false) { status(p) })
+                Plant.PROPAGATING -> chips.add(Bits.chip(context, getString(R.string.pl_status_propagating), true, toggle = false) { status(p) })
+                Plant.GONE -> chips.add(Bits.chip(context, getString(R.string.pl_status_gone), true, toggle = false) { status(p) })
             }
-            Bits.whose(context, p.owner, p.share)?.let { w -> chips.add(Bits.chip(context, w + if (p.viewOnly) " · " + getString(R.string.pl_view_only) else "", false) {}) }
+            Bits.whose(context, p.owner, p.share)?.let { w -> chips.add(Bits.chip(context, w + if (p.viewOnly) " · " + getString(R.string.pl_view_only) else "", false, toggle = false) {}) }
             addView(Bits.flow(context, chips).apply { setPadding(0, Bits.dp(context, 10), 0, 0) })
         })
     }
@@ -396,7 +396,7 @@ class PlantActivity : PlantsBaseActivity() {
                 }
             }
             if (links.isNotEmpty()) addView(Bits.flow(context, links.map { s ->
-                Bits.chip(context, getString(R.string.pl_read_on, s.name), false) {
+                Bits.chip(context, getString(R.string.pl_read_on, s.name), false, toggle = false) {
                     Photos.openUrl(this@PlantActivity, SourcesUi.link(s.url, p.name, p.scientific))
                 }
             }).apply { setPadding(0, Bits.dp(context, 10), 0, 0) })

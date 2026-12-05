@@ -83,10 +83,10 @@ class HomesActivity : PlantsBaseActivity() {
                 })
                 addView(Bits.label(context, getString(R.string.pl_spots)))
                 val spotViews = h.spots.map { s ->
-                    Bits.chip(context, s.name + " · " + (if (s.lux > 0) getString(R.string.pl_lux_short, s.lux) else Bits.lightName(context, s.light)) + if (s.outdoors) " · " + getString(R.string.pl_outdoors) else "", false) {
+                    Bits.chip(context, s.name + " · " + (if (s.lux > 0) getString(R.string.pl_lux_short, s.lux) else Bits.lightName(context, s.light)) + if (s.outdoors) " · " + getString(R.string.pl_outdoors) else "", false, toggle = false) {
                         if (h.isMine) editSpot(h, s)
                     }
-                } + if (h.isMine) listOf(Bits.chip(context, "+ " + getString(R.string.pl_add_spot), false) { addSpot(h) {} }) else emptyList()
+                } + if (h.isMine) listOf(Bits.chip(context, "+ " + getString(R.string.pl_add_spot), false, toggle = false) { addSpot(h) {} }) else emptyList()
                 addView(Bits.flow(context, spotViews))
                 if (h.id != prefs.home && store.homes().size > 1) addView(Bits.row(context, Bits.button(context, getString(R.string.pl_show_this_home), false) {
                     prefs.home = h.id
