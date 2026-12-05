@@ -173,8 +173,10 @@ class ToolActivity : PlantsBaseActivity() {
                 setPadding(Bits.dp(context, 12), 0, 0, 0)
                 addView(PlentyUi.text(context, p?.name ?: getString(R.string.pl_any_plant), 1f, bold = true))
                 if (p != null) {
-                    val last = p.last(Task.REPOT).takeIf { it > 0 } ?: p.created
-                    addView(PlentyUi.text(context, getString(R.string.pl_repot_last, PlentyUi.ago(context, last)) +
+                    val repotted = p.log.lastOrNull { it.kind == LogEntry.REPOT }?.at
+                    val words = if (repotted != null) getString(R.string.pl_repot_last, PlentyUi.ago(context, repotted))
+                    else getString(R.string.pl_repot_since, PlentyUi.ago(context, p.created))
+                    addView(PlentyUi.text(context, words +
                         if (p.potCm > 0) " · " + getString(R.string.pl_cm, p.potCm) else "", 0.85f).apply { alpha = 0.8f })
                 }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -193,7 +195,7 @@ class ToolActivity : PlantsBaseActivity() {
         )
         col.addView(Bits.flow(this, signs.map { (k, s) -> Bits.chip(this, getString(s), k in repotSigns) { if (k in repotSigns) repotSigns.remove(k) else repotSigns.add(k); draw() } }))
         // two years in the same mix counts as a sign of its own
-        val years = p?.let { (System.currentTimeMillis() - (it.last(Task.REPOT).takeIf { t -> t > 0 } ?: it.created)) / (365.25 * 86_400_000L) } ?: 0.0
+        val years = p?.let { (System.currentTimeMillis() - (it.log.lastOrNull { e -> e.kind == LogEntry.REPOT }?.at ?: it.created)) / (365.25 * 86_400_000L) } ?: 0.0
         var score = repotSigns.sumOf { if (it == "roots_out" || it == "circling" || it == "pushed_up") 2 else 1 }
         if (years >= 2) score += 2
         val home = store.home(p?.homeId) ?: store.home(prefs.home) ?: store.homes().firstOrNull()

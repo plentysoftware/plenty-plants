@@ -75,11 +75,14 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
         super.onResume()
         paint(top)
         sensor?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+        handler.removeCallbacks(ticker)
+        handler.post(ticker)
     }
 
     override fun onPause() {
         super.onPause()
         sensors?.unregisterListener(this)
+        handler.removeCallbacks(ticker)
         if (measuring) {
             measuring = false
             measureButton.text = getString(R.string.pl_measure)
@@ -153,14 +156,28 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
 
     override fun onSensorChanged(event: SensorEvent) {
         lux = event.values.firstOrNull() ?: return
-        if (measuring) {
-            samples.add(lux)
-            val left = 20 - ((SystemClock.elapsedRealtime() - measureStart) / 1000).toInt()
-            if (left <= 0) finishMeasure() else measureButton.text = getString(R.string.pl_measuring_left, left)
-        }
+        if (measuring) samples.add(lux)
         chart.add(lux)
         show()
     }
+
+    /**
+     * Light sensors only report when the light changes, so in steady light there may be no new reading for a while:
+     * every half second the current reading counts as a sample, the countdown moves on, and the graph keeps going.
+     */
+    private val ticker = object : Runnable {
+        override fun run() {
+            if (sensor == null) return
+            chart.add(lux)
+            if (measuring) {
+                samples.add(lux)
+                val left = 20 - ((SystemClock.elapsedRealtime() - measureStart) / 1000).toInt()
+                if (left <= 0) finishMeasure() else measureButton.text = getString(R.string.pl_measuring_left, left)
+            }
+            handler.postDelayed(this, 500)
+        }
+    }
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
