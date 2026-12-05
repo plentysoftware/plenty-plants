@@ -286,7 +286,7 @@
     <string name="pl_label_not_here">That plant isn\'t on this phone</string>
     <string name="pl_label_not_plants">That isn\'t a Plenty Plants label</string>
     <string name="pl_labels_failed">Couldn\'t make the labels</string>
-    <string name="pl_labels_info">Pick plants for a sheet of QR labels (A4, 15 to a page). Scanning one opens the plant on anyone\'s phone in the household.</string>
+    <string name="pl_labels_info">QR labels for your pots, 15 to an A4 sheet. Scanning one opens the plant on any phone in the household.</string>
     <string name="pl_labels_making">Making the labels…</string>
     <string name="pl_labels_title">Plant labels</string>
     <string name="pl_last_x">last %1$s</string>
@@ -480,7 +480,7 @@
     <string name="pl_sensor_unused">Not used by a plant</string>
     <string name="pl_sensor_in_use">Uses this sensor. Tap to stop.</string>
     <string name="pl_sensors_cant_reach">Can\'t reach your Plenty Connect server right now.</string>
-    <string name="pl_sensors_info">Soil moisture sensors from Home Assistant, through your Plenty Connect server. A plant with a sensor is watered when the soil gets dry, not on a schedule.</string>
+    <string name="pl_sensors_info">Soil sensors from Home Assistant, through Plenty Connect. A plant with one is watered when its soil gets dry.</string>
     <string name="pl_sensors_none">No soil moisture sensors found</string>
     <string name="pl_sensors_not_joined">Soil sensors come from Home Assistant through your Plenty Connect server. Join one in Settings first.</string>
     <string name="pl_sensors_server_update">Your Plenty Connect server needs an update for soil sensors.</string>
@@ -648,7 +648,7 @@
     <string name="pl_water_amount">About %1$s ml each time</string>
     <string name="pl_water_anyway">Water %1$s anyway</string>
     <string name="pl_water_calc_check">Water until it just runs out the bottom. Water when the top 2–3 cm of mix is dry, even if it\'s sooner or later than this.</string>
-    <string name="pl_water_calc_info">A starting point for how much and how often. Every home is different: check the mix with your finger before watering.</string>
+    <string name="pl_water_calc_info">A starting point. Always check the mix with your finger before watering.</string>
     <string name="pl_watered">Watered</string>
     <string name="pl_weather_hot">Hot day: outdoor plants are watered a day early</string>
     <string name="pl_weather_humidity">Humidity %1$s%%</string>
@@ -659,7 +659,7 @@
     <string name="pl_weed_badge">Weed</string>
     <string name="pl_weed_other">An environmental weed</string>
     <string name="pl_weed_restricted">A restricted invasive plant in Queensland</string>
-    <string name="pl_weeds_info">Restricted invasive plants can\'t be given away, sold or released in Queensland, and everyone must take reasonable steps to stop them spreading (the general biosecurity obligation). Other weeds aren\'t on the state list, but councils may ask you to remove them.</string>
+    <string name="pl_weeds_info">Restricted invasive plants can\'t be given away, sold or released in Queensland, and you must take reasonable steps to stop them spreading. Councils may ask you to remove other weeds too.</string>
     <string name="pl_weeds_note">Lists change: check with Biosecurity Queensland or your council. This list covers weeds common in gardens, not every listed plant.</string>
     <string name="pl_weeds_other">Other garden weeds</string>
     <string name="pl_weeds_restricted">Restricted invasive plants</string>
