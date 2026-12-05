@@ -85,6 +85,9 @@ android {
     }
 }
 
+// TensorFlow Lite still lists the old Android support library; AndroidX has the same classes
+configurations.all { exclude(group = "com.android.support") }
+
 dependencies {
     implementation(libs.fossify.commons)
     implementation(libs.kotlinx.serialization.json)
