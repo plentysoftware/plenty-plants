@@ -358,6 +358,7 @@ object PlantsSync {
         private val client = Connect.client(context)
         private val hashes = loadHashes(context)
         private val made = HashSet<String>()
+        private val byOldId = HashMap<String, String>() // a plant's record id on the old phone -> its id here
 
         override fun isHere(change: ConnectPull.Change, localId: String) = when (change.collection) {
             HOMES -> store.home(localId) != null
@@ -390,12 +391,18 @@ object PlantsSync {
                         val p = Plant.fromJson(o)
                         val homeRef = o.optString("homeId")
                         val homeId = if (homeRef.isEmpty()) "" else ConnectRestore.localIdOf(client, homeRef) ?: store.homes().firstOrNull { it.remote == homeRef }?.id ?: ""
+                        // the plant a cutting came from: moved already (named with this phone's prefix), made earlier in this
+                        // restore, or one that came down from the server
+                        val parentRef = o.optString("parentId")
+                        val parentId = if (parentRef.isEmpty()) "" else ConnectRestore.localIdOf(client, parentRef)
+                            ?: byOldId[parentRef] ?: store.all().firstOrNull { it.remote == parentRef }?.id ?: ""
                         val same = store.all().firstOrNull { it.isMine && it.remote.isEmpty() && it.name.equals(p.name, true) && it.scientific == p.scientific && it.created == p.created }
-                        if (same != null) same.id else {
-                            val x = p.copy(id = java.util.UUID.randomUUID().toString(), homeId = homeId, parentId = "", remote = "", rev = 0, dirty = false,
+                        if (same != null) same.id.also { byOldId[change.id] = it } else {
+                            val x = p.copy(id = java.util.UUID.randomUUID().toString(), homeId = homeId, parentId = parentId, remote = "", rev = 0, dirty = false,
                                 owner = "", share = change.share, viewOnly = false)
                             store.save(x, touch = false)
                             made.add(x.id)
+                            byOldId[change.id] = x.id
                             x.id
                         }
                     }
