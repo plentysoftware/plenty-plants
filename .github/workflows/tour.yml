@@ -1,10 +1,10 @@
 name: Tour
 # The screens the shared screen check doesn't reach (every tool, Diagnose, Sources pages): see tools/tour.py.
-# Run it by hand. Screenshots come back as the "tour" artifact.
+# Run it by hand. Screenshots and the report go to the ci-results branch (folder "tour").
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   tour:
     runs-on: ubuntu-latest
@@ -33,9 +33,12 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: python3 tools/tour.py "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" out
-      - uses: actions/upload-artifact@v4
+          script: python3 tools/tour.py "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" out/shots 2>&1 | tee build.log
+      - name: Save the screenshots and report
         if: always()
-        with:
-          name: tour
-          path: out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/shots/report.md ] && mv out/shots/report.md report.md
+          touch build.log
+          bash plenty-apps/tools/publish_ci_result.sh tour "${{ job.status }}" build.log report.md out/shots
