@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Plants: a sprout with two veined leaves and a gold new leaf, in a terracotta pot with a rolled rim -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.55" android:scaleY="0.55" android:translateX="10" android:translateY="10.5">
+        <path android:fillColor="#FF357A50" android:pathData="M80,16a50,50 0 1,0 0.01,0z" />
+        <path android:strokeColor="#FFE9F3EC" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M80,98V66" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M80,70c1,-22 16,-36 42,-37 -1,26 -16,37 -42,37z" />
+        <path android:fillColor="#FFDCEDE1" android:pathData="M80,70c10,-4 24,-16 42,-37 -1,26 -16,37 -42,37z" />
+        <path android:strokeColor="#FF2D6A45" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M82,68c10,-9 22,-20 38,-33" />
+        <path android:strokeColor="#FF2D6A45" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M92,59l-2,-9M100,52l-1,-9M108,45l0,-7M92,59l9,1M100,52l9,0M108,45l7,-1" />
+        <path android:fillColor="#FFCFE6D5" android:pathData="M80,78c-1,-18 -13,-29 -34,-29 0,21 13,29 34,29z" />
+        <path android:fillColor="#FFB7D9C1" android:pathData="M80,78c-8,-3 -20,-13 -34,-29 0,21 13,29 34,29z" />
+        <path android:strokeColor="#FF2D6A45" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M78,76c-8,-7 -18,-15 -30,-25" />
+        <path android:strokeColor="#FF2D6A45" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M68,68l1,-8M60,61l1,-7M68,68l-8,1M60,61l-7,1" />
+        <path android:fillColor="#FFE8B23A" android:pathData="M80,66c-1,-7 2,-12 8,-14 1,7 -2,12 -8,14z" />
+        <path android:fillColor="#FFC0653D" android:pathData="M46,99h68l-8,35a5,5 0 0,1 -5,4H59a5,5 0 0,1 -5,-4z" />
+        <path android:fillColor="#FFD9805A" android:fillAlpha="0.7" android:pathData="M50,101h12l-6,36h-2a5,5 0 0,1 -5,-4z" />
+        <path android:fillColor="#FF9C4A28" android:fillAlpha="0.55" android:pathData="M48,103h64l-1.5,6h-61z" />
+        <path android:fillColor="#FFDB7C52" android:pathData="M44,88h72a6,6 0 0,1 6,6v3a6,6 0 0,1 -6,6H44a6,6 0 0,1 -6,-6v-3a6,6 0 0,1 6,-6z" />
+        <path android:fillColor="#FFEBA07D" android:pathData="M44,90h72a2,2 0 0,1 0,4H44a2,2 0 0,1 0,-4z" />
+        <path android:fillColor="#FF5B3A22" android:pathData="M44,88c8,-5 18,-7 36,-7s28,2 36,7z" />
+        <path android:strokeColor="#FFA9532F" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M72,118h16M76,124h8" />
+    </group>
+</vector>

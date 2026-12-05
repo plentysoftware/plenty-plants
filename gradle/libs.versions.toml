@@ -15,6 +15,8 @@ androidx-documentfile = { module = "androidx.documentfile:documentfile", version
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version = "1.4.0" }
 # Runs the plant identifier on the phone (Apache-2.0)
 tflite = { module = "org.tensorflow:tensorflow-lite", version = "2.16.1" }
+zxing-core = { module = "com.google.zxing:core", version = "3.5.3" }
+zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version = "4.3.0" }
 androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.4.1" }
 junit = { module = "junit:junit", version = "4.13.2" }
 # org.json for unit tests (Android has its own on the phone)
