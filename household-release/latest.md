@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 9e86bd97a1ab313c6ffea5c1920874616ddd0de2
-- ref: dev
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47516428542
-- time: 2026-12-05T12:11:30Z
+- commit: 5c055b036bdbd24afc6bdb86340dcdd4a2a99d42
+- ref: main
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47530250869
+- time: 2026-12-05T15:04:53Z
 
 ## Errors
 ```
@@ -48,8 +48,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
@@ -66,7 +66,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796471650688.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796482177615.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -76,7 +76,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 20s
+BUILD SUCCESSFUL in 2m 40s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_me7Zzeqc.", "removed", null], ["Work phone", "dev_HtQhFDLi.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wjvuNea8.", "on", null]], "records": {"planthomes": {"dev_HtQhFDLi.": 1, "dev_wjvuNea8.": 1}, "plants": {"dev_HtQhFDLi.": 1, "dev_wjvuNea8.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_me7Zzeqc.", "removed", null], ["Work phone", "dev_HtQhFDLi.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wjvuNea8.", "removed", "dev_NYh3zjBmnwg-"], ["Google sdk_gphone64_x86_64", "dev_NYh3zjBm.", "on", null]], "records": {"planthomes": {"dev_HtQhFDLi.": 1, "dev_NYh3zjBm.": 1}, "plants": {"dev_HtQhFDLi.": 1, "dev_NYh3zjBm.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_me7Zzeqc.", "removed", null], ["Work phone", "dev_HtQhFDLi.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wjvuNea8.", "removed", "dev_NYh3zjBmnwg-"], ["Google sdk_gphone64_x86_64", "dev_NYh3zjBm.", "on", null]], "records": {"planthomes": {"dev_HtQhFDLi.": 1, "dev_NYh3zjBm.": 1}, "plants": {"dev_HtQhFDLi.": 1, "dev_NYh3zjBm.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
 0 problems
 ```
