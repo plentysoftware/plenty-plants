@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 97d3cd627a48b73f6ce3cf830a68e48da2742fa5
-- ref: dev
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47513846485
-- time: 2026-12-05T11:34:21Z
+- commit: 5c055b036bdbd24afc6bdb86340dcdd4a2a99d42
+- ref: main
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47530250991
+- time: 2026-12-05T15:22:28Z
 
 ## Errors
 ```
@@ -51,16 +51,16 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:163:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796469582659.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796481271581.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -124,7 +124,7 @@ Screen: sideways, 2400x1080
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened in the browser (already open)
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
