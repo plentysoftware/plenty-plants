@@ -19,4 +19,5 @@ jobs:
       build: ':app:assembleFossDebug'
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
+      seed: 'tools/screens_seed.sh'
       variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
