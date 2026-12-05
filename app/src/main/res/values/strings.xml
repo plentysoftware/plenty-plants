@@ -427,6 +427,7 @@
     <string name="pl_repot_season_good">Now\'s a good time: it\'s the growing season.</string>
     <string name="pl_repot_season_wait">If you can, wait for spring or the start of the growing season.</string>
     <string name="pl_repot_signs">What do you see?</string>
+    <string name="pl_repot_since">Added %1$s</string>
     <string name="pl_repot_soon">Soon: worth checking the roots</string>
     <string name="pl_repot_tip1">Go up just one size; a much bigger pot stays wet.</string>
     <string name="pl_repot_tip2">Use fresh mix made for the plant, in a pot with drainage holes.</string>

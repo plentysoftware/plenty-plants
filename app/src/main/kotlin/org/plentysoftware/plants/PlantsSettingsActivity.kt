@@ -241,9 +241,9 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
         val list = Sources.inArea(this, area)
         val rows = ArrayList<SettingsRow>()
         for (src in list) {
-            rows.add(SettingsRow.Toggle(src.name, src.about + "\n\n" + s(if (src.builtIn) R.string.ps_built_in else R.string.ps_added_by_you), { Sources.isOn(this, src.id) }, {
-                Sources.setOn(this, src.id, it)
-            }, summary = { sourceSummary(src) }))
+            // the settings screen shows no words under a switch: what it needs goes in its ⓘ
+            val info = listOfNotNull(src.about, sourceSummary(src)?.takeIf { src.builtIn }, s(if (src.builtIn) R.string.ps_built_in else R.string.ps_added_by_you)).joinToString("\n\n")
+            rows.add(SettingsRow.Toggle(src.name, info, { Sources.isOn(this, src.id) }, { Sources.setOn(this, src.id, it) }))
         }
         val custom = list.filter { !it.builtIn }
         return SettingsPage(
