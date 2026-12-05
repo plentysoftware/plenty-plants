@@ -110,6 +110,8 @@ Diagnose: result
 ![Diagnose: result, lower](034-diagnose-result-lower.png)  
 Diagnose: result, lower
 
+- couldn't find **Check again in a week**
+
 ![Diagnose: follow-up set](035-diagnose-follow-up-set.png)  
 Diagnose: follow-up set
 
