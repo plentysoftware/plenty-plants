@@ -166,7 +166,11 @@ class IdentifyActivity : PlantsBaseActivity() {
 
     private fun sourcesNote() {
         val on = Sources.active(this, Sources.IDENTIFY)
-        val names = on.filter { it.id != Sources.ID_INAT && !(it.id == Sources.ID_PLANTNET && Sources.plantNetKey(this).isEmpty()) }.map { it.name }
+        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
+        val names = on.filter {
+            it.id != Sources.ID_INAT && it.kind != Sources.KIND_LINK && !(it.id == Sources.ID_PLANTNET && Sources.plantNetKey(this).isEmpty()) &&
+                !(it.id == Sources.ID_SERVER && !joined) && !(it.id == Sources.ID_PHONE && !OnPhone.available(this))
+        }.map { it.name }
         col.addView(Bits.note(this, if (names.isEmpty()) getString(R.string.pl_no_id_sources) else getString(R.string.pl_id_uses, names.joinToString(", "))))
         if (Sources.isOn(this, Sources.ID_PLANTNET) && Sources.plantNetKey(this).isEmpty()) col.addView(Bits.card(this) {
             addView(Bits.tile(context, R.drawable.pl_ic_sources, Bits.soft(context, PlentyTheme.buttonColor(context)), Bits.accentText(context)))
