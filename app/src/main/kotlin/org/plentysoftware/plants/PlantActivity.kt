@@ -104,7 +104,7 @@ class PlantActivity : PlantsBaseActivity() {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER
         background = PlentyUi.rounded(context, Bits.soft(context, 0xFF2D6A45.toInt()), 20)
-        minimumHeight = Bits.dp(context, 88)
+        minimumHeight = Bits.dp(context, 64)
         setPadding(Bits.dp(context, 16), Bits.dp(context, 12), Bits.dp(context, 16), Bits.dp(context, 12))
         addView(ImageView(context).apply {
             setImageResource(R.drawable.pl_ic_photo)

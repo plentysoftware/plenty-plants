@@ -75,7 +75,7 @@ class HomesActivity : PlantsBaseActivity() {
                         addView(PlentyUi.text(context, h.name, 1.1f, bold = true))
                         val where = h.place.ifEmpty { getString(R.string.pl_no_place) }
                         val n = plants.count { it.homeId == h.id && it.isGrowing }
-                        addView(PlentyUi.text(context, listOf(where, Bits.climateName(context, h.climate), resources.getQuantityString(R.plurals.pl_plants_n, n, n)).joinToString(" · "), 0.85f).apply { alpha = 0.8f })
+                        addView(PlentyUi.text(context, listOf(where, Bits.climateName(context, h.climate), resources.getQuantityString(R.plurals.pl_plants_n, n, n).replace(' ', '\u00A0')).joinToString(" · "), 0.85f).apply { alpha = 0.8f })
                         if (h.id == prefs.home && store.homes().size > 1) addView(PlentyUi.text(context, getString(R.string.pl_shown_now), 0.8f, color = Bits.green(context), bold = true))
                         Bits.whose(context, h.owner, h.share)?.let { addView(PlentyUi.text(context, it, 0.8f, color = Bits.green(context), bold = true)) }
                     }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
