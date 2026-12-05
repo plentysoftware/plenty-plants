@@ -1,3 +1,5 @@
-The first Plenty Plants: identify a plant from a photo (offline, or with your own free Pl@ntNet key), diagnose a sick one, and get reminded what needs water and care, home by home, following each home's weather and seasons. Tools include a light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, pests, away mode with a plant-sitter note, QR pot labels, propagation, a veggie calendar, supplies and care guides. Sources can be switched off, reordered or added area by area; AI is off unless you set up your own.
+- **Plants sync with Plenty Connect.** Your homes, plants and their care journals now go to your household's server (Plenty Connect 0.16.0 or newer), shared with the household or kept to yourself.
+- **A new phone gets everything back the right way.** Plants coming back from an old phone stay in their home, and cuttings stay linked to the plant they came from.
+- On the server you can also set up identifying plants with one Pl@ntNet key for everyone, your own AI, and soil sensors from Home Assistant (its Plants tab).
 
-Syncing plants with Plenty Connect needs a server update that isn't out yet: until then everything stays on your phone.
+Plenty Plants is in testing.
