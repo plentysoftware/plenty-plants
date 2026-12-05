@@ -16,7 +16,6 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
-import org.plentysoftware.ui.choose
 
 /**
  * Homes and spots: each home has its own weather and climate (a town picked from a search), and spots inside it
@@ -39,7 +38,7 @@ class HomesActivity : PlantsBaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Bits.dp(context, 12), Bits.dp(context, 8), Bits.dp(context, 12), Bits.dp(context, 32))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)); Bits.clearNavBar(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         PlantStore.onChange(changed)
         when {
@@ -66,7 +65,6 @@ class HomesActivity : PlantsBaseActivity() {
         val plants = store.all()
         for (h in store.homes()) {
             col.addView(Bits.card(this, vertical = true) {
-                if (h.id == prefs.home) background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 18).apply { setStroke(Bits.dp(context, 2), PlentyTheme.barColor(context)) }
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_VERTICAL
@@ -76,40 +74,38 @@ class HomesActivity : PlantsBaseActivity() {
                         setPadding(Bits.dp(context, 12), 0, 0, 0)
                         addView(PlentyUi.text(context, h.name, 1.1f, bold = true))
                         val where = h.place.ifEmpty { getString(R.string.pl_no_place) }
-                        addView(PlentyUi.text(context, where + " · " + Bits.climateName(context, h.climate), 0.85f).apply { alpha = 0.8f })
+                        val n = plants.count { it.homeId == h.id && it.isGrowing }
+                        addView(PlentyUi.text(context, listOf(where, Bits.climateName(context, h.climate), resources.getQuantityString(R.plurals.pl_plants_n, n, n).replace(' ', '\u00A0')).joinToString(" · "), 0.85f).apply { alpha = 0.8f })
+                        if (h.id == prefs.home && store.homes().size > 1) addView(PlentyUi.text(context, getString(R.string.pl_shown_now), 0.8f, color = Bits.green(context), bold = true))
                         Bits.whose(context, h.owner, h.share)?.let { addView(PlentyUi.text(context, it, 0.8f, color = Bits.green(context), bold = true)) }
                     }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                     if (h.isMine) addView(PlentyUi.iconButton(context, org.fossify.commons.R.drawable.ic_edit_vector, getString(R.string.pl_edit_home_x, h.name), Bits.accentText(context)) { editHome(h) })
                 })
-                val n = plants.count { it.homeId == h.id && it.isGrowing }
-                addView(PlentyUi.text(context, resources.getQuantityString(R.plurals.pl_plants_n, n, n), 0.85f).apply { setPadding(0, Bits.dp(context, 8), 0, Bits.dp(context, 4)); alpha = 0.85f })
                 addView(Bits.label(context, getString(R.string.pl_spots)))
                 val spotViews = h.spots.map { s ->
-                    Bits.chip(context, s.name + " · " + (if (s.lux > 0) getString(R.string.pl_lux_short, s.lux) else Bits.lightName(context, s.light)) + if (s.outdoors) " · " + getString(R.string.pl_outdoors) else "", false) {
+                    Bits.chip(context, s.name + " · " + (if (s.lux > 0) getString(R.string.pl_lux_short, s.lux) else Bits.lightName(context, s.light)) + if (s.outdoors) " · " + getString(R.string.pl_outdoors) else "", false, toggle = false) {
                         if (h.isMine) editSpot(h, s)
                     }
-                } + if (h.isMine) listOf(Bits.chip(context, "+ " + getString(R.string.pl_add_spot), false) { addSpot(h) {} }) else emptyList()
+                } + if (h.isMine) listOf(Bits.chip(context, "+ " + getString(R.string.pl_add_spot), false, toggle = false) { addSpot(h) {} }) else emptyList()
                 addView(Bits.flow(context, spotViews))
-                if (h.id != prefs.home) addView(Bits.button(context, getString(R.string.pl_show_this_home), false) {
+                if (h.id != prefs.home && store.homes().size > 1) addView(Bits.row(context, Bits.button(context, getString(R.string.pl_show_this_home), false) {
                     prefs.home = h.id
                     draw()
-                }.apply { (layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = Bits.dp(context, 8) })
+                }))
             })
         }
-        col.addView(Bits.button(this, getString(R.string.pl_add_home), true, org.fossify.commons.R.drawable.ic_plus_vector) { newHome(this) }.apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(context, 12) }
-        })
-        col.addView(Bits.note(this, getString(R.string.pl_homes_family_note)))
+        col.addView(Bits.row(this, Bits.button(this, getString(R.string.pl_add_home), true, org.fossify.commons.R.drawable.ic_plus_vector) { newHome(this) }))
+        if (org.plentysoftware.connect.Connect.client(this).isJoined) col.addView(Bits.note(this, getString(R.string.pl_homes_family_note)))
     }
 
     private fun editHome(h: Home) {
-        PlentyDialogs.choose(this, h.name, null, listOf(
+        Sheet.choose(this, h.name, null, listOf(
             PlentyChoice(getString(R.string.pl_rename), h.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_home_name_hint), h.name) { n -> ensureBackgroundThread { store.saveHome(h.copy(name = n)); PlantsSync.soon(this) } }
             },
             PlentyChoice(getString(R.string.pl_set_place), h.place.ifEmpty { getString(R.string.pl_set_place_info) }) { findPlace(this, h.place) { place -> if (place != null) savePlace(h, place) } },
             PlentyChoice(getString(R.string.pl_climate), Bits.climateName(this, h.climate)) {
-                PlentyDialogs.choose(this, getString(R.string.pl_climate), getString(R.string.pl_climate_info), Climate.entries.map { cl ->
+                Sheet.choose(this, getString(R.string.pl_climate), getString(R.string.pl_climate_info), Climate.entries.map { cl ->
                     PlentyChoice(Bits.climateName(this, cl.key), climateInfo(cl)) { ensureBackgroundThread { store.saveHome(h.copy(climate = cl.key)); PlantsSync.soon(this) } }
                 })
             },
@@ -142,12 +138,12 @@ class HomesActivity : PlantsBaseActivity() {
     }
 
     private fun editSpot(h: Home, s: Spot) {
-        PlentyDialogs.choose(this, s.name, null, listOf(
+        Sheet.choose(this, s.name, null, listOf(
             PlentyChoice(getString(R.string.pl_rename), s.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_spot_name_hint), s.name) { n -> saveSpot(h, s.copy(name = n)) }
             },
             PlentyChoice(getString(R.string.pl_spot_light), Bits.lightName(this, s.light)) {
-                PlentyDialogs.choose(this, getString(R.string.pl_spot_light), getString(R.string.pl_spot_light_info), Light.entries.map { l ->
+                Sheet.choose(this, getString(R.string.pl_spot_light), getString(R.string.pl_spot_light_info), Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this, l.key), lightInfo(l)) { saveSpot(h, s.copy(light = l.key)) }
                 })
             },
@@ -237,7 +233,7 @@ class HomesActivity : PlantsBaseActivity() {
                             findPlace(a, q, then)
                             return@runOnUiThread
                         }
-                        PlentyDialogs.choose(a, a.getString(R.string.pl_which_town), null, found.map { pl ->
+                        Sheet.choose(a, a.getString(R.string.pl_which_town), null, found.map { pl ->
                             PlentyChoice(pl.label, pl.country) { then(pl) }
                         } + PlentyChoice(a.getString(R.string.pl_skip_place), a.getString(R.string.pl_skip_place_info)) { then(null) })
                     }
@@ -247,7 +243,7 @@ class HomesActivity : PlantsBaseActivity() {
 
         fun addSpot(a: Activity, h: Home, then: (Spot) -> Unit) {
             PlentyDialogs.ask(a, a.getString(R.string.pl_add_spot), a.getString(R.string.pl_spot_name_hint)) { name ->
-                PlentyDialogs.choose(a, a.getString(R.string.pl_spot_light), a.getString(R.string.pl_spot_light_info), Light.entries.map { l ->
+                Sheet.choose(a, a.getString(R.string.pl_spot_light), a.getString(R.string.pl_spot_light_info), Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(a, l.key)) {
                         val s = Spot(name = name, light = l.key, outdoors = l == Light.SUN)
                         ensureBackgroundThread {
@@ -271,14 +267,14 @@ object PlacePicker {
             HomesActivity.newHome(a) { h -> spot(a, h, spotId, then) }
             return
         }
-        PlentyDialogs.choose(a, a.getString(R.string.pl_which_home), null, homes.map { h ->
+        Sheet.choose(a, a.getString(R.string.pl_which_home), null, homes.map { h ->
             PlentyChoice(h.name + if (h.id == homeId) " ✓" else "", h.place.ifEmpty { null }) { spot(a, h, spotId, then) }
         } + PlentyChoice(a.getString(R.string.pl_add_home)) { HomesActivity.newHome(a) { h -> spot(a, h, spotId, then) } })
     }
 
     private fun spot(a: Activity, h: Home, spotId: String, then: (String, String) -> Unit) {
         val fresh = PlantStore.get(a).home(h.id) ?: h
-        PlentyDialogs.choose(a, a.getString(R.string.pl_which_spot, fresh.name), null, fresh.spots.map { s ->
+        Sheet.choose(a, a.getString(R.string.pl_which_spot, fresh.name), null, fresh.spots.map { s ->
             PlentyChoice(s.name + if (s.id == spotId) " ✓" else "", Bits.lightName(a, s.light) + if (s.outdoors) " · " + a.getString(R.string.pl_outdoors) else "") { then(fresh.id, s.id) }
         } + listOf(
             PlentyChoice(a.getString(R.string.pl_add_spot)) { HomesActivity.addSpot(a, fresh) { s -> then(fresh.id, s.id) } },

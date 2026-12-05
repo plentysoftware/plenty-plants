@@ -74,7 +74,7 @@
     <string name="pl_channel_care_info">What needs watering and care today</string>
     <string name="pl_check_again">Diagnose it again</string>
     <string name="pl_check_again_info">With new photos and answers</string>
-    <string name="pl_check_again_week">Check again in a week</string>
+    <string name="pl_check_again_week">Check in a week</string>
     <string name="pl_check_aspca">Check the ASPCA list</string>
     <string name="pl_check_better">It\'s looking better</string>
     <string name="pl_check_better_info">Ends the follow-up</string>
@@ -255,13 +255,14 @@
     <string name="pl_homes_and_spots">Homes and spots</string>
     <string name="pl_homes_and_spots_info">Add, rename or change homes</string>
     <string name="pl_homes_family_note">Homes you share with the household on Plenty Connect show up on everyone\'s phones.</string>
-    <string name="pl_homes_intro">Each home has its own weather and climate, so watering follows where the plant actually lives. Spots are the rooms and garden beds inside it.</string>
+    <string name="pl_homes_intro">Each home has its own weather, so watering follows where a plant lives. Spots are its rooms and garden beds.</string>
+    <string name="pl_shown_now">Shown on Today</string>
     <string name="pl_household">Household</string>
     <string name="pl_how_often">How often</string>
     <string name="pl_how_often_info">For the warm season. The cool or dry season stretches it out when Seasons is on.</string>
     <string name="pl_how_to_remove">How to remove it</string>
     <string name="pl_id_used">Checked with %1$s</string>
-    <string name="pl_id_uses">Uses %1$s</string>
+    <string name="pl_id_uses">Sources: %1$s</string>
     <string name="pl_identify">Identify</string>
     <string name="pl_identify_intro">Add one to five photos of the same plant: a leaf, a flower, the whole plant. More angles, better answers.</string>
     <string name="pl_identify_plant">Identify a plant</string>
@@ -285,7 +286,7 @@
     <string name="pl_label_not_here">That plant isn\'t on this phone</string>
     <string name="pl_label_not_plants">That isn\'t a Plenty Plants label</string>
     <string name="pl_labels_failed">Couldn\'t make the labels</string>
-    <string name="pl_labels_info">Pick plants for a sheet of QR labels (A4, 15 to a page). Scanning one opens the plant on anyone\'s phone in the household.</string>
+    <string name="pl_labels_info">QR labels for your pots, 15 to an A4 sheet. Scanning one opens the plant on any phone in the household.</string>
     <string name="pl_labels_making">Making the labels…</string>
     <string name="pl_labels_title">Plant labels</string>
     <string name="pl_last_x">last %1$s</string>
@@ -379,6 +380,7 @@
     <string name="pl_now_growing">%1$s is growing now</string>
     <string name="pl_on_the_go">On the go</string>
     <string name="pl_open_plant">Open %1$s</string>
+    <string name="pl_open_plant_short">Open plant</string>
     <string name="pl_open_word">open</string>
     <string name="pl_organ_auto">Not sure</string>
     <string name="pl_organ_bark">Bark</string>
@@ -397,7 +399,7 @@
     <string name="pl_photo_of">Photo of %1$s</string>
     <string name="pl_photo_tips">• Fill the photo with the plant, in daylight\n• A clear leaf on its own, and a flower if it has one\n• One plant per photo, in focus</string>
     <string name="pl_pick_date">Pick a date</string>
-    <string name="pl_pick_photo">Pick from your photos</string>
+    <string name="pl_pick_photo">Your photos</string>
     <string name="pl_pick_plants">Pick some plants</string>
     <string name="pl_plant_name_search">Plant name (common or scientific)</string>
     <string name="pl_plant_sitter">Plant sitter</string>
@@ -476,8 +478,9 @@
     <string name="pl_sensor_line">Soil sensor %1$s: %2$s%% (waters below %3$s%%)</string>
     <string name="pl_sensor_pick_info">Soil moisture sensors from Home Assistant, through your Plenty Connect server.</string>
     <string name="pl_sensor_unused">Not used by a plant</string>
+    <string name="pl_sensor_in_use">Uses this sensor. Tap to stop.</string>
     <string name="pl_sensors_cant_reach">Can\'t reach your Plenty Connect server right now.</string>
-    <string name="pl_sensors_info">Soil moisture sensors from Home Assistant, through your Plenty Connect server. A plant with a sensor is watered when the soil gets dry, not on a schedule.</string>
+    <string name="pl_sensors_info">Soil sensors from Home Assistant, through Plenty Connect. A plant with one is watered when its soil gets dry.</string>
     <string name="pl_sensors_none">No soil moisture sensors found</string>
     <string name="pl_sensors_not_joined">Soil sensors come from Home Assistant through your Plenty Connect server. Join one in Settings first.</string>
     <string name="pl_sensors_server_update">Your Plenty Connect server needs an update for soil sensors.</string>
@@ -626,7 +629,7 @@
     <string name="pl_toxic_generic">Toxic if eaten</string>
     <string name="pl_toxic_keep_away">Keep it out of reach of pets and children.</string>
     <string name="pl_toxic_pets">Toxic to pets</string>
-    <string name="pl_toxic_source">From the care library and the ASPCA plant list. If in doubt, ask your vet.</string>
+    <string name="pl_toxic_source">If in doubt, ask your vet.</string>
     <string name="pl_toxic_unknown">Not sure if it\'s safe for pets</string>
     <string name="pl_try_again">Try again</string>
     <string name="pl_turn_off_task">Turn off</string>
@@ -645,7 +648,7 @@
     <string name="pl_water_amount">About %1$s ml each time</string>
     <string name="pl_water_anyway">Water %1$s anyway</string>
     <string name="pl_water_calc_check">Water until it just runs out the bottom. Water when the top 2–3 cm of mix is dry, even if it\'s sooner or later than this.</string>
-    <string name="pl_water_calc_info">A starting point for how much and how often. Every home is different: check the mix with your finger before watering.</string>
+    <string name="pl_water_calc_info">A starting point. Always check the mix with your finger before watering.</string>
     <string name="pl_watered">Watered</string>
     <string name="pl_weather_hot">Hot day: outdoor plants are watered a day early</string>
     <string name="pl_weather_humidity">Humidity %1$s%%</string>
@@ -656,7 +659,7 @@
     <string name="pl_weed_badge">Weed</string>
     <string name="pl_weed_other">An environmental weed</string>
     <string name="pl_weed_restricted">A restricted invasive plant in Queensland</string>
-    <string name="pl_weeds_info">Restricted invasive plants can\'t be given away, sold or released in Queensland, and everyone must take reasonable steps to stop them spreading (the general biosecurity obligation). Other weeds aren\'t on the state list, but councils may ask you to remove them.</string>
+    <string name="pl_weeds_info">Restricted invasive plants can\'t be given away, sold or released in Queensland, and you must take reasonable steps to stop them spreading. Councils may ask you to remove other weeds too.</string>
     <string name="pl_weeds_note">Lists change: check with Biosecurity Queensland or your council. This list covers weeds common in gardens, not every listed plant.</string>
     <string name="pl_weeds_other">Other garden weeds</string>
     <string name="pl_weeds_restricted">Restricted invasive plants</string>
@@ -769,7 +772,6 @@
     <string name="ps_built_in">Built in</string>
     <string name="ps_care">Plants and care</string>
     <string name="ps_care_desc">How the care schedule follows the seasons and the weather, and who lives with your plants.</string>
-    <string name="ps_care_summary">Seasons, weather, household</string>
     <string name="ps_change_order">Change the order</string>
     <string name="ps_change_order_info">Sources are tried from the top.</string>
     <string name="ps_change_source">Change it</string>
@@ -819,7 +821,6 @@
     <string name="ps_perm_notifications_info">Needed for the daily reminder.</string>
     <string name="ps_permissions">Permissions</string>
     <string name="ps_plantnet_where">Which server?</string>
-    <string name="ps_privacy">No ads, no tracking, no account. Your plants live on this phone, and on your own Plenty Connect server only if you join one.</string>
     <string name="ps_rain_skip">Rain that counts as a watering</string>
     <string name="ps_rain_skip_info">Rain fallen yesterday or due today.</string>
     <string name="ps_remind_at">Time</string>
@@ -850,8 +851,6 @@
     <string name="ps_sources">Sources and AI</string>
     <string name="ps_sources_desc">Every source starts on. Switch any off, change the order, or add your own to each area.</string>
     <string name="ps_sources_privacy">Online sources only get the photos or names they need, when you use them. Keys and addresses you add stay on this phone.</string>
-    <string name="ps_sources_summary">Where answers come from · AI off</string>
-    <string name="ps_sources_summary_ai">Where answers come from · AI on</string>
     <string name="ps_try_reminder">Show today\'s reminder now</string>
     <string name="ps_try_reminder_info">Shows it straight away (only if something\'s due).</string>
     <string name="ps_version">Version</string>
@@ -915,4 +914,7 @@
         <item quantity="one">%1$d on</item>
         <item quantity="other">%1$d on</item>
     </plurals>
+    <string name="ps_remind_at_info">When the daily care reminder arrives.</string>
+    <string name="ps_sort_info">The order of the Plants tab. You can also change it with the sort button there.</string>
+    <string name="ps_light_unit_info">Lux is the usual unit. Foot-candles are used in the US (1 foot-candle is about 11 lux).</string>
 </resources>
