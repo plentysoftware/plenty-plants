@@ -1,17 +1,15 @@
 # household-p2-plants: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702629
-- time: 2026-12-06T05:42:39Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924612
+- time: 2026-12-06T07:42:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
@@ -66,7 +64,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796534610322.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796541792987.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -76,7 +74,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 27s
+BUILD SUCCESSFUL in 1m 52s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -95,7 +93,9 @@ Screen: normal, 1080x2400
 
 ## light
 
-- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water In 4 days
+- light: main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+- light: tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water in 4 days
 - light: tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - light: tab Tools, tab 4 of 4: opened Pet and kid safety
 - Settings > Plenty Connect: opened a new screen or dialog
@@ -110,7 +110,7 @@ Screen: normal, 1080x2400
 - Settings > Plenty Connect > Settings > Sources and AI: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Make it yours: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:jn6u8jvvc-mZuztc-Mhbs_64m0h4wtHOrfX9rz4HfuaKm-pcog", "dev_Y8ONUfDw.", "removed", null], ["s1:krlfqsIHf_yfQWPE9D4D-h7KguLu07Zn-AJmGbpU96-QvP3CoiQ", "dev_QGwQSRk9.", "on", null], ["s1:NGkwgOtKzal2cg7GYeOVj7s4r5bcQak2Y3XZ0K0oS5bEbCkNNupVYszpEO7swKORC66pDqsu", "dev_iE2CBErv.", "on", null]], "records": {"planthomes": {"dev_QGwQSRk9.": 1, "dev_iE2CBErv.": 1}, "plants": {"dev_QGwQSRk9.": 1, "dev_iE2CBErv.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:jn6u8jvvc-mZuztc-Mhbs_64m0h4wtHOrfX9rz4HfuaKm-pcog", "dev_Y8ONUfDw.", "removed", null], ["s1:krlfqsIHf_yfQWPE9D4D-h7KguLu07Zn-AJmGbpU96-QvP3CoiQ", "dev_QGwQSRk9.", "on", null], ["s1:NGkwgOtKzal2cg7GYeOVj7s4r5bcQak2Y3XZ0K0oS5bEbCkNNupVYszpEO7swKORC66pDqsu", "dev_iE2CBErv.", "removed", "dev_KOdXu52W1aQW"], ["s1:NGkwgOtKzal2cg7GYeOVj7s4r5bcQak2Y3XZ0K0oS5bEbCkNNupVYszpEO7swKORC66pDqsu", "dev_KOdXu52W.", "on", null]], "records": {"planthomes": {"dev_KOdXu52W.": 1, "dev_QGwQSRk9.": 1}, "plants": {"dev_KOdXu52W.": 1, "dev_QGwQSRk9.": 1}}}
-- left and joined again: {"devices": [["s1:jn6u8jvvc-mZuztc-Mhbs_64m0h4wtHOrfX9rz4HfuaKm-pcog", "dev_Y8ONUfDw.", "removed", null], ["s1:krlfqsIHf_yfQWPE9D4D-h7KguLu07Zn-AJmGbpU96-QvP3CoiQ", "dev_QGwQSRk9.", "on", null], ["s1:NGkwgOtKzal2cg7GYeOVj7s4r5bcQak2Y3XZ0K0oS5bEbCkNNupVYszpEO7swKORC66pDqsu", "dev_iE2CBErv.", "removed", "dev_KOdXu52W1aQW"], ["s1:NGkwgOtKzal2cg7GYeOVj7s4r5bcQak2Y3XZ0K0oS5bEbCkNNupVYszpEO7swKORC66pDqsu", "dev_KOdXu52W.", "on", null]], "records": {"planthomes": {"dev_KOdXu52W.": 1, "dev_QGwQSRk9.": 1}, "plants": {"dev_KOdXu52W.": 1, "dev_QGwQSRk9.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:2c_8leBNp5SobqzQIcA2o9p1mk4fKwSyPmmCVhLVGHDy2kTvWw", "dev_z9Ivqifr.", "removed", null], ["s1:wZEmsv9RqvchHbmwIoN7SpvFHQn65NgG3bH58hHGkSTv4rv9ky8", "dev_8d8L086s.", "on", null], ["s1:eaY17UTvHgEorfyoENSPeBR6AAZtEWFmYKc3cMUMyhfd79N9sr9qvwPlDN2UOyTY8RTKD_hW", "dev_tgBINVay.", "on", null]], "records": {"planthomes": {"dev_8d8L086s.": 1, "dev_tgBINVay.": 1}, "plants": {"dev_8d8L086s.": 1, "dev_tgBINVay.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:2c_8leBNp5SobqzQIcA2o9p1mk4fKwSyPmmCVhLVGHDy2kTvWw", "dev_z9Ivqifr.", "removed", null], ["s1:wZEmsv9RqvchHbmwIoN7SpvFHQn65NgG3bH58hHGkSTv4rv9ky8", "dev_8d8L086s.", "on", null], ["s1:eaY17UTvHgEorfyoENSPeBR6AAZtEWFmYKc3cMUMyhfd79N9sr9qvwPlDN2UOyTY8RTKD_hW", "dev_tgBINVay.", "removed", "dev_DwUCK9ZmpeCa"], ["s1:eaY17UTvHgEorfyoENSPeBR6AAZtEWFmYKc3cMUMyhfd79N9sr9qvwPlDN2UOyTY8RTKD_hW", "dev_DwUCK9Zm.", "on", null]], "records": {"planthomes": {"dev_8d8L086s.": 1, "dev_DwUCK9Zm.": 1}, "plants": {"dev_8d8L086s.": 1, "dev_DwUCK9Zm.": 1}}}
+- left and joined again: {"devices": [["s1:2c_8leBNp5SobqzQIcA2o9p1mk4fKwSyPmmCVhLVGHDy2kTvWw", "dev_z9Ivqifr.", "removed", null], ["s1:wZEmsv9RqvchHbmwIoN7SpvFHQn65NgG3bH58hHGkSTv4rv9ky8", "dev_8d8L086s.", "on", null], ["s1:eaY17UTvHgEorfyoENSPeBR6AAZtEWFmYKc3cMUMyhfd79N9sr9qvwPlDN2UOyTY8RTKD_hW", "dev_tgBINVay.", "removed", "dev_DwUCK9ZmpeCa"], ["s1:eaY17UTvHgEorfyoENSPeBR6AAZtEWFmYKc3cMUMyhfd79N9sr9qvwPlDN2UOyTY8RTKD_hW", "dev_DwUCK9Zm.", "on", null]], "records": {"planthomes": {"dev_8d8L086s.": 1, "dev_DwUCK9Zm.": 1}, "plants": {"dev_8d8L086s.": 1, "dev_DwUCK9Zm.": 1}}}
 2 problems
 ```
