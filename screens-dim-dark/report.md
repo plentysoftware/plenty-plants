@@ -3,7 +3,7 @@
 ## Problems
 
 None found.
-Screen: dim-dark, 1080x2400
+Screen: dim-dark, 1080x2400, text 1x
 
 
 ## dark (not true black)
@@ -116,79 +116,79 @@ dark (not true black): settings
 ![Settings > Plenty Connect](shots/031-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
 ![Settings > Other ways to sync](shots/032-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
 ![Settings > Your data](shots/033-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
 ![Settings > Recycle bin](shots/034-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
 ![Settings > Homes and spots](shots/035-settings-homes-and-spots.png)  
 Settings > Homes and spots
 
-- Settings > Homes and spots: opened a new screen or dialog
+- Settings > Homes and spots: opened a new screen
 
 ![Settings > Plants and care](shots/036-settings-plants-and-care.png)  
 Settings > Plants and care
 
-- Settings > Plants and care: opened a new screen or dialog
+- Settings > Plants and care: opened a new screen
 
 ![Settings > Sources and AI](shots/037-settings-sources-and-ai.png)  
 Settings > Sources and AI
 
-- Settings > Sources and AI: opened a new screen or dialog
+- Settings > Sources and AI: opened a new screen
 
 ![Settings > Notifications](shots/038-settings-notifications.png)  
 Settings > Notifications
 
-- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications: opened a new screen
 
 ![Settings > Permissions](shots/039-settings-permissions.png)  
 Settings > Permissions
 
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions: opened a new screen
 
 ![Settings > Make it yours](shots/040-settings-make-it-yours.png)  
 Settings > Make it yours
 
-- Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen
 
 ![Settings > Accessibility](shots/041-settings-accessibility.png)  
 Settings > Accessibility
 
-- Settings > Accessibility: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen
 
 ![Settings > Language and region](shots/042-settings-language-and-region.png)  
 Settings > Language and region
 
-- Settings > Language and region: opened a new screen or dialog
+- Settings > Language and region: opened a new screen
 
 ![Settings > Format](shots/043-settings-format.png)  
 Settings > Format
 
-- Settings > Format: opened a new screen or dialog
+- Settings > Format: opened a new screen
 
 ![Settings > Privacy and security](shots/044-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/045-settings-about.png)  
 Settings > About
 
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 
 ## The icon on the home screen
