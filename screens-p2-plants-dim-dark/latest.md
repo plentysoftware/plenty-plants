@@ -1,16 +1,15 @@
 # screens-p2-plants-dim-dark: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702745
-- time: 2026-12-06T05:15:38Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
+- time: 2026-12-06T07:46:10Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
@@ -68,6 +67,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/LightMeterActivity.kt:216:14 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:190:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 
 > Task :app:compileFossDebugJavaWithJavac
@@ -78,7 +78,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796533022413.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796540471085.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -88,7 +88,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 3s
+BUILD SUCCESSFUL in 3m 56s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -104,9 +104,9 @@ Screen: dim-dark, 1080x2400
 ## dark (not true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (not true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (not true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
-- dark (not true black): main screen: opened Monstera. Water · Lounge · 1 day late
-- dark (not true black): tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
+- dark (not true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (not true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (not true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - dark (not true black): tab Tools, tab 4 of 4: opened Pet and kid safety
