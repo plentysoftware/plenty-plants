@@ -1,15 +1,9 @@
-Plenty Plants 0.20.0 is part of the Plenty Apps 0.20.0 beta: every app and the Plenty Connect server move to 0.20.0 together. Update your Plenty Connect server to 0.20.0 for sharing with some people, the server's Pl@ntNet and AI, and soil sensors.
+**Plenty Plants 0.20.1 (beta)** is a small fix-up of 0.20.0.
 
-- **Sync with your other phone, no server needed.** Settings › Plenty Connect › Other ways to sync: pair two phones once with a QR code, and your homes, spots, plants, care journals and photos stay in step over your Wi-Fi, encrypted. Or keep them in step through a folder you pick. A phone that keeps plants on Plenty Connect uses the server for them instead.
-- **Share with someone.** The new share button on a plant (and Share with someone on a home): on Plenty Connect with the household or some people, each able to change it or only see it; to a phone nearby with a QR code, with its journal and photos, straight from phone to phone; or its care as words through any app.
-- **Online sources start off.** Pl@ntNet, the weather, Wikipedia, GBIF and the rest stay off until you switch them on (Settings › Sources and AI), so nothing leaves your phone until you say so. Setting a home's town asks to turn on the weather, and adding a Pl@ntNet key turns Pl@ntNet on. If you had Plenty Plants before, the sources you had on stay on.
-- **When the household waters your plant, you see it.** A plant of yours that someone else waters or changes on Plenty Connect now updates on your phone too.
-- **Settings in the same order as every Plenty app**: Plenty Connect, Your data, Backups and Recycle bin, then Plants' own (Homes and spots, Plants and care, Sources and AI), Notifications (the daily care reminder and away mode), Permissions, Make it yours, Format, Privacy and security, Help, Send feedback and About.
-- **Units follow Format** (Settings › Format): °C or °F, millimetres or inches of rain, lux or foot-candles on the light meter, and how dates and times are written. The light meter's own units setting is gone.
-- **Send feedback** by email (no account needed) or on GitHub.
-- **Deleted homes go to the recycle bin** for 30 days, like plants, and their plants go back in if you put a home back.
-- **Menus and pickers match every Plenty app**: the ⋮ and sort menus open as a card under the bar, and the current choice has a tick.
-- **Plain words when the server says no**: when you've used your share of the household's identifications, when an admin hasn't given you Home Assistant, or when the server is full.
-- **Safer**: addresses you add must be https (plain http only on your own network, checked every time and on every redirect); keys and the sources you add are kept apart from your settings, so a settings file or a move to a new phone never carries them; and a settings file can switch online sources and AI off, but never on.
-- **Easier to read and type**: darker hints in text boxes, the number keyboard for a pot's size, and the web address keyboard for addresses.
-- Phones that joined Plenty Connect before 0.2.0 need to join again (Settings › Plenty Connect).
+- **Pot sizes and water follow Format.** With imperial units (Settings › Format), pot sizes show and are typed in inches, the water calculator gives fluid ounces, and the care tips say inches. Plants still keeps everything in metric, so switching back changes nothing.
+- **Says which plant or home didn't sync, and why.** If your Plenty Connect server doesn't keep one (your space is full, it has too many photos, or it can only be kept private), the Plenty Connect page names it and gives the reason in plain words, and says how many more there were.
+- **The home you're looking at stays on this phone**, so your other phone keeps showing its own.
+- **Move to a new phone over Wi-Fi works.** Receiving on the new phone was blocked by Android; it now goes through on your own Wi-Fi. Plain, unencrypted links are still only ever used on your own network.
+- **From the shared Plenty code:** long setting names and values wrap instead of being cut off, hints in text boxes are easier to read, the last settings row stays clear of a tablet's taskbar, About says "Version copied" when you tap the version, and Sync with your other phone copes better with a lot of photos at once.
+
+Nothing on your phone or your server is changed or removed. Works with Plenty Connect 0.20.0 and later.

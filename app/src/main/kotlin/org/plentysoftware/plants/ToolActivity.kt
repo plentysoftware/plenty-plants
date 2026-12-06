@@ -118,7 +118,7 @@ class ToolActivity : PlantsBaseActivity() {
         col.addView(Bits.note(this, getString(R.string.pl_water_calc_info)))
         col.addView(Bits.label(this, getString(R.string.pl_pot_size)))
         col.addView(Bits.flow(this, listOf(10, 12, 15, 18, 20, 25, 30, 35, 40, 50).map { cm ->
-            Bits.chip(this, getString(R.string.pl_cm, cm), cm == potCm) { potCm = cm; draw() }
+            Bits.chip(this, Units.pot(this, cm), cm == potCm) { potCm = cm; draw() }
         }))
         col.addView(Bits.label(this, getString(R.string.pl_kind_of_plant)))
         col.addView(Bits.flow(this, listOf("dry" to R.string.pl_thirst_dry, "average" to R.string.pl_thirst_average, "thirsty" to R.string.pl_thirst_thirsty).map { (k, s) ->
@@ -139,11 +139,11 @@ class ToolActivity : PlantsBaseActivity() {
         val every = days.roundToInt().coerceIn(2, 30)
         col.addView(Bits.label(this, getString(R.string.pl_about_right)))
         col.addView(Bits.card(this, vertical = true) {
-            addView(Bits.iconLine(context, R.drawable.pl_ic_water, getString(R.string.pl_water_amount, ml), Bits.cool(context), bold = true))
+            addView(Bits.iconLine(context, R.drawable.pl_ic_water, Units.water(context, ml), Bits.cool(context), bold = true))
             addView(Bits.iconLine(context, R.drawable.pl_ic_calendar, Bits.everyWords(context, every) + "  ·  " + getString(if (warm) R.string.pl_warm_season else R.string.pl_cool_season), Bits.green(context), bold = true).apply {
                 setPadding(0, Bits.dp(context, 6), 0, 0)
             })
-            addView(PlentyUi.text(context, getString(R.string.pl_water_calc_check), 0.88f).apply { alpha = 0.85f; setPadding(0, Bits.dp(context, 10), 0, 0) })
+            addView(PlentyUi.text(context, getString(if (org.plentysoftware.theme.PlentyRegion.metric(context)) R.string.pl_water_calc_check else R.string.pl_water_calc_check_in), 0.88f).apply { alpha = 0.85f; setPadding(0, Bits.dp(context, 10), 0, 0) })
         })
         val plants = growing()
         if (plants.isNotEmpty()) col.addView(Bits.button(this, getString(R.string.pl_use_for_plant), true, R.drawable.pl_ic_plants) {
@@ -177,7 +177,7 @@ class ToolActivity : PlantsBaseActivity() {
                     val words = if (repotted != null) getString(R.string.pl_repot_last, PlentyUi.ago(context, repotted))
                     else getString(R.string.pl_repot_since, PlentyUi.ago(context, p.created))
                     addView(PlentyUi.text(context, words +
-                        if (p.potCm > 0) " · " + getString(R.string.pl_cm, p.potCm) else "", 0.85f).apply { alpha = 0.8f })
+                        if (p.potCm > 0) " · " + Units.pot(context, p.potCm) else "", 0.85f).apply { alpha = 0.8f })
                 }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(PlentyUi.text(context, getString(R.string.pl_change), 0.9f, color = Bits.accentText(context), bold = true))
@@ -212,13 +212,13 @@ class ToolActivity : PlantsBaseActivity() {
             if (score >= 1) {
                 addView(PlentyUi.text(context, getString(if (warm) R.string.pl_repot_season_good else R.string.pl_repot_season_wait), 0.88f).apply { setPadding(0, Bits.dp(context, 6), 0, 0) })
                 val now = p?.potCm ?: 0
-                if (now > 0) addView(PlentyUi.text(context, getString(R.string.pl_repot_next_size, now + if (now < 20) 2 else 5), 0.88f, bold = true).apply { setPadding(0, Bits.dp(context, 6), 0, 0) })
+                if (now > 0) addView(PlentyUi.text(context, getString(R.string.pl_repot_next_size, Units.pot(context, now + if (now < 20) 2 else 5)), 0.88f, bold = true).apply { setPadding(0, Bits.dp(context, 6), 0, 0) })
                 listOf(R.string.pl_repot_tip1, R.string.pl_repot_tip2, R.string.pl_repot_tip3).forEach { bullet(this, getString(it)) }
             }
         })
         if (p != null && score >= 1 && !p.viewOnly) col.addView(Bits.button(this, getString(R.string.pl_mark_repotted), true, R.drawable.pl_ic_pot) {
             PlentyDialogs.choose(this, getString(R.string.pl_new_pot_size), null, listOf(0, 12, 15, 18, 20, 25, 30, 35, 40, 50).map { cm ->
-                PlentyChoice(if (cm == 0) getString(R.string.pl_same_pot) else getString(R.string.pl_cm, cm)) {
+                PlentyChoice(if (cm == 0) getString(R.string.pl_same_pot) else Units.pot(this, cm)) {
                     ensureBackgroundThread {
                         store.logCare(p.id, Task.REPOT, LogEntry(kind = LogEntry.REPOT, by = PlantsSync.myName(this)))
                         if (cm > 0) store.get(p.id)?.let { x -> store.save(x.copy(potCm = cm)) }

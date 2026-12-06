@@ -220,7 +220,7 @@ object Diagnose {
             val n = score(("gnats" in s) to 4, waterMore to 1)
             verdict(n)?.let {
                 out.add(Cause("gnats", c.getString(R.string.pl_cause_gnats), it, c.getString(R.string.pl_why_gnats),
-                    listOf(c.getString(R.string.pl_fix_dry_top), c.getString(R.string.pl_fix_sticky_traps), c.getString(R.string.pl_fix_bottom_water))))
+                    listOf(c.getString(if (org.plentysoftware.theme.PlentyRegion.metric(c)) R.string.pl_fix_dry_top else R.string.pl_fix_dry_top_in), c.getString(R.string.pl_fix_sticky_traps), c.getString(R.string.pl_fix_bottom_water))))
             }
         }
         // leaf spots

@@ -25,7 +25,7 @@ jobs:
       # the report on the ci-results branch: folder "build" for main, "build-<branch>" for the round's work branches
       # (p1-..., p2-...), with the unit tests' results
       - name: Save the build report (ci-results branch)
-        if: always() && github.event_name != 'pull_request' && (github.ref_name == 'main' || startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
+        if: always() && github.event_name != 'pull_request' && (github.ref_name == 'main' || startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-') || startsWith(github.ref_name, 'p3-'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
