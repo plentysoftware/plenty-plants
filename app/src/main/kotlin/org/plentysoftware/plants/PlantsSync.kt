@@ -102,7 +102,7 @@ object PlantsSync {
         pushDeletes(app)
         Connect.setLastSync(app, System.currentTimeMillis())
         // the rest went; what the server turned down stays here and goes again next time
-        return summary(app, refused) ?: if (failed > 0) app.getString(R.string.pl_sync_refused) else null
+        return summary(app, refused) ?: if (failed > 0) app.getString(R.string.pl_sync_some) else null
     }
 
     /**
@@ -111,7 +111,7 @@ object PlantsSync {
      */
     internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
         val (name, why) = refused.firstOrNull() ?: return null
-        val first = if (name.isBlank()) why else context.getString(R.string.pl_sync_named, name, why)
+        val first = context.getString(if (name.isBlank()) R.string.pl_sync_unnamed else R.string.pl_sync_named, name.trim(), why)
         val more = refused.size - 1
         return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.pl_sync_more, more, more)
     }

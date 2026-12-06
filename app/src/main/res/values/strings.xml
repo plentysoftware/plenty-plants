@@ -910,6 +910,10 @@
     <string name="pl_sync_private_only">That can only be kept private on your Plenty Connect server.</string>
     <!-- one home or plant the server didn't keep: its name, then why (in plain words) -->
     <string name="pl_sync_named">“%1$s”: %2$s</string>
+    <!-- the same, for one with no name yet (%1$s is empty, %2$s is why) -->
+    <string name="pl_sync_unnamed">A home or plant wasn\'t kept%1$s: %2$s</string>
+    <!-- some didn't go, and the server gave no reason -->
+    <string name="pl_sync_some">Plenty Connect didn\'t take some of your plants. They\'re kept on this phone and go again at the next sync.</string>
     <plurals name="pl_sync_more">
         <item quantity="one">(%1$d more wasn\'t kept either.)</item>
         <item quantity="other">(%1$d more weren\'t kept either.)</item>
