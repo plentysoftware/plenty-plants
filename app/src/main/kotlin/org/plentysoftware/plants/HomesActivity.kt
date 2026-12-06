@@ -220,10 +220,7 @@ class HomesActivity : PlantsBaseActivity() {
          */
         fun findPlace(a: Activity, initial: String, then: (Weather.Place?) -> Unit) {
             if (!Sources.isOn(a, Sources.WEATHER_OPENMETEO)) {
-                PlentyDialogs.show(a, a.getString(R.string.pl_weather_ask_title), a.getString(R.string.pl_weather_ask), a.getString(R.string.pl_weather_turn_on), {
-                    Sources.setOn(a, Sources.WEATHER_OPENMETEO, true)
-                    findPlace(a, initial, then)
-                }, a.getString(R.string.pl_not_now)) { then(null) }
+                askWeather(a, { findPlace(a, initial, then) }) { then(null) }
                 return
             }
             PlentyDialogs.ask(a, a.getString(R.string.pl_where_is_it), a.getString(R.string.pl_town_hint), initial, note = a.getString(R.string.pl_town_note),
@@ -252,6 +249,14 @@ class HomesActivity : PlantsBaseActivity() {
                     }
                 }
             }
+        }
+
+        /** Weather (Open-Meteo) is an online source, off to start with: says what it sends, and turns it on if you say so. */
+        fun askWeather(a: Activity, on: () -> Unit, notNow: () -> Unit = {}) {
+            PlentyDialogs.show(a, a.getString(R.string.pl_weather_ask_title), a.getString(R.string.pl_weather_ask), a.getString(R.string.pl_weather_turn_on), {
+                Sources.setOn(a, Sources.WEATHER_OPENMETEO, true)
+                on()
+            }, a.getString(R.string.pl_not_now)) { notNow() }
         }
 
         fun addSpot(a: Activity, h: Home, then: (Spot) -> Unit) {

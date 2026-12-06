@@ -933,4 +933,6 @@
     <string name="pl_not_now">Not now</string>
     <string name="pl_more_sources_title">Know more plants</string>
     <string name="pl_more_sources_body">Only this phone\'s identifier is on. Online sources like Pl@ntNet (over 50,000 plants) are off until you switch them on: tap to see them.</string>
+    <string name="pl_weather_off">Weather is off</string>
+    <string name="pl_weather_off_info">Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.</string>
 </resources>
