@@ -1,16 +1,16 @@
 # screens-p2-plants: success
 
-- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
-- time: 2026-12-06T07:46:04Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47625980603
+- time: 2026-12-06T09:17:09Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > Show today's reminder now: **nothing happened**
+- Settings > Notifications > Show today's reminder now: opened a new screen or dialog
 - Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a new screen or dialog
@@ -98,8 +98,8 @@
 - Settings > About > iNaturalist (link): opened another app (com.android.chrome)
 - Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
-- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
-- Settings > About > ZXing (Apache-2.0): **nothing happened**
+- Settings > About > TensorFlow Lite (Apache-2.0): **nothing happened**
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-4 problems
+3 problems
 ```
