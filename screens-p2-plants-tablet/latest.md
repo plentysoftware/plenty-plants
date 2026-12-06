@@ -1,9 +1,9 @@
 # screens-p2-plants-tablet: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702745
-- time: 2026-12-06T05:52:40Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
+- time: 2026-12-06T07:58:03Z
 
 ## Errors
 ```
