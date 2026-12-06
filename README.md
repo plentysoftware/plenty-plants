@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-plants/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-plants?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-plants/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-plants?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -45,7 +45,7 @@ water and care, home by home, following each home's own weather and seasons. It'
 PictureThis: no subscription, no account, and it works offline. It can share your plants and their care journal
 with the household through your own Plenty Connect server, so whoever waters a plant ticks it off for everyone.
 
-> **Testing.** Plenty Plants is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Plants is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -55,14 +55,16 @@ with the household through your own Plenty Connect server, so whoever waters a p
 - **More than one home**: Your place, a family member's, a holiday house or your desk, each with its own town, weather and climate, and spots inside (Lounge, Back patio) with their light.
 - **Plant pages**: Care schedule, its spot and whether the light suits it, pet safety, a photo journal and timeline, care notes from the built-in library and Wikipedia, and a family tree for cuttings.
 - **Tools**: A light meter (with a graph, saved to a spot), water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode with a plant-sitter note, QR pot labels, propagation, a veggie calendar for your climate, supplies and care guides.
-- **Your sources**: Every source is on to start with and can be switched off or reordered, area by area (Identify, Diagnose, Plant info and care, Safety, Weather). Add your own to any area: a Pl@ntNet or Plant.id key, your own server, or a web page to look plants up on.
+- **Your sources**: The ones on your phone are on to start with; every online source (Pl@ntNet, Open-Meteo weather, Wikipedia, GBIF and the rest) stays off until you switch it on. Switch them on, off or reorder them area by area (Identify, Diagnose, Plant info and care, Safety, Weather). Add your own to any area: a Pl@ntNet or Plant.id key, your own server, or a web page to look plants up on.
 - **AI, if you want it**: Off to start with. Bring your own: an API key (OpenAI-style or Anthropic), a model on your own computer (Ollama, LM Studio), or your Plenty Connect server. Plenty Plants works fully without it.
 - **Household sharing**: Homes and plants on your household server: everyone sees what needs doing and who did it.
+- **Share with someone**: a plant, or a home with its plants: on Plenty Connect with the household or some people (each able to change it or only see it), to a phone nearby with a QR code (with its journal and photos, straight from phone to phone), or as words through any app.
+- **Sync with your other phone**: no server needed. Pair two phones once with a QR code and your homes, spots, plants, care journals and photos stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
-- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
+- **Make it yours**, **Accessibility** and **Format**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, light, dark or true black, text size, contrast and more; dates, 12- or 24-hour time, °C or °F, millimetres or inches of rain, lux or foot-candles.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **For tinkerers**: save your settings as a readable JSON file (Settings › Your data), bring them into another phone, and see exactly what the app stores.
 
 ## Install
 
@@ -89,7 +91,7 @@ real thing (SHA-256):
 <details>
 <summary><b>How good is the identifier?</b></summary>
 
-The built-in one (Iris) knows about 1,500 common plants and works with no internet: good for house plants and common garden plants. For anything unusual, add a free [Pl@ntNet](https://my.plantnet.org/) key in **Settings › Sources and AI › Identify**: it knows over 50,000 plants and gives you 500 identifications a day. Answers from every source you have on are combined. Clear daylight photos of a single leaf and a flower work best.
+The built-in one (Iris) knows about 1,500 common plants and works with no internet: good for house plants and common garden plants. For anything unusual, add a free [Pl@ntNet](https://my.plantnet.org/) key in **Settings › Sources and AI › Identify** (adding the key switches Pl@ntNet on): it knows over 50,000 plants and gives you 500 identifications a day. If your household has a Plenty Connect server with Pl@ntNet set up, switch on **Your Plenty Connect server** there instead: no key of your own needed. Answers from every source you have on are combined. Clear daylight photos of a single leaf and a flower work best.
 
 </details>
 
@@ -108,6 +110,20 @@ When rain has fallen (yesterday) or is due today, outdoor plants skip a watering
 </details>
 
 <details>
+<summary><b>Why is there no weather, Wikipedia or Pl@ntNet?</b></summary>
+
+Every online source starts switched off, so nothing leaves your phone until you say so. Setting a home's town asks to turn on the weather (Open-Meteo). Switch on the rest, area by area, in **Settings › Sources and AI**. Phones that had Plenty Plants before 0.20.0 keep the sources they had on.
+
+</details>
+
+<details>
+<summary><b>How do I keep my plants in step on two phones?</b></summary>
+
+With Plenty Connect, join on both phones: they keep in step through your server. Without one: **Settings › Plenty Connect › Other ways to sync › Sync with your other phone** on both phones, scan the code once, and your homes, spots, plants, journals and photos sync over your Wi-Fi, encrypted. A phone that keeps plants on a Plenty Connect server uses the server for them instead.
+
+</details>
+
+<details>
 <summary><b>Do I need to use AI?</b></summary>
 
 No. AI is off to start with and everything works without it. If you turn it on, Diagnose adds a short write-up in plain words, using your own key or a model on your own computer or server.
@@ -117,14 +133,14 @@ No. AI is off to start with and everything works without it. If you turn it on, 
 <details>
 <summary><b>Can my partner and I both water the same plants?</b></summary>
 
-Yes: join Plenty Connect (needs a server update for Plants; see below). Homes and plants are shared with the household, and when either of you waters a plant it's ticked off on both phones, with who did it in the journal.
+Yes: join Plenty Connect (0.20.0 or newer). Homes and plants are shared with the household, and when either of you waters a plant it's ticked off on both phones, with who did it in the journal.
 
 </details>
 
 <details>
 <summary><b>Does it work with Home Assistant soil sensors?</b></summary>
 
-Yes, through your Plenty Connect server (it already talks to Home Assistant for Plenty To Do). Pick a sensor for a plant and it's watered when the soil gets dry instead of on a schedule. This needs a Plenty Connect server update for Plants.
+Yes, through your Plenty Connect server (it already talks to Home Assistant for Plenty To Do). Pick a sensor for a plant and it's watered when the soil gets dry instead of on a schedule. An admin has to give you Home Assistant on the server.
 
 </details>
 
@@ -163,9 +179,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -195,7 +211,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data**. **Choose what to export** saves one file with all your data, settings and look (or just the parts you tick), locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -204,7 +220,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -285,14 +301,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and **Other ways to sync**), **Your data**, **Backups** and **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours**, **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**. Search settings is at the top of every page.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick only **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset all settings** (Your data › On this phone) puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -308,7 +324,7 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Send feedback**) and we'll fix it.
 
 </details>
 
@@ -355,11 +371,11 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Photos only leave the phone for the online sources you leave on: see [SECURITY.md](SECURITY.md).
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Photos only leave the phone for the online sources you switch on (all off to start with): see [SECURITY.md](SECURITY.md).
 
 ## Plenty Connect server
 
-Syncing plants, server identify, server AI and soil sensors need a Plenty Connect update: [what it needs](docs/server.md).
+Syncing plants, the server's Pl@ntNet and AI, and soil sensors need Plenty Connect 0.20.0 or newer: [what Plants uses](docs/server.md).
 
 ## Part of Plenty Apps
 

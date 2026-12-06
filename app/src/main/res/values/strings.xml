@@ -112,7 +112,7 @@
     <string name="pl_cutting_of_this">A cutting of this plant</string>
     <string name="pl_delete">Delete</string>
     <string name="pl_delete_home">Delete this home</string>
-    <string name="pl_delete_home_body">The home and its spots are deleted. Its plants stay, with no home, until you move them.</string>
+    <string name="pl_delete_home_body">The home and its spots go to the recycle bin for 30 days. Its plants stay, with no home, and go back in if you put the home back.</string>
     <string name="pl_delete_home_info">Its plants stay, with no home</string>
     <string name="pl_delete_home_q">Delete %1$s?</string>
     <string name="pl_delete_info">It goes to the recycle bin for 30 days.</string>
@@ -134,8 +134,8 @@
     <string name="pl_dont_know">Don\'t know</string>
     <string name="pl_due_hot">Hot day, %1$s°</string>
     <string name="pl_due_off">Off</string>
-    <string name="pl_due_rain_coming">Rain due, %1$s mm</string>
-    <string name="pl_due_rained">Rained %1$s mm</string>
+    <string name="pl_due_rain_coming">Rain due, %1$s</string>
+    <string name="pl_due_rained">Rained %1$s</string>
     <string name="pl_due_soil">Soil %1$s%%</string>
     <string name="pl_due_today">Today</string>
     <string name="pl_due_tomorrow">Tomorrow</string>
@@ -163,7 +163,7 @@
     <string name="pl_dx_watch">Worth keeping an eye on</string>
     <string name="pl_dx_water">How often it\'s watered</string>
     <string name="pl_dx_weather">Recent weather</string>
-    <string name="pl_dx_weather_value">Up to %1$s°, %2$s mm of rain this week</string>
+    <string name="pl_dx_weather_value">Up to %1$s°, %2$s of rain this week</string>
     <string name="pl_dx_where">Where it lives</string>
     <string name="pl_dx_which_plant">Which plant?</string>
     <string name="pl_dx_whole">Whole plant</string>
@@ -414,7 +414,7 @@
     <string name="pl_pot_hint">Width across the top, in cm</string>
     <string name="pl_pot_label">Pot label</string>
     <string name="pl_pot_size">Pot size (across the top)</string>
-    <string name="pl_privacy_note">Plenty Plants works on your phone. Photos only leave it when you identify or diagnose with an online source you\'ve left on, and your plants only go to your own Plenty Connect server if you join one.</string>
+    <string name="pl_privacy_note">Plenty Plants works on your phone. Online sources (Pl@ntNet, weather, Wikipedia) start off: photos and names only leave your phone for the ones you switch on, and your plants only go to your own Plenty Connect server if you join one.</string>
     <string name="pl_privacy_note_title">Your plants stay yours</string>
     <string name="pl_quick_care">Water %1$s · %2$s</string>
     <string name="pl_read_on">Read on %1$s</string>
@@ -473,7 +473,6 @@
     <string name="pl_search_town">Search</string>
     <string name="pl_select_all">Select all</string>
     <string name="pl_select_none">Select none</string>
-    <string name="pl_selected">selected</string>
     <string name="pl_sensor_for">Which plant is it in?</string>
     <string name="pl_sensor_line">Soil sensor %1$s: %2$s%% (waters below %3$s%%)</string>
     <string name="pl_sensor_pick_info">Soil moisture sensors from Home Assistant, through your Plenty Connect server.</string>
@@ -489,7 +488,6 @@
     <string name="pl_set_place">Town</string>
     <string name="pl_set_place_info">Set it to get the home\'s weather</string>
     <string name="pl_settings">Settings</string>
-    <string name="pl_share_plant">Share</string>
     <string name="pl_share_sitter_note">Share a plant sitter note</string>
     <string name="pl_shared_from">Shared from Plenty Plants</string>
     <string name="pl_show_this_home">Show this home on Today</string>
@@ -622,7 +620,7 @@
     <string name="pl_tools_safety">Safety</string>
     <string name="pl_town_hint">Town or suburb</string>
     <string name="pl_town_none">No town called %1$s found</string>
-    <string name="pl_town_note">Only the town\'s position is used, for the weather (Open-Meteo).</string>
+    <string name="pl_town_note">What you type goes to Open-Meteo to find the town. Only the town\'s position is used, for the weather.</string>
     <string name="pl_town_offline">Can\'t search for towns right now. You can set it later.</string>
     <string name="pl_toxic_badge">Toxic</string>
     <string name="pl_toxic_cats">Toxic to cats (very harmful)</string>
@@ -654,8 +652,8 @@
     <string name="pl_weather_humidity">Humidity %1$s%%</string>
     <string name="pl_weather_line">%1$s° and %2$s · top of %3$s°</string>
     <string name="pl_weather_no_place">Set where this home is to get its weather, rain skips and hot-day watering.</string>
-    <string name="pl_weather_rain">Rain due today: %1$s mm</string>
-    <string name="pl_weather_skip">Outdoor plants skip watering: %1$s mm of rain</string>
+    <string name="pl_weather_rain">Rain due today: %1$s</string>
+    <string name="pl_weather_skip">Outdoor plants skip watering: %1$s of rain</string>
     <string name="pl_weed_badge">Weed</string>
     <string name="pl_weed_other">An environmental weed</string>
     <string name="pl_weed_restricted">A restricted invasive plant in Queensland</string>
@@ -679,7 +677,7 @@
     <string name="pl_why_bugs">Small insects on stems and under leaves feed on the sap.</string>
     <string name="pl_why_burn">Fertiliser salts build up and burn the roots, browning tips and edges.</string>
     <string name="pl_why_chewers">Holes and ragged edges are chewing pests, often at night.</string>
-    <string name="pl_why_cold">Cold nights below about 10° damage tropical plants: dark, soft patches and dropped leaves.</string>
+    <string name="pl_why_cold">Cold nights below about %1$s° damage tropical plants: dark, soft patches and dropped leaves.</string>
     <string name="pl_why_curl">Leaves curl to save water in heat and strong light.</string>
     <string name="pl_why_dryair">Aircon and heaters dry the air, browning leaf tips.</string>
     <string name="pl_why_dryair_kind">%1$s likes humid air, and brown tips are the first sign it\'s too dry.</string>
@@ -724,8 +722,6 @@
     <string name="pl_wx_storms">storms</string>
     <string name="pl_yes">Yes</string>
     <string name="pl_your_plants">Your plants</string>
-    <string name="ps_about">About</string>
-    <string name="ps_about_desc">Version, licence and the projects Plenty Plants is built on.</string>
     <string name="ps_add_source">Add a source</string>
     <string name="ps_add_source_info">An identify service with your own key, your own server, or a web page to look plants up on.</string>
     <string name="ps_added_by_you">Added by you</string>
@@ -757,7 +753,6 @@
     <string name="ps_ai_test_info">Asks a tiny question to check it works.</string>
     <string name="ps_ai_testing">Testing…</string>
     <string name="ps_ai_works">It works</string>
-    <string name="ps_allowed">Allowed</string>
     <string name="ps_area_diagnose">Diagnose</string>
     <string name="ps_area_diagnose_desc">The plant checker works offline from what you tell it. Online sources look at your close-ups.</string>
     <string name="ps_area_identify">Identify</string>
@@ -768,22 +763,19 @@
     <string name="ps_area_safety_desc">Warnings about plants toxic to pets and people, and weeds.</string>
     <string name="ps_area_weather">Weather</string>
     <string name="ps_area_weather_desc">Each home\'s weather, for rain skips, hot days and Diagnose. Use your own Open-Meteo server if you have one.</string>
-    <string name="ps_bad_address">That needs to start with https:// or http://</string>
+    <string name="ps_bad_address">That needs to start with https:// (http:// only for an address on your own network)</string>
     <string name="ps_built_in">Built in</string>
     <string name="ps_care">Plants and care</string>
     <string name="ps_care_desc">How the care schedule follows the seasons and the weather, and who lives with your plants.</string>
     <string name="ps_change_order">Change the order</string>
     <string name="ps_change_order_info">Sources are tried from the top.</string>
     <string name="ps_change_source">Change it</string>
-    <string name="ps_credits">Credits</string>
-    <string name="ps_credits_body">Plenty Plants is free and open source. Thanks to these projects and services:</string>
     <string name="ps_custom_about">Added by you: %1$s</string>
     <string name="ps_daily_reminder">Daily reminder</string>
     <string name="ps_daily_reminder_info">One notification a day listing what needs watering and care across your homes. Plants skipped for rain aren\'t included.</string>
     <string name="ps_default_address">The provider\'s own</string>
     <string name="ps_degrees">%1$s°</string>
     <string name="ps_desc">Your plants, their care and where the answers come from</string>
-    <string name="ps_fc">Foot-candles</string>
     <string name="ps_hot_day">A hot day</string>
     <string name="ps_hot_day_info">From this temperature, outdoor plants are watered a day early.</string>
     <string name="ps_household_note">Used for pet and kid safety warnings.</string>
@@ -795,13 +787,10 @@
     <string name="ps_kind_plantid_info">Needs a Plant.id API key (paid, with free credits)</string>
     <string name="ps_kind_plantnet">Pl@ntNet (or a server like it)</string>
     <string name="ps_kind_plantnet_info">Your own key, or your own server that answers like Pl@ntNet</string>
-    <string name="ps_licence">Licence</string>
-    <string name="ps_light_unit">Light meter units</string>
     <string name="ps_link_hint" formatted="false">https://example.org/search?q={name}</string>
     <string name="ps_link_note" formatted="false">Put {name} (or {scientific}) where the plant\'s name goes. With neither, it goes on the end.</string>
-    <string name="ps_link_only">Link</string>
-    <string name="ps_lux">Lux</string>
-    <string name="ps_mm">%1$s mm</string>
+    <string name="pl_rain_mm">%1$d mm</string>
+    <string name="pl_rain_in">%1$s in</string>
     <string name="ps_model_missing">The identifier isn\'t in this build</string>
     <string name="ps_move_down">Move down</string>
     <string name="ps_move_first">Move to the top</string>
@@ -812,14 +801,10 @@
     <string name="ps_my_name_info">Shown next to care you log. On Plenty Connect, your name there is used.</string>
     <string name="ps_needs_connect">Needs Plenty Connect</string>
     <string name="ps_needs_key">Needs your free key</string>
-    <string name="ps_not_allowed">Not allowed</string>
     <string name="ps_not_set">Not set</string>
     <string name="ps_off">Off</string>
     <string name="ps_openmeteo_hint">https://weather.example.org</string>
     <string name="ps_own_server">My own server</string>
-    <string name="ps_perm_notifications">Notifications</string>
-    <string name="ps_perm_notifications_info">Needed for the daily reminder.</string>
-    <string name="ps_permissions">Permissions</string>
     <string name="ps_plantnet_where">Which server?</string>
     <string name="ps_rain_skip">Rain that counts as a watering</string>
     <string name="ps_rain_skip_info">Rain fallen yesterday or due today.</string>
@@ -844,16 +829,14 @@
     <string name="ps_sort">Sort plants by</string>
     <string name="ps_source_added">%1$s added</string>
     <string name="ps_source_address">Address</string>
-    <string name="ps_source_code">Source code</string>
     <string name="ps_source_key">API key</string>
     <string name="ps_source_name">Name</string>
     <string name="ps_source_name_hint">What to call it</string>
     <string name="ps_sources">Sources and AI</string>
-    <string name="ps_sources_desc">Every source starts on. Switch any off, change the order, or add your own to each area.</string>
+    <string name="ps_sources_desc">Sources on this phone start on; online ones start off until you switch them on. Change the order, or add your own to each area.</string>
     <string name="ps_sources_privacy">Online sources only get the photos or names they need, when you use them. Keys and addresses you add stay on this phone.</string>
     <string name="ps_try_reminder">Show today\'s reminder now</string>
     <string name="ps_try_reminder_info">Shows it straight away (only if something\'s due).</string>
-    <string name="ps_version">Version</string>
     <string name="ps_weather_care">Follow the weather</string>
     <string name="ps_weather_care_info">Outdoor plants skip a watering when rain has fallen or is coming, and are watered a day early on hot days.</string>
     <string name="ps_which_to_move">Which one?</string>
@@ -861,7 +844,6 @@
     <string name="ps_who_private">Just me</string>
     <string name="ps_who_sees">Who sees new plants</string>
     <string name="ps_who_sees_info">On Plenty Connect, new homes and plants go to the household (anyone can water them and see the journal) or stay private to you.</string>
-    <string name="ps_your_key">Your own key</string>
     <plurals name="pl_days">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
@@ -914,7 +896,41 @@
         <item quantity="one">%1$d on</item>
         <item quantity="other">%1$d on</item>
     </plurals>
-    <string name="ps_remind_at_info">When the daily care reminder arrives.</string>
-    <string name="ps_sort_info">The order of the Plants tab. You can also change it with the sort button there.</string>
-    <string name="ps_light_unit_info">Lux is the usual unit. Foot-candles are used in the US (1 foot-candle is about 11 lux).</string>
+    <!-- 0.20.0 -->
+    <string name="pl_perm_camera_why">Scanning a pot label\'s QR code. Photos of plants go through your camera app, which needs no permission here.</string>
+    <string name="pl_perm_notifications_why">The daily care reminder: what needs water and care today.</string>
+    <string name="pl_sync_refused">Plenty Connect didn\'t take some of your plants. They\'re kept on this phone and go again at the next sync.</string>
+    <string name="pl_sync_full">Your Plenty Connect server is full, so some plants didn\'t go. They\'re kept on this phone; ask an admin to make room.</string>
+    <string name="pl_sync_too_big">A plant is too big for your Plenty Connect server (too many photos). It\'s kept on this phone.</string>
+    <string name="pl_sync_private_only">That can only be kept private on your Plenty Connect server.</string>
+    <string name="pl_share_with">Share with someone</string>
+    <string name="pl_share_home_info">The home and the plants in it</string>
+    <string name="pl_share_on_connect">On Plenty Connect</string>
+    <string name="pl_share_home_connect_info">The home and your plants in it: the household or some people, each able to change them or only see them</string>
+    <string name="pl_send_nearby">To a phone nearby</string>
+    <string name="pl_send_nearby_info">A QR code their Plenty Plants reads (Move to a new phone › Receive), with its journal and photos. Nothing goes through a server.</string>
+    <plurals name="pl_send_home_info">
+        <item quantity="one">The home and its %1$d plant, with journals and photos, as a QR code their Plenty Plants reads</item>
+        <item quantity="other">The home and its %1$d plants, with journals and photos, as a QR code their Plenty Plants reads</item>
+    </plurals>
+    <string name="pl_send_words">As words</string>
+    <string name="pl_send_words_info">Its care in a message, through any app</string>
+    <string name="pl_preparing">Getting it ready…</string>
+    <string name="pl_went_wrong">Something went wrong. Try again.</string>
+    <string name="pl_send_some_photos">Too many photos to send them all: the newest go with it.</string>
+    <string name="pl_server_slow">You\'ve used your share of the server\'s plant identifications for now. Try again later.</string>
+    <string name="pl_server_plantnet_limit">Your Plenty Connect server has used up today\'s Pl@ntNet identifications. Try again tomorrow.</string>
+    <string name="pl_server_plantnet">Your Plenty Connect server couldn\'t ask Pl@ntNet. Ask an admin to check its Pl@ntNet key.</string>
+    <string name="pl_sensors_ha_access">An admin hasn\'t given you Home Assistant on your Plenty Connect server. Ask them to turn it on for you.</string>
+    <string name="pl_server_ai_failed">Your Plenty Connect server\'s AI didn\'t answer. Try again later.</string>
+    <string name="pl_server_no_ai">There\'s no AI set up on your Plenty Connect server. An admin can add one on its web page.</string>
+    <string name="pl_server_unreachable">Can\'t reach your Plenty Connect server. Try again at home.</string>
+    <string name="pl_server_update_app">Your Plenty Connect server needs a newer Plenty Plants. Update the app.</string>
+    <string name="pl_server_rejoin">This phone needs to join Plenty Connect again (Settings › Plenty Connect).</string>
+    <string name="pl_weather_ask_title">Weather for your homes?</string>
+    <string name="pl_weather_ask">Finding the town and its weather uses Open-Meteo (free, no account). The town you type and the home\'s position go to it, nothing else. You can switch it off any time in Settings › Sources and AI › Weather.</string>
+    <string name="pl_weather_turn_on">Turn on weather</string>
+    <string name="pl_not_now">Not now</string>
+    <string name="pl_more_sources_title">Know more plants</string>
+    <string name="pl_more_sources_body">Only this phone\'s identifier is on. Online sources like Pl@ntNet (over 50,000 plants) are off until you switch them on: tap to see them.</string>
 </resources>

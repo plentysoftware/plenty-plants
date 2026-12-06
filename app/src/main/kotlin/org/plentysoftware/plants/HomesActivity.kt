@@ -13,6 +13,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
@@ -99,22 +100,24 @@ class HomesActivity : PlantsBaseActivity() {
     }
 
     private fun editHome(h: Home) {
-        Sheet.choose(this, h.name, null, listOf(
+        PlentyDialogs.choose(this, h.name, null, listOf(
             PlentyChoice(getString(R.string.pl_rename), h.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_home_name_hint), h.name) { n -> ensureBackgroundThread { store.saveHome(h.copy(name = n)); PlantsSync.soon(this) } }
             },
             PlentyChoice(getString(R.string.pl_set_place), h.place.ifEmpty { getString(R.string.pl_set_place_info) }) { findPlace(this, h.place) { place -> if (place != null) savePlace(h, place) } },
             PlentyChoice(getString(R.string.pl_climate), Bits.climateName(this, h.climate)) {
-                Sheet.choose(this, getString(R.string.pl_climate), getString(R.string.pl_climate_info), Climate.entries.map { cl ->
+                PlentyDialogs.choose(this, getString(R.string.pl_climate), getString(R.string.pl_climate_info), Climate.entries.map { cl ->
                     PlentyChoice(Bits.climateName(this, cl.key), climateInfo(cl)) { ensureBackgroundThread { store.saveHome(h.copy(climate = cl.key)); PlantsSync.soon(this) } }
                 })
             },
+            PlentyChoice(getString(R.string.pl_share_with), getString(R.string.pl_share_home_info)) { PlantsShare.home(this, h) },
             PlentyChoice(getString(R.string.pl_delete_home), getString(R.string.pl_delete_home_info), danger = true) {
                 PlentyDialogs.show(this, getString(R.string.pl_delete_home_q, h.name), getString(R.string.pl_delete_home_body), getString(R.string.pl_delete), {
                     ensureBackgroundThread {
-                        store.saveAll(store.all().filter { it.homeId == h.id }.map { it.copy(homeId = "", spotId = "", dirty = it.remote.isNotEmpty()) })
-                        store.forgetHome(h.id)
+                        // to the recycle bin for 30 days; its plants stay, and go back in if it's put back
+                        store.deleteHome(h)
                         if (h.remote.isNotEmpty()) PlantsSync.deleteRemote(this, PlantsSync.HOMES, h.remote) else PlantsSync.soon(this)
+                        runOnUiThread { org.plentysoftware.bin.PlentyBin.tellIfPending(this) }
                     }
                 }, getString(org.fossify.commons.R.string.cancel))
             },
@@ -138,12 +141,12 @@ class HomesActivity : PlantsBaseActivity() {
     }
 
     private fun editSpot(h: Home, s: Spot) {
-        Sheet.choose(this, s.name, null, listOf(
+        PlentyDialogs.choose(this, s.name, null, listOf(
             PlentyChoice(getString(R.string.pl_rename), s.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_rename), getString(R.string.pl_spot_name_hint), s.name) { n -> saveSpot(h, s.copy(name = n)) }
             },
             PlentyChoice(getString(R.string.pl_spot_light), Bits.lightName(this, s.light)) {
-                Sheet.choose(this, getString(R.string.pl_spot_light), getString(R.string.pl_spot_light_info), Light.entries.map { l ->
+                PlentyDialogs.choose(this, getString(R.string.pl_spot_light), getString(R.string.pl_spot_light_info), Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this, l.key), lightInfo(l)) { saveSpot(h, s.copy(light = l.key)) }
                 })
             },
@@ -154,7 +157,7 @@ class HomesActivity : PlantsBaseActivity() {
             PlentyChoice(getString(R.string.pl_delete_spot), getString(R.string.pl_delete_spot_info), danger = true) {
                 ensureBackgroundThread {
                     store.saveHome(h.copy(spots = h.spots.filter { it.id != s.id }))
-                    store.saveAll(store.all().filter { it.spotId == s.id }.map { it.copy(spotId = "", dirty = it.remote.isNotEmpty()) })
+                    store.saveAll(store.all().filter { it.spotId == s.id }.map { it.copy(spotId = "", dirty = it.remote.isNotEmpty() || it.dirty, changed = System.currentTimeMillis()) })
                     PlantsSync.soon(this)
                 }
             },
@@ -211,8 +214,18 @@ class HomesActivity : PlantsBaseActivity() {
             }
         }
 
-        /** Searches towns (Open-Meteo's place search) and hands back the one picked, or null for "Skip". */
+        /**
+         * Searches towns (Open-Meteo's place search) and hands back the one picked, or null for "Skip". Open-Meteo is
+         * an online source, off to start with: the first time, it asks before anything is sent.
+         */
         fun findPlace(a: Activity, initial: String, then: (Weather.Place?) -> Unit) {
+            if (!Sources.isOn(a, Sources.WEATHER_OPENMETEO)) {
+                PlentyDialogs.show(a, a.getString(R.string.pl_weather_ask_title), a.getString(R.string.pl_weather_ask), a.getString(R.string.pl_weather_turn_on), {
+                    Sources.setOn(a, Sources.WEATHER_OPENMETEO, true)
+                    findPlace(a, initial, then)
+                }, a.getString(R.string.pl_not_now)) { then(null) }
+                return
+            }
             PlentyDialogs.ask(a, a.getString(R.string.pl_where_is_it), a.getString(R.string.pl_town_hint), initial, note = a.getString(R.string.pl_town_note),
                 yes = a.getString(R.string.pl_search_town)) { q ->
                 ensureBackgroundThread {
@@ -233,7 +246,7 @@ class HomesActivity : PlantsBaseActivity() {
                             findPlace(a, q, then)
                             return@runOnUiThread
                         }
-                        Sheet.choose(a, a.getString(R.string.pl_which_town), null, found.map { pl ->
+                        PlentyDialogs.choose(a, a.getString(R.string.pl_which_town), null, found.map { pl ->
                             PlentyChoice(pl.label, pl.country) { then(pl) }
                         } + PlentyChoice(a.getString(R.string.pl_skip_place), a.getString(R.string.pl_skip_place_info)) { then(null) })
                     }
@@ -243,7 +256,7 @@ class HomesActivity : PlantsBaseActivity() {
 
         fun addSpot(a: Activity, h: Home, then: (Spot) -> Unit) {
             PlentyDialogs.ask(a, a.getString(R.string.pl_add_spot), a.getString(R.string.pl_spot_name_hint)) { name ->
-                Sheet.choose(a, a.getString(R.string.pl_spot_light), a.getString(R.string.pl_spot_light_info), Light.entries.map { l ->
+                PlentyDialogs.choose(a, a.getString(R.string.pl_spot_light), a.getString(R.string.pl_spot_light_info), Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(a, l.key)) {
                         val s = Spot(name = name, light = l.key, outdoors = l == Light.SUN)
                         ensureBackgroundThread {
@@ -267,18 +280,18 @@ object PlacePicker {
             HomesActivity.newHome(a) { h -> spot(a, h, spotId, then) }
             return
         }
-        Sheet.choose(a, a.getString(R.string.pl_which_home), null, homes.map { h ->
-            PlentyChoice(h.name + if (h.id == homeId) " ✓" else "", h.place.ifEmpty { null }) { spot(a, h, spotId, then) }
-        } + PlentyChoice(a.getString(R.string.pl_add_home)) { HomesActivity.newHome(a) { h -> spot(a, h, spotId, then) } })
+        PlentyDialogs.choose(a, a.getString(R.string.pl_which_home), null, homes.map { h ->
+            PlentyChoice(h.name, h.place.ifEmpty { null }) { spot(a, h, spotId, then) }
+        } + PlentyChoice(a.getString(R.string.pl_add_home)) { HomesActivity.newHome(a) { h -> spot(a, h, spotId, then) } }, picked = homes.indexOfFirst { it.id == homeId })
     }
 
     private fun spot(a: Activity, h: Home, spotId: String, then: (String, String) -> Unit) {
         val fresh = PlantStore.get(a).home(h.id) ?: h
-        Sheet.choose(a, a.getString(R.string.pl_which_spot, fresh.name), null, fresh.spots.map { s ->
-            PlentyChoice(s.name + if (s.id == spotId) " ✓" else "", Bits.lightName(a, s.light) + if (s.outdoors) " · " + a.getString(R.string.pl_outdoors) else "") { then(fresh.id, s.id) }
+        PlentyDialogs.choose(a, a.getString(R.string.pl_which_spot, fresh.name), null, fresh.spots.map { s ->
+            PlentyChoice(s.name, Bits.lightName(a, s.light) + if (s.outdoors) " · " + a.getString(R.string.pl_outdoors) else "") { then(fresh.id, s.id) }
         } + listOf(
             PlentyChoice(a.getString(R.string.pl_add_spot)) { HomesActivity.addSpot(a, fresh) { s -> then(fresh.id, s.id) } },
             PlentyChoice(a.getString(R.string.pl_no_spot_pick)) { then(fresh.id, "") },
-        ))
+        ), picked = fresh.spots.indexOfFirst { it.id == spotId })
     }
 }

@@ -175,7 +175,7 @@ for area in ("Identify", "Diagnose", "Plant info and care", "Safety", "Weather")
 tap("AI write-ups", exact=True); shot("AI write-ups"); tap("Which AI"); shot("AI: which"); back(); back()
 back()
 tap("Plants and care"); adb("shell", "input", "swipe", "540", "1800", "540", "600", "300"); shot("Plants and care, lower"); back()
-tap("Care reminders"); shot("Care reminders"); back()
+tap("Notifications", exact=True); shot("Notifications (care reminders)"); back()
 crash("Settings")
 
 with open(os.path.join(OUT, "report.md"), "w") as f:

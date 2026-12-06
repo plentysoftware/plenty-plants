@@ -92,19 +92,33 @@ object PlantsSync {
         ConnectRestore.run(app, client, Restore(app, store, kinds))
         // homes before plants, so a plant finds its home
         pull(app, store, kinds)
-        if (homesOn) pushEdits(app, store, HOMES)
-        if (plantsOn) pushEdits(app, store, PLANTS)
-        if (homesOn) pushHomes(app, store)
-        if (plantsOn) pushPlants(app, store)
+        val refused = ArrayList<String>()
+        if (homesOn) refused += pushEdits(app, store, HOMES)
+        if (plantsOn) refused += pushEdits(app, store, PLANTS)
+        var failed = 0
+        if (homesOn) failed += pushHomes(app, store).failed
+        if (plantsOn) failed += pushPlants(app, store).failed
         pushDeletes(app)
         Connect.setLastSync(app, System.currentTimeMillis())
-        return null
+        // the rest went; what the server turned down stays here and goes again next time
+        return refused.firstOrNull()?.let { refusal(app, it) } ?: if (failed > 0) app.getString(R.string.pl_sync_refused) else null
     }
 
-    /** Soon after a change (watered, a new plant): sends it within a few seconds, not at the next interval. */
+    /** What the server's answer for a home or plant it didn't take means, in plain words (server 0.20.0's errors too). */
+    fun refusal(context: Context, error: String): String = context.getString(when (error) {
+        "full" -> R.string.pl_sync_full
+        "too-big" -> R.string.pl_sync_too_big
+        "private-only" -> R.string.pl_sync_private_only
+        else -> R.string.pl_sync_refused
+    })
+
+    /**
+     * Soon after a change (watered, a new plant): sends it within a few seconds, not at the next interval, to Plenty
+     * Connect and to your other phone or sync folder (each only when it's set up).
+     */
     fun soon(context: Context) {
-        if (!Connect.client(context).isJoined) return
-        org.plentysoftware.connect.ConnectSync.soon(context)
+        if (Connect.client(context).isJoined) org.plentysoftware.connect.ConnectSync.soon(context)
+        org.plentysoftware.sync.PlentySync.soon(context)
     }
 
     /** Your name in the care log: your Plenty Connect name, or the one set in Settings, or "". */
@@ -157,11 +171,21 @@ object PlantsSync {
     }
 
     private fun download(context: Context, store: PlantStore, hash: String, hashes: MutableMap<String, String>): String? {
-        if (hash.isEmpty()) return null
+        // the hash comes from a record others in the household can write, and goes in the address: only a real hash
+        if (hash.isEmpty() || !org.plentysoftware.sync.FileRef.HASH.matches(hash)) return null
         hashes.entries.firstOrNull { it.value == hash && store.photoFile(it.key) != null }?.let { return it.key }
+        // already here (from your other phone)
+        store.photoNamed(hash)?.let { hashes[it] = hash; return it }
         return try {
-            val bytes = Connect.client(context).download("/api/v1/files/$hash")
-            store.savePhoto(bytes)?.also { hashes[it] = hash }
+            val tmp = java.io.File(context.cacheDir, "photo-down-" + System.nanoTime())
+            try {
+                // checked against its hash on the way in
+                Connect.client(context).downloadFile(hash, tmp)
+                if (tmp.length() > 30L * 1024 * 1024) null else store.savePhoto(tmp.readBytes())?.also { hashes[it] = hash }
+            } finally {
+                tmp.delete()
+                java.io.File(tmp.path + ".part").delete()
+            }
         } catch (_: Exception) {
             null
         }
@@ -216,17 +240,17 @@ object PlantsSync {
         if (Sharing.isShared(share)) share else if (share == Sharing.PRIVATE) Sharing.PRIVATE
         else if (PlantsPrefs(context).whoSees == "private") Sharing.PRIVATE else "household"
 
-    private fun pushHomes(context: Context, store: PlantStore) {
+    private fun pushHomes(context: Context, store: PlantStore): ConnectPush.Result {
         val records = LinkedHashMap<String, JsonObject>()
         val shares = HashMap<String, String>()
         for (h in store.homes().filter { it.remote.isEmpty() }) {
             records[h.id] = homeData(h)
             shares[h.id] = shareOf(context, h.share)
         }
-        ConnectPush(context, Connect.client(context)).push(HOMES, records) { shares[it] ?: "household" }
+        return ConnectPush(context, Connect.client(context)).push(HOMES, records) { shares[it] ?: "household" }
     }
 
-    private fun pushPlants(context: Context, store: PlantStore) {
+    private fun pushPlants(context: Context, store: PlantStore): ConnectPush.Result {
         val hashes = loadHashes(context)
         val records = LinkedHashMap<String, JsonObject>()
         val shares = HashMap<String, String>()
@@ -236,28 +260,37 @@ object PlantsSync {
             val home = store.home(p.homeId)
             shares[p.id] = shareOf(context, p.share.ifEmpty { home?.share.orEmpty() })
         }
-        ConnectPush(context, Connect.client(context)).push(PLANTS, records) { shares[it] ?: "household" }
+        val result = ConnectPush(context, Connect.client(context)).push(PLANTS, records) { shares[it] ?: "household" }
         saveHashes(context, hashes)
+        return result
     }
 
-    /** Changes to things that came from the server (yours from another phone, or the household's). The last change wins. */
-    private fun pushEdits(context: Context, store: PlantStore, kind: String) {
+    private class Edit(val remote: String, val rev: Long, val share: String?, val data: () -> JsonObject)
+
+    /**
+     * Changes to things that came from the server (yours from another phone, or the household's). The last change wins.
+     * Your own carry who they're shared with too (Share with someone); someone else's only their data. Returns the
+     * errors of any the server turned down (they stay changed, and go again next time).
+     */
+    private fun pushEdits(context: Context, store: PlantStore, kind: String): List<String> {
         val client = Connect.client(context)
         val hashes = loadHashes(context)
-        val dirty: List<Triple<String, Long, () -> JsonObject>> = when (kind) {
-            HOMES -> store.homes().filter { it.remote.isNotEmpty() && it.dirty }.map { h -> Triple(h.remote, h.rev) { homeData(h) } }
-            else -> store.all().filter { it.remote.isNotEmpty() && it.dirty && !it.viewOnly }.map { p -> Triple(p.remote, p.rev) { plantData(context, store, p, hashes) } }
+        val refused = ArrayList<String>()
+        val dirty: List<Edit> = when (kind) {
+            HOMES -> store.homes().filter { it.remote.isNotEmpty() && it.dirty }.map { h -> Edit(h.remote, h.rev, h.share.takeIf { h.isMine && it.isNotEmpty() }) { homeData(h) } }
+            else -> store.all().filter { it.remote.isNotEmpty() && it.dirty && !it.viewOnly }.map { p -> Edit(p.remote, p.rev, p.share.takeIf { p.isMine && it.isNotEmpty() }) { plantData(context, store, p, hashes) } }
         }
-        for ((remote, rev, data) in dirty) {
+        for (e in dirty) {
             val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
                 put("lastWins", true)
                 put("changes", buildJsonArray {
                     add(buildJsonObject {
                         put("c", kind)
-                        put("id", remote)
-                        put("base", rev)
+                        put("id", e.remote)
+                        put("base", e.rev)
+                        if (e.share != null) put("share", e.share)
                         put("deleted", false)
-                        put("data", data())
+                        put("data", e.data())
                     })
                 })
             }).jsonObject
@@ -265,17 +298,19 @@ object PlantsSync {
             val newRev = result?.get("rev")?.jsonPrimitive?.longOrNull
             if (result?.get("ok")?.jsonPrimitive?.booleanOrNull == true && newRev != null) {
                 when (kind) {
-                    HOMES -> store.homes().firstOrNull { it.remote == remote }?.let { store.saveHome(it.copy(rev = newRev, dirty = false), touch = false) }
-                    else -> store.all().firstOrNull { it.remote == remote }?.let { store.save(it.copy(rev = newRev, dirty = false), touch = false) }
+                    HOMES -> store.homes().firstOrNull { it.remote == e.remote }?.let { store.saveHome(it.copy(rev = newRev, dirty = false), touch = false) }
+                    else -> store.all().firstOrNull { it.remote == e.remote }?.let { store.save(it.copy(rev = newRev, dirty = false), touch = false) }
                 }
-            }
+            } else result?.get("error")?.jsonPrimitive?.contentOrNull?.let { refused.add(it) }
         }
         saveHashes(context, hashes)
+        return refused
     }
 
     // -------------------------------------------------------------------------------------------- down
 
-    private fun localId(serverId: String) = "s" + ConnectProtocol.b64u(ConnectProtocol.sha256(serverId.toByteArray())).take(22)
+    /** This phone's id for a home or plant that came from the server (the same each time). */
+    internal fun localId(serverId: String) = "s" + ConnectProtocol.b64u(ConnectProtocol.sha256(serverId.toByteArray())).take(22)
 
     /** A home or plant reference from the server, as this phone's id. */
     private fun localRef(myPrefix: String, ref: String, find: (String) -> String?): String = when {
@@ -293,7 +328,12 @@ object PlantsSync {
         ConnectPull(context, client, PULL).pull(kinds) { changes ->
             // homes first in each page
             for (ch in changes.sortedBy { if (it.collection == HOMES) 0 else 1 }) {
-                if (ch.id.startsWith(myPrefix)) continue
+                if (ch.id.startsWith(myPrefix)) {
+                    // one of this phone's own, changed by someone else (watered by the household, or from your other
+                    // phone): taken when it's newer than the copy here. This phone's own sends come back the same.
+                    ownBack(context, store, ch, myPrefix, hashes)
+                    continue
+                }
                 when (ch.collection) {
                     HOMES -> homeDown(context, store, ch, me, names)
                     PLANTS -> plantDown(context, store, ch, me, names, myPrefix, hashes)
@@ -303,15 +343,68 @@ object PlantsSync {
         saveHashes(context, hashes)
     }
 
+    private fun ownBack(context: Context, store: PlantStore, ch: ConnectPull.Change, myPrefix: String, hashes: MutableMap<String, String>) {
+        if (ch.deleted || ch.data == null) return
+        val id = ch.id.removePrefix(myPrefix)
+        val o = JSONObject(ch.data.toString())
+        when (ch.collection) {
+            HOMES -> {
+                val mine = store.home(id)?.takeIf { it.remote.isEmpty() } ?: return
+                val theirs = Home.fromJson(o)
+                if (theirs.changed <= mine.changed) return
+                store.saveHome(theirs.copy(id = id, created = mine.created, remote = "", rev = 0, dirty = false, owner = mine.owner, share = mine.share), touch = false)
+            }
+            PLANTS -> {
+                val mine = store.get(id)?.takeIf { it.remote.isEmpty() } ?: return
+                if (o.optLong("changed", 0) <= mine.changed) return
+                val theirs = withPhotos(context, store, o, hashes)
+                val homeId = localRef(myPrefix, o.optString("homeId")) { ref -> store.homes().firstOrNull { it.remote == ref }?.id }
+                val parentId = localRef(myPrefix, o.optString("parentId")) { ref -> store.all().firstOrNull { it.remote == ref }?.id }
+                store.save(theirs.copy(id = id, homeId = homeId, parentId = parentId, remote = "", rev = 0, dirty = false, owner = mine.owner,
+                    share = mine.share, viewOnly = false), touch = false)
+            }
+        }
+    }
+
+    /** A plant from the server, its photos (file hashes there) fetched and named as this phone's photo files. */
+    private fun withPhotos(context: Context, store: PlantStore, o: JSONObject, hashes: MutableMap<String, String>): Plant {
+        // photos: downloaded once each (the same file isn't fetched twice)
+        val photos = o.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { download(context, store, a.optString(it), hashes) } } ?: emptyList()
+        o.put("photos", JSONArray(photos))
+        val log = o.optJSONArray("log")
+        if (log != null) for (i in 0 until log.length()) {
+            val e = log.optJSONObject(i) ?: continue
+            val h = e.optString("photo")
+            if (h.isNotEmpty()) e.put("photo", download(context, store, h, hashes).orEmpty())
+        }
+        return Plant.fromJson(o)
+    }
+
     private fun ownerName(context: Context, owner: String, me: String?, names: Map<String, String>) = when (owner) {
         me -> ""
         "household" -> context.getString(R.string.pl_household)
         else -> names[owner] ?: context.getString(R.string.pl_someone)
     }
 
+    /**
+     * Your own home or plant from your other phone that's already here as this phone's own (it came by phone sync before
+     * both phones were on the server), and not sent up from here: taken as that one, so it isn't two.
+     */
+    private fun twin(context: Context, collection: String, localId: String, created: Long, name: String): Boolean {
+        val prefix = Connect.client(context).prefix ?: return false
+        return prefix + localId !in ConnectPush.sentIds(context, collection) && created > 0 && name.isNotEmpty()
+    }
+
     private fun homeDown(context: Context, store: PlantStore, ch: ConnectPull.Change, me: String?, names: Map<String, String>) {
-        val id = localId(ch.id)
-        val known = store.home(id)?.takeIf { it.remote == ch.id }
+        var id = localId(ch.id)
+        var known = store.home(id)?.takeIf { it.remote == ch.id } ?: store.homes().firstOrNull { it.remote == ch.id }
+        if (known == null && ch.owner == me && !ch.deleted && ch.data != null) {
+            val o = JSONObject(ch.data.toString())
+            known = store.homes().firstOrNull { h ->
+                h.isMine && h.remote.isEmpty() && h.created == o.optLong("created") && h.name == o.optString("name") && twin(context, HOMES, h.id, h.created, h.name)
+            }
+        }
+        if (known != null) id = known.id
         if (ch.deleted || ch.data == null) {
             if (known != null) store.forgetHome(id)
             return
@@ -323,24 +416,22 @@ object PlantsSync {
     }
 
     private fun plantDown(context: Context, store: PlantStore, ch: ConnectPull.Change, me: String?, names: Map<String, String>, myPrefix: String, hashes: MutableMap<String, String>) {
-        val id = localId(ch.id)
-        val known = store.get(id)?.takeIf { it.remote == ch.id }
+        var id = localId(ch.id)
+        var known = store.get(id)?.takeIf { it.remote == ch.id } ?: store.all().firstOrNull { it.remote == ch.id }
+        if (known == null && ch.owner == me && !ch.deleted && ch.data != null) {
+            val o = JSONObject(ch.data.toString())
+            known = store.all().firstOrNull { p ->
+                p.isMine && p.remote.isEmpty() && p.created == o.optLong("created") && p.name == o.optString("name") && twin(context, PLANTS, p.id, p.created, p.name)
+            }
+        }
+        if (known != null) id = known.id
         if (ch.deleted || ch.data == null) {
             if (known != null) store.forget(id)
             return
         }
         if (known != null && known.dirty) return
         val o = JSONObject(ch.data.toString())
-        // photos: downloaded once each (the same file isn't fetched twice)
-        val photos = o.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { download(context, store, a.optString(it), hashes) } } ?: emptyList()
-        o.put("photos", JSONArray(photos))
-        val log = o.optJSONArray("log")
-        if (log != null) for (i in 0 until log.length()) {
-            val e = log.optJSONObject(i) ?: continue
-            val h = e.optString("photo")
-            if (h.isNotEmpty()) e.put("photo", download(context, store, h, hashes).orEmpty())
-        }
-        val theirs = Plant.fromJson(o)
+        val theirs = withPhotos(context, store, o, hashes)
         val homeId = localRef(myPrefix, o.optString("homeId")) { ref -> store.homes().firstOrNull { it.remote == ref }?.id }
         val parentId = localRef(myPrefix, o.optString("parentId")) { ref -> store.all().firstOrNull { it.remote == ref }?.id }
         store.save(theirs.copy(
@@ -431,6 +522,7 @@ object PlantsSync {
         if (serverId.isEmpty()) return
         synchronized(this) { pendingFile(context).appendText("$collection $serverId\n") }
         maybeSync(context, force = true)
+        org.plentysoftware.sync.PlentySync.soon(context)
     }
 
     private fun pushDeletes(context: Context) {

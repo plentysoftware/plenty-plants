@@ -78,6 +78,8 @@ data class Home(
     val climate: String = Climate.TEMPERATE.key,
     val spots: List<Spot> = emptyList(),
     val created: Long = System.currentTimeMillis(),
+    /** When it last changed here (the last change wins between your phones). */
+    val changed: Long = created,
     // Plenty Connect
     val remote: String = "",
     val rev: Long = 0,
@@ -90,7 +92,7 @@ data class Home(
     fun spot(id: String?) = spots.firstOrNull { it.id == id }
 
     fun toJson(): JSONObject = JSONObject().put("id", id).put("name", name).put("place", place).put("lat", lat).put("lon", lon)
-        .put("climate", climate).put("spots", JSONArray(spots.map { it.toJson() })).put("created", created)
+        .put("climate", climate).put("spots", JSONArray(spots.map { it.toJson() })).put("created", created).put("changed", changed)
         .put("remote", remote).put("rev", rev).put("dirty", dirty).put("owner", owner).put("share", share)
 
     companion object {
@@ -103,6 +105,7 @@ data class Home(
             climate = o.optString("climate", Climate.TEMPERATE.key),
             spots = o.optJSONArray("spots")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let(Spot::fromJson) } } ?: emptyList(),
             created = o.optLong("created", System.currentTimeMillis()),
+            changed = o.optLong("changed", 0).takeIf { it > 0 } ?: o.optLong("created", System.currentTimeMillis()),
             remote = o.optString("remote"),
             rev = o.optLong("rev"),
             dirty = o.optBoolean("dirty"),

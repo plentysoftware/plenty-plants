@@ -127,7 +127,7 @@ object Diagnose {
             verdict(n)?.let {
                 out.add(Cause("underwater", c.getString(R.string.pl_cause_underwater), it,
                     why(waterLess to c.getString(R.string.pl_why_water_rarely, a.waterDays, recommended), ("holiday" in a.changes) to c.getString(R.string.pl_why_holiday),
-                        (hot && a.outdoors) to c.getString(R.string.pl_why_hot_dries, weather?.recentMax?.toInt() ?: 0)).ifEmpty { c.getString(R.string.pl_why_underwater) },
+                        (hot && a.outdoors) to c.getString(R.string.pl_why_hot_dries, Units.deg(c, weather?.recentMax ?: 0.0))).ifEmpty { c.getString(R.string.pl_why_underwater) },
                     listOf(c.getString(R.string.pl_fix_soak), c.getString(R.string.pl_fix_water_morning), c.getString(R.string.pl_fix_mulch))))
             }
         }
@@ -137,7 +137,7 @@ object Diagnose {
             val n = score(("curl" in s) to 2, ("crispy" in s) to 1, ("droop" in s) to 1, ("pale" in s) to 1, hot to 2, (a.outdoors && tooBright) to 2, (tooBright && !a.outdoors) to 1)
             verdict(n)?.let {
                 out.add(Cause("heat", c.getString(R.string.pl_cause_heat), it,
-                    why(hot to c.getString(R.string.pl_why_hot, weather?.recentMax?.toInt() ?: 0), tooBright to c.getString(R.string.pl_why_too_bright),
+                    why(hot to c.getString(R.string.pl_why_hot, Units.deg(c, weather?.recentMax ?: 0.0)), tooBright to c.getString(R.string.pl_why_too_bright),
                         ("curl" in s) to c.getString(R.string.pl_why_curl)).ifEmpty { c.getString(R.string.pl_why_heat) },
                     listOf(c.getString(R.string.pl_fix_shade), c.getString(R.string.pl_fix_water_morning), c.getString(R.string.pl_fix_no_feed_heat))))
             }
@@ -156,7 +156,7 @@ object Diagnose {
         run {
             val n = score(cold to 3, ("black_spots" in s) to 1, ("droop" in s) to 1, ("leaf_drop" in s) to 1, ("mushy" in s) to 1)
             verdict(n)?.let {
-                out.add(Cause("cold", c.getString(R.string.pl_cause_cold), it, c.getString(R.string.pl_why_cold),
+                out.add(Cause("cold", c.getString(R.string.pl_cause_cold), it, c.getString(R.string.pl_why_cold, Units.deg(c, 10.0)),
                     listOf(c.getString(R.string.pl_fix_warm), c.getString(R.string.pl_fix_less_water_cold), c.getString(R.string.pl_fix_wait_cut))))
             }
         }

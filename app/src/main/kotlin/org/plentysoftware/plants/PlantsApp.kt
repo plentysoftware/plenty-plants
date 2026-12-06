@@ -28,8 +28,12 @@ import org.plentysoftware.ui.PlentyUi
 class PlantsApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
-        // deleted plants go to the shared recycle bin and come back from it
+        // an install from before 0.20.0 keeps the sources it had on; a new one starts with the online ones off
+        Sources.keepOldDefaults(this, java.io.File(filesDir, "plants.json").exists())
+        settings()
+        // deleted plants and homes go to the shared recycle bin and come back from it
         org.plentysoftware.bin.PlentyBin.restorers[PlantStore.BIN_KIND] = { c, e -> PlantStore.get(c).restore(e.data) }
+        org.plentysoftware.bin.PlentyBin.restorers[PlantStore.HOME_BIN_KIND] = { c, e -> PlantStore.get(c).restoreHome(e.data) }
         // Settings > Your data
         org.plentysoftware.share.PlentyData.app = PlantsData
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
@@ -40,6 +44,8 @@ class PlantsApp : org.fossify.commons.FossifyApp() {
             PlantsSync.PLANTS to getString(R.string.pl_sync_plants),
         )
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = getString(R.string.pl_privacy_note_title) to getString(R.string.pl_privacy_note)
+        // Other ways to sync: your other phone (QR-paired, over Wi-Fi) and a folder; homes, plants, journals and photos
+        org.plentysoftware.sync.PlentySync.register(this, PlantsSyncSource)
         Reminders.channels(this)
         Reminders.schedule(this)
         ensureBackgroundThread {
@@ -49,6 +55,27 @@ class PlantsApp : org.fossify.commons.FossifyApp() {
             }
         }
     }
+}
+
+/**
+ * Plants' own settings files, with every setting's default, so they go in settings files, Move to a new phone, Export
+ * everything and phone sync, and reach a fresh phone. Sources you add and every key stay in a file of their own that's
+ * never registered (this phone only). Settings that keep you private can only be made more private by a file: who
+ * sees new plants, AI and each online source.
+ */
+private fun PlantsApp.settings() {
+    val file = org.plentysoftware.settings.PlentySettingsFile
+    file.addFile(PlantsPrefs.FILE, PlantsPrefs.DEFAULTS)
+    file.addFile(Sources.FILE, Sources.defaults())
+    file.protect(PlantsPrefs.FILE, "who_sees", safeValue = "private")
+    file.protect(Sources.FILE, "ai_on", safeValue = false)
+    Sources.ONLINE.forEach { file.protect(Sources.FILE, "on_$it", safeValue = false) }
+    org.plentysoftware.settings.PlentySettingsRules.appTextRules = PlantsPrefs.TEXT_RULES + Sources.TEXT_RULES
+    // what Plants asks Android for, in its own words (Settings > Permissions)
+    org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+        org.plentysoftware.settings.PlentyPermissions.CAMERA to getString(R.string.pl_perm_camera_why),
+        org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.pl_perm_notifications_why),
+    )
 }
 
 /** Every Plenty Plants screen: Fossify's base screen with Plenty Plants' name and icon. */
@@ -182,8 +209,8 @@ object Bits {
             isSingleLine = true
             imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
             setTextColor(ink)
-            // the hint at full readable contrast (WCAG 1.4.3), not the washed-out default
-            setHintTextColor(PlentyTheme.mix(ink, card, 0.32f))
+            // the hint at full readable contrast (WCAG 1.4.3), the same as every Plenty app's text boxes
+            PlentyUi.readableHint(this, card)
             background = null
             setPadding(dp(c, 10), 0, dp(c, 8), 0)
         }
@@ -226,6 +253,25 @@ object Bits {
             insets
         }
         ViewCompat.requestApplyInsets(scroll)
+    }
+
+    /**
+     * The keyboard for the text box in a dialog from PlentyDialogs.ask ([dialog]): numbers for a number, the web
+     * address keyboard for an address (the shared ask() only knows plain text and passwords).
+     */
+    fun inputType(dialog: android.app.Dialog?, type: Int) {
+        val field = dialog?.window?.decorView?.let { firstField(it) } ?: return
+        field.inputType = type
+        field.setSelection(field.text?.length ?: 0)
+    }
+
+    fun asAddress(dialog: android.app.Dialog?) = inputType(dialog, android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI)
+    fun asNumber(dialog: android.app.Dialog?) = inputType(dialog, android.text.InputType.TYPE_CLASS_NUMBER)
+
+    private fun firstField(v: View): android.widget.EditText? {
+        if (v is android.widget.EditText) return v
+        if (v is ViewGroup) for (i in 0 until v.childCount) firstField(v.getChildAt(i))?.let { return it }
+        return null
     }
 
     /** Chips that wrap onto more lines. */

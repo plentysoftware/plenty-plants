@@ -1,9 +1,14 @@
-# What Plenty Connect needs for Plenty Plants
+# What Plenty Plants uses on Plenty Connect
 
-Plenty Plants 0.1.0 is written against these server changes. None of them are in Plenty Connect yet. Until they
-are, the app keeps everything on the phone and says so: Settings › Plenty Connect shows *"Your Plenty Connect
-server needs an update before it can keep plants"*, the "Your Plenty Connect server" identify source and soil
-sensors quietly do nothing, and AI on the server says it can't be reached.
+Everything here is in Plenty Connect 0.20.0. With an older server the app keeps everything on the phone and says
+so: Settings › Plenty Connect shows *"Your Plenty Connect server needs an update before it can keep plants"*, the
+"Your Plenty Connect server" identify source and soil sensors quietly do nothing, and AI on the server says it can't
+be reached. The app finds out what the server has from `GET /api/v1/hello` (`collections`, `features`), never from
+its version number.
+
+Errors are said in plain words: `429 slow` (each person's fair share of the household's identifications and AI),
+`503 plantnet-limit`, `502 plantnet-key`, `403 ha-access` (an admin hasn't given you Home Assistant), and the sync
+errors `full`, `too-big` and `private-only` (the home or plant stays on the phone and goes again).
 
 ## 1. Two new collections (sync)
 
@@ -17,7 +22,10 @@ plants: 'Plants and their care journals',
 The app checks `collections` in `GET /api/v1/hello` and only syncs when both are listed.
 
 Records use the normal sync rules (`/api/v1/sync`, ConnectPush, ConnectPull, ConnectRestore, last change wins for
-edits). Sharing is `household` by default, or `private` (Settings › Plants and care › Who sees new plants).
+edits). Sharing is `household` by default, or `private` (Settings › Plants and care › Who sees new plants), and any
+plant or home can be shared with some people instead, each able to change it or only see it (Share with someone).
+Every field is always sent (an empty value rather than a missing key), so a field taken off a plant is taken off on
+the server too.
 
 **`planthomes`**: one record per home.
 
@@ -30,7 +38,7 @@ edits). Sharing is `household` by default, or `private` (Settings › Plants and
   "spots": [
     { "id": "…", "name": "Lounge", "light": "medium", "outdoors": false, "lux": 1800, "luxAt": 1764900000000 }
   ],
-  "created": 1764900000000
+  "created": 1764900000000, "changed": 1764900000000
 }
 ```
 

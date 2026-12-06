@@ -10,29 +10,47 @@ import java.net.URLEncoder
 import java.util.UUID
 
 /**
- * The few web requests Plenty Plants makes, only to the sources you have switched on: https everywhere, or plain http
- * to an address on your own network (a self-hosted server). Nothing about you is sent, only what each request needs.
+ * The few web requests Plenty Plants makes, only to the sources you have switched on (all off to start with): https
+ * everywhere, or plain http to an address on your own network (a self-hosted server). Nothing about you is sent, only
+ * what each request needs. Call from a background thread (an address's name may be looked up first).
  */
 object Net {
     private const val TIMEOUT = 25_000
     private const val MAX = 8 * 1024 * 1024
+    private const val MAX_REDIRECTS = 5
     private const val AGENT = "PlentyPlants (+https://github.com/plentysoftware/plenty-plants)"
 
     class HttpError(val code: Int, message: String) : IOException(message)
 
     fun enc(s: String): String = URLEncoder.encode(s, "UTF-8")
 
+    /**
+     * A connection to [url], checked first: https, or plain http only to an address on your own network (a name is
+     * looked up, and every address it has must be at home). Redirects are followed here, each one checked the same
+     * way, so a server at home can't send the request (and a key) on to the internet in plain http. Only GETs are
+     * redirected; a POST that's redirected is an error.
+     */
     private fun open(url: String, method: String, headers: Map<String, String>): HttpURLConnection {
-        if (!PlentyNet.safeToUse(url)) throw IOException("Only https addresses (or ones on your own network) can be used")
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.requestMethod = method
-        c.connectTimeout = TIMEOUT
-        c.readTimeout = 60_000
-        c.instanceFollowRedirects = true
-        c.setRequestProperty("User-Agent", AGENT)
-        c.setRequestProperty("Accept", "application/json")
-        headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
-        return c
+        var at = url
+        repeat(MAX_REDIRECTS + 1) {
+            if (!PlentyNet.safeToConnect(at)) throw IOException("Only https addresses (or ones on your own network) can be used")
+            val c = URL(at).openConnection() as HttpURLConnection
+            c.requestMethod = method
+            c.connectTimeout = TIMEOUT
+            c.readTimeout = 60_000
+            c.instanceFollowRedirects = false
+            c.setRequestProperty("User-Agent", AGENT)
+            c.setRequestProperty("Accept", "application/json")
+            headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+            if (method != "GET") return c
+            val code = c.responseCode
+            if (code !in 300..399 || code == 304) return c
+            val next = c.getHeaderField("Location")
+            c.disconnect()
+            if (next.isNullOrBlank()) throw IOException("HTTP $code")
+            at = URL(URL(at), next).toString()
+        }
+        throw IOException("Too many redirects")
     }
 
     private fun read(c: HttpURLConnection): String {

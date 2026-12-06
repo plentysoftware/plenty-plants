@@ -48,6 +48,68 @@ object PlantsData : PlentyDataSource {
         return PlentyExport("plenty-plants-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip", "application/zip", out)
     }
 
+    /** What a plant or home sent to someone with Send once starts with (the rest is the .zip, base64). */
+    const val SEND_PREFIX = "PLENTYPLANTS1:"
+
+    /** Most photo bytes sent with a plant or home to a phone nearby: past it, the rest go without photos. */
+    const val SEND_PHOTOS_MAX = 30L * 1024 * 1024
+
+    /**
+     * A plant (or a home and the plants in it) for someone else's Plenty Plants: their care journals, notes and photos.
+     * Not who it was shared with on your server, nor a plant's home and spot when it's sent on its own (they don't
+     * have your homes), nor parents that aren't sent with it. Returns the text, and whether every photo went.
+     */
+    fun sendText(context: Context, plants: List<Plant>, home: Home?): Pair<String, Boolean> {
+        val store = PlantStore.get(context)
+        val ids = plants.map { it.id }.toSet()
+        val clean = plants.map { p ->
+            p.copy(
+                homeId = if (home != null) home.id else "", spotId = if (home != null) p.spotId else "",
+                parentId = p.parentId.takeIf { it in ids }.orEmpty(),
+                remote = "", rev = 0, dirty = false, owner = "", share = "", viewOnly = false, sensor = "",
+            )
+        }
+        var room = SEND_PHOTOS_MAX
+        var all = true
+        val photos = LinkedHashMap<String, File>()
+        for (n in clean.flatMap { p -> p.photos.reversed() + p.log.map { it.photo } }.filter { it.isNotEmpty() }.distinct()) {
+            val f = store.photoFile(n) ?: continue
+            if (f.length() > room) { all = false; continue }
+            room -= f.length()
+            photos[n] = f
+        }
+        val json = JSONObject()
+            .put("app", "plenty-plants")
+            .put("version", 1)
+            .put("homes", JSONArray(listOfNotNull(home?.copy(remote = "", rev = 0, dirty = false, owner = "", share = "")?.toJson())))
+            .put("plants", JSONArray(clean.map { it.toJson() }))
+        val out = java.io.ByteArrayOutputStream()
+        ZipOutputStream(out).use { zip ->
+            zip.putNextEntry(ZipEntry("plants.json"))
+            zip.write(json.toString().toByteArray())
+            zip.closeEntry()
+            for ((n, f) in photos) {
+                zip.putNextEntry(ZipEntry("photos/$n"))
+                f.inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
+            }
+        }
+        return SEND_PREFIX + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP) to all
+    }
+
+    /** A plant or home sent from someone's phone (Send once, received on Move to a new phone › Receive): added as yours. */
+    override fun importText(context: Context, text: String): String? {
+        val t = text.trim()
+        if (!t.startsWith(SEND_PREFIX)) return null
+        val bytes = try {
+            android.util.Base64.decode(t.removePrefix(SEND_PREFIX), android.util.Base64.NO_WRAP)
+        } catch (_: Exception) {
+            return null
+        }
+        if (bytes.size > PlentyFiles.MAX_BYTES) return null
+        return import(context, bytes, "sent.zip")
+    }
+
     override fun import(context: Context, bytes: ByteArray, name: String?): String? {
         val tmp = PlentyFiles.temp(context, ".zip")
         try {

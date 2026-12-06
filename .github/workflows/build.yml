@@ -22,11 +22,18 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
-      - name: Save the build report (ci-results branch, folder "build")
-        if: always() && github.event_name != 'pull_request'
+      # the report on the ci-results branch: folder "build" for main, "build-<branch>" for the round's work branches
+      # (p1-..., p2-...), with the unit tests' results
+      - name: Save the build report (ci-results branch)
+        if: always() && github.event_name != 'pull_request' && (github.ref_name == 'main' || startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash plenty-apps/tools/publish_ci_result.sh build "${{ job.status }}" build.log
+        run: |
+          kind=build
+          if [ "$GITHUB_REF_NAME" != main ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          for f in app/build/test-results/testFossDebugUnitTest/*.xml; do [ -f "$f" ] && grep -h -o '<testsuite [^>]*>' "$f" >> build.log; done
+          grep -h -B2 -A12 '<failure' app/build/test-results/testFossDebugUnitTest/*.xml >> build.log 2>/dev/null || true
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plenty-plants-debug

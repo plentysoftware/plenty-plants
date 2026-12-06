@@ -15,6 +15,9 @@ can check it against the code.
   hardware keystore (it can't be copied out), and the content is encrypted (P-256 key agreement, HKDF-SHA256,
   AES-256-GCM) to the server's key, which the phone checks against the fingerprint in the QR code. To another
   phone: encrypted with a one-time key that's only in the QR code, and only to a phone on the same Wi-Fi.
+- **Your other phone** (Other ways to sync): paired once by QR code and a six-digit code both phones show; then
+  each sync is encrypted end to end (fresh keys every time) and only over your own Wi-Fi. Through a folder, the sync
+  files are locked with your backup password (or one of their own). Only your own homes and plants go this way.
 - **No plain http on the internet.** http:// is only used for addresses on your own network (192.168..., 10...,
   .local, Tailscale); anything going out to the internet must be https.
 - **App lock**: fingerprint, PIN or pattern (Settings, Privacy and security). PINs and patterns are stored as a
@@ -22,7 +25,9 @@ can check it against the code.
 - **Hide from screenshots**: keeps the app out of screenshots, screen recordings and the recent-apps preview.
 - **Only the permissions it needs**, each explained when it's asked for.
 - **Settings files never hold secrets**: saving your settings to a file leaves out PINs, keys, tokens, passwords
-  and server addresses.
+  and server addresses. Sources you add and every key are kept in a file of their own that never goes in a settings
+  file, a Move or Export everything file, or to the server. A settings file can switch online sources and AI off,
+  but never on, and can only make "Who sees new plants" more private.
 
 ## What it can't protect against
 
@@ -31,16 +36,19 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-What Plenty Plants sends over the internet, and only for the sources you leave switched on (Settings, Sources and
-AI, where each one can be turned off):
+What Plenty Plants sends over the internet, and only for the sources you switch on (Settings, Sources and AI). Every
+online source starts switched off (0.20.0; phones that had Plenty Plants before keep the ones they had on):
 
 - **Identify**: your photos go to Pl@ntNet (with your own key), or a service or server you add. The built-in
   identifier works on the phone and sends nothing.
 - **Diagnose**: close-up photos go to Pl@ntNet's disease service (with your key) or a service you add. The plant
   checker works on the phone and sends nothing.
 - **Weather**: each home's position (the town you picked, not your phone's location) goes to Open-Meteo, or your own
-  Open-Meteo server. Your phone's location is never used.
+  Open-Meteo server, and the town name you type when you set a home's town. It asks first. Your phone's location is
+  never used.
 - **Plant info**: the plant's name goes to Wikipedia and GBIF when you open it.
+- **Your Plenty Connect server** (identify, AI and soil sensors): photos for identifying go to your own server, which
+  asks Pl@ntNet with the household's key; the server's AI is your household's own.
 - **AI write-ups** (off to start with): the diagnosis facts and one photo go to the AI you set up, only when you run
   Diagnose with it on. Your key stays on the phone.
 

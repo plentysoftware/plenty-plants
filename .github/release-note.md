@@ -1,9 +1,15 @@
-- **Tidier screens all through the app.** Menus and choices now look like the rest of Settings: a list with a tick on what's set, instead of a stack of big orange buttons. The ⋮ menu on a plant and the sort menu match too.
-- **Buttons line up.** Icons sit next to their words, and buttons side by side are always the same height.
-- **A plant without a photo** shows a small Add a photo tile instead of a big empty box. Wikipedia's text is cut to a few lines (tap to read the rest).
-- **Tools:** the tiles line up, Care guides open and close like the pest guide, the care library has a proper search box, pet-safe plants are tappable, and the pages say less and get to the point.
-- **Settings:** Homes and spots comes first, rows no longer have cut-off words under them, and values line up.
-- **Easier with a screen reader:** chips say whether they're ticked, and menus say which choice is set.
-- The search bar only shows on Today and Plants, where it searches your plants.
+Plenty Plants 0.20.0 is part of the Plenty Apps 0.20.0 beta: every app and the Plenty Connect server move to 0.20.0 together. Update your Plenty Connect server to 0.20.0 for sharing with some people, the server's Pl@ntNet and AI, and soil sensors.
 
-Plenty Plants is in testing.
+- **Sync with your other phone, no server needed.** Settings › Plenty Connect › Other ways to sync: pair two phones once with a QR code, and your homes, spots, plants, care journals and photos stay in step over your Wi-Fi, encrypted. Or keep them in step through a folder you pick. A phone that keeps plants on Plenty Connect uses the server for them instead.
+- **Share with someone.** The new share button on a plant (and Share with someone on a home): on Plenty Connect with the household or some people, each able to change it or only see it; to a phone nearby with a QR code, with its journal and photos, straight from phone to phone; or its care as words through any app.
+- **Online sources start off.** Pl@ntNet, the weather, Wikipedia, GBIF and the rest stay off until you switch them on (Settings › Sources and AI), so nothing leaves your phone until you say so. Setting a home's town asks to turn on the weather, and adding a Pl@ntNet key turns Pl@ntNet on. If you had Plenty Plants before, the sources you had on stay on.
+- **When the household waters your plant, you see it.** A plant of yours that someone else waters or changes on Plenty Connect now updates on your phone too.
+- **Settings in the same order as every Plenty app**: Plenty Connect, Your data, Backups and Recycle bin, then Plants' own (Homes and spots, Plants and care, Sources and AI), Notifications (the daily care reminder and away mode), Permissions, Make it yours, Format, Privacy and security, Help, Send feedback and About.
+- **Units follow Format** (Settings › Format): °C or °F, millimetres or inches of rain, lux or foot-candles on the light meter, and how dates and times are written. The light meter's own units setting is gone.
+- **Send feedback** by email (no account needed) or on GitHub.
+- **Deleted homes go to the recycle bin** for 30 days, like plants, and their plants go back in if you put a home back.
+- **Menus and pickers match every Plenty app**: the ⋮ and sort menus open as a card under the bar, and the current choice has a tick.
+- **Plain words when the server says no**: when you've used your share of the household's identifications, when an admin hasn't given you Home Assistant, or when the server is full.
+- **Safer**: addresses you add must be https (plain http only on your own network, checked every time and on every redirect); keys and the sources you add are kept apart from your settings, so a settings file or a move to a new phone never carries them; and a settings file can switch online sources and AI off, but never on.
+- **Easier to read and type**: darker hints in text boxes, the number keyboard for a pot's size, and the web address keyboard for addresses.
+- Phones that joined Plenty Connect before 0.2.0 need to join again (Settings › Plenty Connect).

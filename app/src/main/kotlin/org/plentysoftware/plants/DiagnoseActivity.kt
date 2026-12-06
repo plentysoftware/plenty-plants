@@ -19,6 +19,7 @@ import org.json.JSONObject
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
@@ -189,24 +190,24 @@ class DiagnoseActivity : PlantsBaseActivity() {
                 outdoors = !outdoors; draw()
             })
             addView(answer(getString(R.string.pl_dx_light), if (light.isEmpty()) getString(R.string.pl_dont_know) else Bits.lightName(context, light), lightFrom) {
-                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_light), null, Light.entries.map { l ->
+                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_light), null, Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this@DiagnoseActivity, l.key)) { light = l.key; lightFrom = ""; draw() }
                 } + PlentyChoice(getString(R.string.pl_dont_know)) { light = ""; lightFrom = ""; draw() }, picked = if (light.isEmpty()) Light.entries.size else Light.entries.indexOf(Light.of(light)))
             })
             addView(answer(getString(R.string.pl_dx_water), if (waterDays > 0) Bits.everyWords(context, waterDays) else getString(R.string.pl_dont_know), waterFrom) {
-                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_water), null, listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).map { n ->
+                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_water), null, listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).map { n ->
                     PlentyChoice(Bits.everyWords(this@DiagnoseActivity, n)) { waterDays = n; waterFrom = ""; draw() }
                 } + PlentyChoice(getString(R.string.pl_dont_know)) { waterDays = 0; waterFrom = ""; draw() }, picked = if (waterDays > 0) listOf(1, 2, 3, 4, 5, 7, 10, 14, 21, 30).indexOf(waterDays) else 10)
             })
             addView(answer(getString(R.string.pl_dx_drains), when (drains) { "yes" -> getString(R.string.pl_yes); "no" -> getString(R.string.pl_no); else -> getString(R.string.pl_dont_know) }, "") {
-                Sheet.choose(this@DiagnoseActivity, getString(R.string.pl_dx_drains), getString(R.string.pl_dx_drains_info), listOf(
+                PlentyDialogs.choose(this@DiagnoseActivity, getString(R.string.pl_dx_drains), getString(R.string.pl_dx_drains_info), listOf(
                     PlentyChoice(getString(R.string.pl_yes)) { drains = "yes"; draw() },
                     PlentyChoice(getString(R.string.pl_no)) { drains = "no"; draw() },
                     PlentyChoice(getString(R.string.pl_dont_know)) { drains = ""; draw() },
                 ), picked = when (drains) { "yes" -> 0; "no" -> 1; else -> 2 })
             })
             weather?.let { wx ->
-                addView(answer(getString(R.string.pl_dx_weather), getString(R.string.pl_dx_weather_value, wx.recentMax.toInt(), wx.days.sumOf { it.rain }.toInt()), getString(R.string.pl_from_weather)) {})
+                addView(answer(getString(R.string.pl_dx_weather), getString(R.string.pl_dx_weather_value, Units.deg(this, wx.recentMax), Units.rain(this, wx.days.sumOf { it.rain })), getString(R.string.pl_from_weather)) {})
             }
         })
         // 4: what you've noticed
@@ -230,7 +231,8 @@ class DiagnoseActivity : PlantsBaseActivity() {
             setText(note)
             imeOptions = EditorInfo.IME_ACTION_DONE
             setTextColor(getProperTextColor())
-            setHintTextColor(PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.32f))
+            PlentyUi.readableHint(this)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
             minHeight = Bits.dp(context, 52)
             background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 16, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.8f))
             setPadding(Bits.dp(context, 16), Bits.dp(context, 8), Bits.dp(context, 16), Bits.dp(context, 8))
@@ -270,13 +272,13 @@ class DiagnoseActivity : PlantsBaseActivity() {
 
     private fun pickPlant() {
         val list = store.all().filter { it.isGrowing }.sortedBy { it.name.lowercase() }
-        Sheet.choose(this, getString(R.string.pl_dx_which_plant), null, list.map { x ->
+        PlentyDialogs.choose(this, getString(R.string.pl_dx_which_plant), null, list.map { x ->
             PlentyChoice(x.name, Bits.where(this, x, store.homes())) { usePlant(x); draw() }
         } + PlentyChoice(getString(R.string.pl_dx_any_plant), getString(R.string.pl_dx_any_plant_info)) { usePlant(null); draw() })
     }
 
     private fun addPhoto() {
-        Sheet.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_dx_photos_info), listOf(
+        PlentyDialogs.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_dx_photos_info), listOf(
             PlentyChoice(getString(R.string.pl_take_photo)) { photos.take() },
             PlentyChoice(getString(R.string.pl_pick_photo)) { photos.pick() },
         ))

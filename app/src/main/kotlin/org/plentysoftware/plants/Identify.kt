@@ -141,8 +141,12 @@ object Identify {
         }
         val answer = try {
             client.call("POST", "/api/v1/plants/identify", body)
+        } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+            // not set up there (or an older server): quietly left out. Anything else is said in plain words
+            if (ServerWords.notThere(e)) return null
+            throw java.io.IOException(ServerWords.problem(c, e))
         } catch (_: Exception) {
-            return null // the server doesn't do this yet (or isn't reachable): quietly left out
+            return null
         }
         val o = JSONObject(answer.toString())
         val a = o.optJSONArray("results") ?: return null

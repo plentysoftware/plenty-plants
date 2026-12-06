@@ -96,15 +96,15 @@ object Care {
                             val hot = wx.maxToday >= prefs.hotDay
                             if (hot && dueIn == 1) {
                                 dueIn = 0
-                                note = c.getString(R.string.pl_due_hot, wx.maxToday.toInt())
+                                note = c.getString(R.string.pl_due_hot, Units.deg(c, wx.maxToday))
                             }
                             if (dueIn <= 0) {
                                 val rain = maxOf(wx.rainToday, wx.rainYesterday)
                                 if (rain >= prefs.rainSkipMm) {
                                     skipped = true
-                                    note = if (wx.rainToday >= wx.rainYesterday) c.getString(R.string.pl_due_rain_coming, wx.rainToday.toInt())
-                                    else c.getString(R.string.pl_due_rained, wx.rainYesterday.toInt())
-                                } else if (hot && note.isEmpty()) note = c.getString(R.string.pl_due_hot, wx.maxToday.toInt())
+                                    note = if (wx.rainToday >= wx.rainYesterday) c.getString(R.string.pl_due_rain_coming, Units.rain(c, wx.rainToday))
+                                    else c.getString(R.string.pl_due_rained, Units.rain(c, wx.rainYesterday))
+                                } else if (hot && note.isEmpty()) note = c.getString(R.string.pl_due_hot, Units.deg(c, wx.maxToday))
                             }
                         }
                     }

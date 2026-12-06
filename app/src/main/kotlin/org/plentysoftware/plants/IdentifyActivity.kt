@@ -16,6 +16,7 @@ import org.json.JSONObject
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
@@ -143,7 +144,7 @@ class IdentifyActivity : PlantsBaseActivity() {
     }
 
     private fun photoMenu(i: Int) {
-        Sheet.choose(this, getString(R.string.pl_photo_n, i + 1), getString(R.string.pl_organ_info), ORGANS.map { o ->
+        PlentyDialogs.choose(this, getString(R.string.pl_photo_n, i + 1), getString(R.string.pl_organ_info), ORGANS.map { o ->
             PlentyChoice(organName(o)) {
                 shots[i] = ScanPhoto(shots[i].file, o)
                 draw()
@@ -171,6 +172,20 @@ class IdentifyActivity : PlantsBaseActivity() {
                 !(it.id == Sources.ID_SERVER && !joined) && !(it.id == Sources.ID_PHONE && !OnPhone.available(this))
         }.map { it.name }
         col.addView(Bits.note(this, if (names.isEmpty()) getString(R.string.pl_no_id_sources) else getString(R.string.pl_id_uses, names.joinToString(", "))))
+        // online sources start off: say where to turn one on, once there's nothing but this phone's identifier
+        if (on.none { it.id != Sources.ID_PHONE }) col.addView(Bits.card(this) {
+            addView(Bits.tile(context, R.drawable.pl_ic_sources, Bits.soft(context, PlentyTheme.buttonColor(context)), Bits.accentText(context)))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(Bits.dp(context, 12), 0, 0, 0)
+                addView(PlentyUi.text(context, getString(R.string.pl_more_sources_title), 1f, bold = true))
+                addView(PlentyUi.text(context, getString(R.string.pl_more_sources_body), 0.85f).apply { alpha = 0.85f })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            contentDescription = getString(R.string.pl_more_sources_title)
+            Bits.clickable(this) {
+                org.plentysoftware.settings.PlentySettingsScreen.open(this@IdentifyActivity, PlantsSettingsActivity::class.java, PlantsSettingsActivity.AREA + Sources.IDENTIFY)
+            }
+        })
         if (Sources.isOn(this, Sources.ID_PLANTNET) && Sources.plantNetKey(this).isEmpty()) col.addView(Bits.card(this) {
             addView(Bits.tile(context, R.drawable.pl_ic_sources, Bits.soft(context, PlentyTheme.buttonColor(context)), Bits.accentText(context)))
             addView(LinearLayout(context).apply {
@@ -315,7 +330,7 @@ class IdentifyActivity : PlantsBaseActivity() {
 /** Small pieces of the Sources settings that other screens use too. */
 object SourcesUi {
     fun plantNetKey(a: android.app.Activity, then: () -> Unit) {
-        Sheet.choose(a, "Pl@ntNet", a.getString(R.string.pl_plantnet_key_how), listOf(
+        PlentyDialogs.choose(a, "Pl@ntNet", a.getString(R.string.pl_plantnet_key_how), listOf(
             PlentyChoice(a.getString(R.string.pl_plantnet_get_key), "my.plantnet.org") { Photos.openUrl(a, "https://my.plantnet.org/") },
             PlentyChoice(a.getString(R.string.pl_plantnet_paste_key)) {
                 PlentyDialogs.ask(a, a.getString(R.string.pl_plantnet_paste_key), a.getString(R.string.pl_api_key_hint), Sources.plantNetKey(a), password = true,
