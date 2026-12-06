@@ -207,7 +207,7 @@ class DiagnoseActivity : PlantsBaseActivity() {
                 ), picked = when (drains) { "yes" -> 0; "no" -> 1; else -> 2 })
             })
             weather?.let { wx ->
-                addView(answer(getString(R.string.pl_dx_weather), getString(R.string.pl_dx_weather_value, Units.deg(this, wx.recentMax), Units.rain(this, wx.days.sumOf { it.rain })), getString(R.string.pl_from_weather)) {})
+                addView(answer(getString(R.string.pl_dx_weather), getString(R.string.pl_dx_weather_value, Units.deg(this@DiagnoseActivity, wx.recentMax), Units.rain(this@DiagnoseActivity, wx.days.sumOf { it.rain })), getString(R.string.pl_from_weather)) {})
             }
         })
         // 4: what you've noticed
