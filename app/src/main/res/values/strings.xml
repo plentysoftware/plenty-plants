@@ -936,7 +936,6 @@
     <string name="pl_weather_off">Weather is off</string>
     <string name="pl_weather_off_info">Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.</string>
     <string name="pl_measuring_hold">Measuring for 20 seconds: hold the phone still where the leaves are. Tap the button again to stop.</string>
-    <string name="ps_try_reminder_checked">Checked</string>
     <string name="ps_try_reminder_shown">Today\'s reminder is in your notifications.</string>
     <string name="ps_try_reminder_nothing">Nothing needs care today, so there\'s no reminder.</string>
     <string name="ps_try_reminder_off">The daily reminder is off (or you\'re away).</string>
