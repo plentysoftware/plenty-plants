@@ -18,6 +18,10 @@ import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
+import org.plentysoftware.ui.list
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import java.text.DateFormat
@@ -255,7 +259,7 @@ class MainActivity : PlantsBaseActivity() {
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(Bits.dp(context, 12), 0, 0, 0)
-                addView(PlentyUi.text(context, getString(R.string.pl_away_on, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(prefs.awayUntil))), 1f, bold = true))
+                addView(PlentyUi.text(context, getString(R.string.pl_away_on, Units.date(context, prefs.awayUntil)), 1f, bold = true))
                 addView(PlentyUi.text(context, getString(R.string.pl_away_on_info), 0.85f).apply { alpha = 0.8f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             Bits.clickable(this) { ToolActivity.open(this@MainActivity, ToolActivity.AWAY) }
@@ -313,7 +317,7 @@ class MainActivity : PlantsBaseActivity() {
                     setPadding(Bits.dp(context, 12), 0, 0, 0)
                     addView(PlentyUi.text(context, p.name, 1f, bold = true))
                     val who = if (e.by.isEmpty()) "" else " " + getString(R.string.pl_by_x, e.by)
-                    addView(PlentyUi.text(context, Care.doneName(context, e.kind) + who + " · " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(e.at)), 0.85f, color = Bits.green(context), bold = true))
+                    addView(PlentyUi.text(context, Care.doneName(context, e.kind) + who + " · " + Units.time(context, e.at), 0.85f, color = Bits.green(context), bold = true))
                 }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 alpha = 0.85f
                 contentDescription = p.name + ", " + Care.doneName(context, e.kind)
@@ -366,7 +370,7 @@ class MainActivity : PlantsBaseActivity() {
 
     private fun markDone(d: Care.Due) {
         if (d.task == Task.CHECK) {
-            Sheet.choose(this, d.plant.name, d.plant.checkWhy.ifEmpty { null }, listOf(
+            PlentyDialogs.choose(this, d.plant.name, d.plant.checkWhy.ifEmpty { null }, listOf(
                 PlentyChoice(getString(R.string.pl_check_better), getString(R.string.pl_check_better_info)) {
                     ensureBackgroundThread { store.logCare(d.plant.id, Task.CHECK, LogEntry(kind = LogEntry.CHECK, by = PlantsSync.myName(this), text = getString(R.string.pl_check_better))) }
                     PlantsSync.soon(this)
@@ -385,7 +389,7 @@ class MainActivity : PlantsBaseActivity() {
     }
 
     private fun snooze(d: Care.Due) {
-        Sheet.choose(this, getString(R.string.pl_snooze), null, listOf(1, 2, 3, 7).map { n ->
+        PlentyDialogs.choose(this, getString(R.string.pl_snooze), null, listOf(1, 2, 3, 7).map { n ->
             PlentyChoice(resources.getQuantityString(R.plurals.pl_snooze_days, n, n)) {
                 val until = Care.startOfDay() + n * 86_400_000L + 3600_000L
                 ensureBackgroundThread { store.save(d.plant.copy(snoozed = d.plant.snoozed + (d.task.key to until))) }
@@ -418,12 +422,12 @@ class MainActivity : PlantsBaseActivity() {
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, LinearLayout.LayoutParams(Bits.dp(context, 34), Bits.dp(context, 34)))
             val day = wx.todayDay
-            val line1 = getString(R.string.pl_weather_line, wx.now.toInt(), Weather.words(context, day?.code ?: wx.code), (day?.max ?: wx.now).toInt())
+            val line1 = getString(R.string.pl_weather_line, Units.deg(context, wx.now), Weather.words(context, day?.code ?: wx.code), Units.deg(context, day?.max ?: wx.now))
             val outdoor = plants.any { p -> p.isGrowing && p.homeId == home.id && home.spot(p.spotId)?.outdoors == true }
             val line2 = when {
-                outdoor && (wx.rainToday >= prefs.rainSkipMm || wx.rainYesterday >= prefs.rainSkipMm) -> getString(R.string.pl_weather_skip, maxOf(wx.rainToday, wx.rainYesterday).toInt())
+                outdoor && (wx.rainToday >= prefs.rainSkipMm || wx.rainYesterday >= prefs.rainSkipMm) -> getString(R.string.pl_weather_skip, Units.rain(context, maxOf(wx.rainToday, wx.rainYesterday)))
                 outdoor && wx.maxToday >= prefs.hotDay -> getString(R.string.pl_weather_hot)
-                wx.rainToday >= 1 -> getString(R.string.pl_weather_rain, wx.rainToday.toInt())
+                wx.rainToday >= 1 -> getString(R.string.pl_weather_rain, Units.rain(context, wx.rainToday))
                 else -> getString(R.string.pl_weather_humidity, wx.humidity)
             }
             addView(LinearLayout(context).apply {
@@ -520,14 +524,12 @@ class MainActivity : PlantsBaseActivity() {
 
     private fun whoseLine(p: Plant) = Bits.whose(this, p.owner, p.share)
 
-    @Suppress("UNUSED_PARAMETER")
+    /** The sort button: the shared menu card under the bar, a tick on the order in use. */
     private fun sortMenu(anchor: View) {
-        val keys = listOf("care", "name", "recent")
-        Sheet.choose(this, getString(R.string.pl_sort), null, listOf(
-            PlentyChoice(getString(R.string.pl_sort_care)) { prefs.sort = "care"; draw() },
-            PlentyChoice(getString(R.string.pl_sort_name)) { prefs.sort = "name"; draw() },
-            PlentyChoice(getString(R.string.pl_sort_recent)) { prefs.sort = "recent"; draw() },
-        ), picked = keys.indexOf(prefs.sort).coerceAtLeast(0))
+        val items = listOf("care" to R.string.pl_sort_care, "name" to R.string.pl_sort_name, "recent" to R.string.pl_sort_recent).map { (key, words) ->
+            PlentyListItem(getString(words), picked = prefs.sort == key) { prefs.sort = key; draw() }
+        }
+        if (PlentyMenu.show(anchor, items) == null) PlentyDialogs.list(this, getString(R.string.pl_sort), null, items)
     }
 
     // ------------------------------------------------------------------------------------------------ Scan
@@ -678,11 +680,11 @@ class MainActivity : PlantsBaseActivity() {
         }
         choices.add(PlentyChoice(getString(R.string.pl_homes_and_spots), getString(R.string.pl_homes_and_spots_info)) { startActivity(Intent(this, HomesActivity::class.java)) })
         val now = homes.indexOfFirst { it.id == prefs.home }
-        Sheet.choose(this, getString(R.string.pl_change_home), null, choices, picked = if (now >= 0) now + (if (homes.size > 1) 1 else 0) else if (homes.size > 1) 0 else -1)
+        PlentyDialogs.choose(this, getString(R.string.pl_change_home), null, choices, picked = if (now >= 0) now + (if (homes.size > 1) 1 else 0) else if (homes.size > 1) 0 else -1)
     }
 
     private fun addPlant() {
-        Sheet.choose(this, getString(R.string.pl_add_plant), null, listOf(
+        PlentyDialogs.choose(this, getString(R.string.pl_add_plant), null, listOf(
             PlentyChoice(getString(R.string.pl_identify_plant), getString(R.string.pl_add_identify_info)) { startActivity(Intent(this, IdentifyActivity::class.java)) },
             PlentyChoice(getString(R.string.pl_add_by_name), getString(R.string.pl_add_by_name_info)) {
                 startActivity(Intent(this, AddPlantActivity::class.java).putExtra(AddPlantActivity.EXTRA_WISHLIST, filter == WISHLIST))

@@ -150,7 +150,7 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
         })
     }
 
-    private fun fc() = PlantsPrefs(this).lightUnit == "fc"
+    private fun fc() = Units.footCandles(this)
     private fun units(v: Float) = if (fc()) getString(R.string.pl_fc_value, (v / 10.764f).roundToInt()) else getString(R.string.pl_lux_value, v.roundToInt())
     private fun range(l: Light) = if (l == Light.SUN) "${units(l.minLux.toFloat())}+" else units(l.minLux.toFloat()) + " – " + units(l.maxLux.toFloat())
 

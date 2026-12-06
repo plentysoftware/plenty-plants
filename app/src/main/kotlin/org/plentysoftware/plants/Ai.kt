@@ -71,7 +71,11 @@ object Ai {
             put("prompt", kotlinx.serialization.json.JsonPrimitive(prompt))
             if (photo != null) put("image", kotlinx.serialization.json.JsonPrimitive(Identify.base64(photo)))
         }
-        val o = JSONObject(client.call("POST", "/api/v1/plants/ai", body).toString())
+        val o = try {
+            JSONObject(client.call("POST", "/api/v1/plants/ai", body).toString())
+        } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+            throw java.io.IOException(if (ServerWords.notThere(e)) c.getString(R.string.pl_server_no_ai) else ServerWords.problem(c, e))
+        }
         return o.optString("text")
     }
 }

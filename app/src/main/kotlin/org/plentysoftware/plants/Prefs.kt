@@ -2,9 +2,13 @@ package org.plentysoftware.plants
 
 import android.content.Context
 
-/** Plenty Plants' own settings (the family's shared ones are in plenty-apps). Kept on this phone. */
+/**
+ * Plenty Plants' own settings (the family's shared ones are in plenty-apps). They go in settings files, Move to a new
+ * phone and phone sync with their defaults ([DEFAULTS], registered in PlantsApp), so a new phone gets every one.
+ * Units (lux or foot-candles, °C or °F, mm or inches) follow Settings › Format ([Units]).
+ */
 class PlantsPrefs(context: Context) {
-    private val p = context.applicationContext.getSharedPreferences("plenty_plants", Context.MODE_PRIVATE)
+    private val p = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     /** The home Today and Plants show ("" for all homes). */
     var home: String
@@ -54,11 +58,6 @@ class PlantsPrefs(context: Context) {
         get() = p.getString("who_sees", "household") ?: "household"
         set(v) = p.edit().putString("who_sees", v).apply()
 
-    /** Units for the light meter's reading: "lux" or "fc" (foot-candles). */
-    var lightUnit: String
-        get() = p.getString("light_unit", "lux") ?: "lux"
-        set(v) = p.edit().putString("light_unit", v).apply()
-
     /** Your name in the household's care log, when you're not on Plenty Connect. */
     var myName: String
         get() = p.getString("my_name", "") ?: ""
@@ -70,4 +69,33 @@ class PlantsPrefs(context: Context) {
         set(v) = p.edit().putLong("away_until", v).apply()
 
     val hasPets get() = household.contains("dog") || household.contains("cat")
+
+    companion object {
+        const val FILE = "plenty_plants"
+
+        /**
+         * Every setting a person can change, with its default (its kind). Left out: the home being looked at ("home",
+         * this phone's own) and whether notifications were asked for already.
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            "seasons" to true,
+            "weather_care" to true,
+            "rain_skip_mm" to 6,
+            "hot_day" to 33,
+            "household" to emptySet<String>(),
+            "remind" to true,
+            "remind_at" to 7 * 60,
+            "sort" to "care",
+            "who_sees" to "household",
+            "my_name" to "",
+            "away_until" to 0L,
+        )
+
+        /** The values a settings file may give the text settings. */
+        val TEXT_RULES: Map<String, (String) -> Boolean> = mapOf(
+            "sort" to { v -> v in setOf("care", "name", "recent") },
+            "who_sees" to { v -> v in setOf("household", "private") },
+            "my_name" to { v -> v.length <= 60 && v.none { it.code < 0x20 } },
+        )
+    }
 }

@@ -2,7 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- only for the sources you leave on (identify, weather, plant info) and your own Plenty Connect server -->
+    <!-- only for the online sources you switch on (identify, weather, plant info: all off to start with), your own
+         Plenty Connect server, and your other phone (Wi-Fi, on your own network) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- the daily care reminder -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -74,7 +75,8 @@
 
         <activity
             android:name=".HomesActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".LabelScan"
@@ -83,14 +85,22 @@
 
         <activity
             android:name=".PlantsSettingsActivity"
+            android:exported="false"
+            android:label="@string/pl_settings"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android's "App settings" link opens Settings through this alias (the activity itself isn't exported) -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/pl_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".PlantsSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <receiver
             android:name=".ReminderReceiver"

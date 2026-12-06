@@ -49,9 +49,13 @@ object Sensors {
             problem = if (list.isEmpty()) c.getString(R.string.pl_sensors_none) else null
             list
         } catch (e: Exception) {
-            val status = (e as? org.plentysoftware.connect.ConnectClient.ConnectException)?.status ?: 0
-            problem = if (status == 404 || e.message?.contains("not-found") == true) c.getString(R.string.pl_sensors_server_update)
-            else c.getString(R.string.pl_sensors_cant_reach)
+            val ce = e as? org.plentysoftware.connect.ConnectClient.ConnectException
+            problem = when {
+                ce != null && ServerWords.notThere(ce) -> c.getString(R.string.pl_sensors_server_update)
+                ce?.code == "ha-access" || ce?.status == 403 -> c.getString(R.string.pl_sensors_ha_access)
+                ce != null && ce.code != "unreachable" -> ServerWords.problem(c, ce)
+                else -> c.getString(R.string.pl_sensors_cant_reach)
+            }
             cached(c)
         }
     }

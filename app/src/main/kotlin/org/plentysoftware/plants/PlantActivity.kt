@@ -17,6 +17,10 @@ import org.json.JSONObject
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
+import org.plentysoftware.ui.list
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
@@ -85,10 +89,9 @@ class PlantActivity : PlantsBaseActivity() {
         val home = homes.firstOrNull { it.id == p.homeId }
         top.clearActions()
         top.setTitle(p.name)
-        if (!p.viewOnly) {
-            top.addAction(org.fossify.commons.R.drawable.ic_edit_vector, getString(R.string.pl_edit)) { edit(p) }
-            top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.pl_more)) { more(p, it) }
-        }
+        if (!p.viewOnly) top.addAction(org.fossify.commons.R.drawable.ic_edit_vector, getString(R.string.pl_edit)) { edit(p) }
+        top.addAction(org.fossify.commons.R.drawable.ic_share_vector, getString(R.string.pl_share_with)) { PlantsShare.plant(this, p) }
+        if (!p.viewOnly) top.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.pl_more)) { more(p, it) }
         top.colour()
         col.removeAllViews()
 
@@ -178,7 +181,7 @@ class PlantActivity : PlantsBaseActivity() {
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(Bits.dp(context, 12), 0, 0, 0)
-                addView(PlentyUi.text(context, getString(R.string.pl_check_on, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(p.checkAt))), 1f, bold = true))
+                addView(PlentyUi.text(context, getString(R.string.pl_check_on, Units.date(context, p.checkAt)), 1f, bold = true))
                 if (p.checkWhy.isNotEmpty()) addView(PlentyUi.text(context, p.checkWhy, 0.85f).apply { alpha = 0.85f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             Bits.clickable(this) { startActivity(Intent(this@PlantActivity, DiagnoseActivity::class.java).putExtra(DiagnoseActivity.EXTRA_PLANT, p.id)) }
@@ -313,7 +316,7 @@ class PlantActivity : PlantsBaseActivity() {
         if (p.every(t) > 0) choices.add(PlentyChoice(getString(R.string.pl_turn_off_task), getString(R.string.pl_turn_off_task_info)) {
             ensureBackgroundThread { store.save(p.copy(every = p.every - t.key)) }
         })
-        Sheet.choose(this, Care.taskName(this, t), null, choices)
+        PlentyDialogs.choose(this, Care.taskName(this, t), null, choices)
     }
 
     private fun howOften(p: Plant, t: Task) {
@@ -323,7 +326,7 @@ class PlantActivity : PlantsBaseActivity() {
             Task.MIST -> listOf(1, 2, 3, 5, 7)
             else -> listOf(7, 14, 30, 60)
         }
-        Sheet.choose(this, getString(R.string.pl_how_often), getString(R.string.pl_how_often_info), options.map { n ->
+        PlentyDialogs.choose(this, getString(R.string.pl_how_often), getString(R.string.pl_how_often_info), options.map { n ->
             PlentyChoice(Bits.everyWords(this, n)) {
                 ensureBackgroundThread { store.save(p.copy(every = p.every + (t.key to n), last = if (p.last(t) == 0L) p.last + (t.key to System.currentTimeMillis()) else p.last)) }
             }
@@ -450,7 +453,7 @@ class PlantActivity : PlantsBaseActivity() {
     // ------------------------------------------------------------------------------------------------ actions
 
     private fun addPhoto() {
-        Sheet.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_add_photo_info), listOf(
+        PlentyDialogs.choose(this, getString(R.string.pl_add_photo), getString(R.string.pl_add_photo_info), listOf(
             PlentyChoice(getString(R.string.pl_take_photo)) { photos.take() },
             PlentyChoice(getString(R.string.pl_pick_photo)) { photos.pick() },
         ))
@@ -464,7 +467,7 @@ class PlantActivity : PlantsBaseActivity() {
     }
 
     private fun edit(p: Plant) {
-        Sheet.choose(this, getString(R.string.pl_edit), null, listOf(
+        PlentyDialogs.choose(this, getString(R.string.pl_edit), null, listOf(
             PlentyChoice(getString(R.string.pl_edit_name), p.name) {
                 PlentyDialogs.ask(this, getString(R.string.pl_edit_name), getString(R.string.pl_name_hint), p.name) { n -> ensureBackgroundThread { store.save(p.copy(name = n)) } }
             },
@@ -478,21 +481,21 @@ class PlantActivity : PlantsBaseActivity() {
             },
             PlentyChoice(getString(R.string.pl_edit_care_from), Library.get(this, p.careKey)?.name ?: getString(R.string.pl_not_set)) { pickLibrary(p) },
             PlentyChoice(getString(R.string.pl_edit_safety), when (p.toxicity) { Plant.TOXIC -> getString(R.string.pl_toxic_badge); Plant.SAFE -> getString(R.string.pl_safe_short); else -> getString(R.string.pl_not_known) }) {
-                Sheet.choose(this, getString(R.string.pl_edit_safety), getString(R.string.pl_edit_safety_info), listOf(
+                PlentyDialogs.choose(this, getString(R.string.pl_edit_safety), getString(R.string.pl_edit_safety_info), listOf(
                     PlentyChoice(getString(R.string.pl_toxic_badge)) { ensureBackgroundThread { store.save(p.copy(toxicity = Plant.TOXIC)) } },
                     PlentyChoice(getString(R.string.pl_safe_short)) { ensureBackgroundThread { store.save(p.copy(toxicity = Plant.SAFE)) } },
                     PlentyChoice(getString(R.string.pl_not_known)) { ensureBackgroundThread { store.save(p.copy(toxicity = "")) } },
                 ), picked = when (p.toxicity) { Plant.TOXIC -> 0; Plant.SAFE -> 1; else -> 2 })
             },
             PlentyChoice(getString(R.string.pl_edit_light_need), Bits.lightName(this, p.lightNeed)) {
-                Sheet.choose(this, getString(R.string.pl_edit_light_need), null, Light.entries.map { l ->
+                PlentyDialogs.choose(this, getString(R.string.pl_edit_light_need), null, Light.entries.map { l ->
                     PlentyChoice(Bits.lightName(this, l.key)) { ensureBackgroundThread { store.save(p.copy(lightNeed = l.key)) } }
                 }, picked = Light.entries.indexOf(Light.of(p.lightNeed)))
             },
             PlentyChoice(getString(R.string.pl_edit_pot), if (p.potCm > 0) getString(R.string.pl_cm, p.potCm) else getString(R.string.pl_not_set)) {
-                PlentyDialogs.ask(this, getString(R.string.pl_edit_pot), getString(R.string.pl_pot_hint), if (p.potCm > 0) p.potCm.toString() else "") { v ->
+                Bits.asNumber(PlentyDialogs.ask(this, getString(R.string.pl_edit_pot), getString(R.string.pl_pot_hint), if (p.potCm > 0) p.potCm.toString() else "") { v ->
                     v.filter { it.isDigit() }.toIntOrNull()?.let { n -> ensureBackgroundThread { store.save(p.copy(potCm = n.coerceIn(1, 300))) } }
-                }
+                })
             },
             PlentyChoice(getString(R.string.pl_edit_sensor), p.sensor.ifEmpty { getString(R.string.pl_not_set) }) { pickSensor(p) },
             PlentyChoice(getString(R.string.pl_edit_notes), p.notes.ifEmpty { getString(R.string.pl_not_set) }) {
@@ -503,7 +506,7 @@ class PlantActivity : PlantsBaseActivity() {
 
     private fun pickLibrary(p: Plant) {
         val entries = Library.all(this).sortedBy { it.name }
-        Sheet.choose(this, getString(R.string.pl_edit_care_from), getString(R.string.pl_edit_care_from_info), entries.map { e ->
+        PlentyDialogs.choose(this, getString(R.string.pl_edit_care_from), getString(R.string.pl_edit_care_from_info), entries.map { e ->
             PlentyChoice(e.name, e.sci) {
                 ensureBackgroundThread { store.save(Library.applyTo(p, e).copy(last = p.last, scientific = p.scientific.ifEmpty { e.sci })) }
             }
@@ -519,22 +522,21 @@ class PlantActivity : PlantsBaseActivity() {
                     PlentyDialogs.show(this, getString(R.string.pl_edit_sensor), Sensors.problem ?: getString(R.string.pl_sensors_none), getString(org.fossify.commons.R.string.ok), {})
                     return@runOnUiThread
                 }
-                Sheet.choose(this, getString(R.string.pl_edit_sensor), getString(R.string.pl_sensor_pick_info), list.map { s ->
+                PlentyDialogs.choose(this, getString(R.string.pl_edit_sensor), getString(R.string.pl_sensor_pick_info), list.map { s ->
                     PlentyChoice(s.name, getString(R.string.pl_percent, s.value)) { ensureBackgroundThread { store.save(p.copy(sensor = s.entity)) } }
                 } + PlentyChoice(getString(R.string.pl_no_sensor)) { ensureBackgroundThread { store.save(p.copy(sensor = "")) } })
             }
         }
     }
 
-    @Suppress("UNUSED_PARAMETER")
+    /** The ⋮ menu: the shared menu card under the bar. */
     private fun more(p: Plant, anchor: View) {
-        Sheet.list(this, p.name, null, listOf(
-            Sheet.Item(getString(R.string.pl_move), Bits.where(this, p, store.homes()), icon = org.fossify.commons.R.drawable.ic_move_vector) { move(p) },
-            Sheet.Item(getString(R.string.pl_change_status), statusName(p.status), icon = R.drawable.pl_ic_plants) { status(p) },
-            Sheet.Item(getString(R.string.pl_add_cutting), icon = R.drawable.pl_ic_cutting) { addCutting(p) },
-            Sheet.Item(getString(R.string.pl_share_plant), icon = org.fossify.commons.R.drawable.ic_share_vector) { share(p) },
-            Sheet.Item(getString(R.string.pl_pot_label), icon = R.drawable.pl_ic_qr) { Labels.share(this, listOf(p)) },
-            Sheet.Item(getString(R.string.pl_delete), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
+        val items = listOf(
+            PlentyListItem(getString(R.string.pl_move), Bits.where(this, p, store.homes()), icon = org.fossify.commons.R.drawable.ic_move_vector) { move(p) },
+            PlentyListItem(getString(R.string.pl_change_status), statusName(p.status), icon = R.drawable.pl_ic_plants) { status(p) },
+            PlentyListItem(getString(R.string.pl_add_cutting), icon = R.drawable.pl_ic_cutting) { addCutting(p) },
+            PlentyListItem(getString(R.string.pl_pot_label), icon = R.drawable.pl_ic_qr) { Labels.share(this, listOf(p)) },
+            PlentyListItem(getString(R.string.pl_delete), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
                 PlentyDialogs.show(this, getString(R.string.pl_delete_x, p.name), getString(R.string.pl_delete_info), getString(R.string.pl_delete), {
                     ensureBackgroundThread {
                         store.delete(p)
@@ -543,7 +545,8 @@ class PlantActivity : PlantsBaseActivity() {
                     finish()
                 }, getString(org.fossify.commons.R.string.cancel))
             },
-        ))
+        )
+        if (PlentyMenu.show(anchor, items) == null) PlentyDialogs.list(this, p.name, null, items)
     }
 
     private fun statusName(s: String) = getString(when (s) {
@@ -566,7 +569,7 @@ class PlantActivity : PlantsBaseActivity() {
     }
 
     private fun status(p: Plant) {
-        Sheet.choose(this, getString(R.string.pl_change_status), null, listOf(
+        PlentyDialogs.choose(this, getString(R.string.pl_change_status), null, listOf(
             PlentyChoice(getString(R.string.pl_status_growing), getString(R.string.pl_status_growing_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.GROWING)) } },
             PlentyChoice(getString(R.string.pl_status_propagating), getString(R.string.pl_status_propagating_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.PROPAGATING)) } },
             PlentyChoice(getString(R.string.pl_status_wishlist), getString(R.string.pl_status_wishlist_info)) { ensureBackgroundThread { store.save(p.copy(status = Plant.WISHLIST)) } },
@@ -575,23 +578,6 @@ class PlantActivity : PlantsBaseActivity() {
     }
 
     private fun addCutting(p: Plant) = addCutting(this, p)
-
-    private fun share(p: Plant) {
-        val text = buildString {
-            append(p.name)
-            if (p.scientific.isNotEmpty()) append(" (").append(p.scientific).append(")")
-            append("\n")
-            Task.entries.filter { p.every(it) > 0 }.forEach { t -> append(Care.taskName(this@PlantActivity, t)).append(": ").append(Bits.everyWords(this@PlantActivity, p.every(t)).lowercase()).append("\n") }
-            if (p.isToxic) append(getString(R.string.pl_toxic_pets)).append("\n")
-            if (p.notes.isNotEmpty()) append(p.notes).append("\n")
-            append("\n").append(getString(R.string.pl_shared_from))
-        }
-        try {
-            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, p.name), p.name))
-        } catch (_: Exception) {
-            toast(org.fossify.commons.R.string.no_app_found)
-        }
-    }
 
     /** The plant's photos, newest first, with the date each was taken (a growth timeline). */
     private fun timeline(p: Plant) {
@@ -607,13 +593,13 @@ class PlantActivity : PlantsBaseActivity() {
                 contentDescription = getString(R.string.pl_photo_of, p.name)
             }
             box.addView(img, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-            dates[name]?.let { at -> box.addView(PlentyUi.text(this, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(at)), 0.85f).apply { setPadding(0, Bits.dp(context, 4), 0, Bits.dp(context, 12)) }) }
+            dates[name]?.let { at -> box.addView(PlentyUi.text(this, Units.date(this, at), 0.85f).apply { setPadding(0, Bits.dp(context, 4), 0, Bits.dp(context, 12)) }) }
             ensureBackgroundThread {
                 val b = store.thumb(name, 1000)
                 runOnUiThread { if (b != null) img.setImageBitmap(b) }
             }
         }
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(getString(R.string.pl_timeline))
             .setView(ScrollView(this).apply { addView(box) })
             .setPositiveButton(org.fossify.commons.R.string.ok, null)

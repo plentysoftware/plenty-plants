@@ -7,8 +7,10 @@ import java.util.UUID
 
 /**
  * Where Plenty Plants gets its answers, area by area: Identify, Diagnose, Plant info and care, Safety and Weather.
- * Every built-in source starts switched on; each area has its own order and its own "Add a source". Sources you add
- * (an API key, your own server, a web page) are kept on this phone only, never in a settings file or on the server.
+ * The sources on the phone itself start switched on; every online one (and AI) starts switched off and is turned on
+ * by the person (0.20.0: before, they all started on). Each area has its own order and its own "Add a source".
+ * Sources you add (an API key, your own server, a web page) and every key are kept on this phone only, in a file of
+ * their own ([KEYS_FILE]) that never goes in a settings file, a Move or Export everything file, or to the server.
  */
 object Sources {
     const val IDENTIFY = "identify"
@@ -58,7 +60,58 @@ object Sources {
         }
     }
 
-    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("plenty_plants_sources", Context.MODE_PRIVATE)
+    /** Which sources are on, their order, and AI's on/off, kind and model: settings (they travel, see PlantsApp). */
+    const val FILE = "plenty_plants_sources"
+
+    /** Sources you add, keys and addresses: this phone only (never registered as a settings file). */
+    const val KEYS_FILE = "plenty_plants_keys"
+
+    /** The built-in sources that work on the phone and send nothing: on to start with. Every other one starts off. */
+    val ON_PHONE = setOf(ID_PHONE, DX_CHECKER, INFO_LIBRARY, SAFETY_LIST, SAFETY_WEEDS)
+
+    /** The built-in online sources (and links): off to start with, and a settings file can only switch them off. */
+    val ONLINE = listOf(ID_SERVER, ID_PLANTNET, ID_INAT, DX_PLANTNET, INFO_WIKIPEDIA, INFO_GBIF, SAFETY_ASPCA, WEATHER_OPENMETEO)
+
+    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    private fun keys(c: Context): android.content.SharedPreferences {
+        val k = c.applicationContext.getSharedPreferences(KEYS_FILE, Context.MODE_PRIVATE)
+        moveKeys(c, k)
+        return k
+    }
+
+    /** Before 0.20.0 the sources you added and the keys were kept with the settings: moved to their own file once. */
+    private fun moveKeys(c: Context, k: android.content.SharedPreferences) {
+        if (k.getBoolean("moved", false)) return
+        val old = prefs(c)
+        val e = k.edit()
+        old.getString("custom", null)?.let { e.putString("custom", it) }
+        old.getString("plantnet_key", null)?.let { e.putString("plantnet_key", it) }
+        old.getString("ai_url", null)?.let { e.putString("ai_url", it) }
+        old.getString("ai_key", null)?.let { e.putString("ai_key", it) }
+        e.putBoolean("moved", true).commit()
+        old.edit().remove("custom").remove("plantnet_key").remove("ai_url").remove("ai_key").apply()
+    }
+
+    /**
+     * Once, at start: an install from before 0.20.0 (when every source started on) keeps the sources it had on, so an
+     * update doesn't quietly stop its weather or Wikipedia. A new install starts with the online ones off.
+     */
+    fun keepOldDefaults(c: Context, hadData: Boolean) {
+        val p = prefs(c)
+        if (p.getBoolean("was_set_020", false)) return
+        val e = p.edit()
+        if (hadData) ONLINE.forEach { id -> if (!p.contains("on_$id")) e.putBoolean("on_$id", true) }
+        e.putBoolean("was_set_020", true).apply()
+    }
+
+    /** This file's settings with their defaults, for settings files and phone sync. */
+    fun defaults(): Map<String, Any> = (ON_PHONE.map { "on_$it" to true } + ONLINE.map { "on_$it" to false } +
+        AREAS.map { "order_$it" to "" } + listOf("ai_on" to false, "ai_kind" to "", "ai_model" to "")).toMap()
+
+    /** The values a settings file may give this file's text settings. */
+    val TEXT_RULES: Map<String, (String) -> Boolean> = AREAS.associate { a -> "order_$a" to { v: String -> v.length <= 2000 && Regex("^[A-Za-z0-9,_-]*$").matches(v) } } +
+        ("ai_kind" to { v: String -> v in setOf("", "openai", "anthropic", "server") }) +
+        ("ai_model" to { v: String -> v.length <= 120 && v.none { it.code < 0x20 } })
 
     fun builtIns(c: Context): List<Source> = listOf(
         Source(ID_PHONE, IDENTIFY, c.getString(R.string.pl_src_phone), c.getString(R.string.pl_src_phone_about), true),
@@ -77,13 +130,13 @@ object Sources {
     )
 
     fun custom(c: Context): List<Source> = try {
-        val a = JSONArray(prefs(c).getString("custom", "[]"))
+        val a = JSONArray(keys(c).getString("custom", "[]"))
         (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let(Source::fromJson) }
     } catch (_: Exception) {
         emptyList()
     }
 
-    private fun saveCustom(c: Context, list: List<Source>) = prefs(c).edit().putString("custom", JSONArray(list.map { it.toJson() }).toString()).apply()
+    private fun saveCustom(c: Context, list: List<Source>) = keys(c).edit().putString("custom", JSONArray(list.map { it.toJson() }).toString()).apply()
 
     fun addCustom(c: Context, s: Source): Source {
         val x = Source(s.id.ifEmpty { "my-" + UUID.randomUUID().toString().take(8) }, s.area, s.name, s.about, false, s.kind, s.url.trim(), s.key.trim())
@@ -116,7 +169,8 @@ object Sources {
         prefs(c).edit().putString("order_$area", ids.joinToString(",")).apply()
     }
 
-    fun isOn(c: Context, id: String) = prefs(c).getBoolean("on_$id", true)
+    /** On-phone sources and ones you added start on; the built-in online ones start off. */
+    fun isOn(c: Context, id: String) = prefs(c).getBoolean("on_$id", id !in ONLINE)
     fun setOn(c: Context, id: String, on: Boolean) = prefs(c).edit().putBoolean("on_$id", on).apply()
 
     /** Switched-on sources of an area, in order. */
@@ -125,8 +179,16 @@ object Sources {
     // ------------------------------------------------------------------------------------------------ keys
 
     /** Your free Pl@ntNet API key (my.plantnet.org). Kept on this phone only. */
-    fun plantNetKey(c: Context): String = prefs(c).getString("plantnet_key", "") ?: ""
-    fun setPlantNetKey(c: Context, v: String) = prefs(c).edit().putString("plantnet_key", v.trim()).apply()
+    fun plantNetKey(c: Context): String = keys(c).getString("plantnet_key", "") ?: ""
+
+    /** Saving a key is the person saying yes to Pl@ntNet: it's switched on for Identify and Diagnose. */
+    fun setPlantNetKey(c: Context, v: String) {
+        keys(c).edit().putString("plantnet_key", v.trim()).apply()
+        if (v.isNotBlank()) {
+            setOn(c, ID_PLANTNET, true)
+            setOn(c, DX_PLANTNET, true)
+        }
+    }
 
     /** A self-hosted Open-Meteo server ("" for open-meteo.com). */
     fun weatherServer(c: Context): String = custom(c).firstOrNull { it.area == WEATHER && it.kind == KIND_OPENMETEO && isOn(c, it.id) }?.url.orEmpty()
@@ -143,12 +205,17 @@ object Sources {
         fun setOn(c: Context, v: Boolean) = prefs(c).edit().putBoolean("ai_on", v).apply()
         /** Which kind of AI: an OpenAI-style API (OpenAI, Gemini, OpenRouter, Ollama, LM Studio), Anthropic, or your server. */
         fun kind(c: Context) = prefs(c).getString("ai_kind", NONE) ?: NONE
-        fun url(c: Context) = prefs(c).getString("ai_url", "") ?: ""
-        fun key(c: Context) = prefs(c).getString("ai_key", "") ?: ""
+        fun url(c: Context) = keys(c).getString("ai_url", "") ?: ""
+        fun key(c: Context) = keys(c).getString("ai_key", "") ?: ""
         fun model(c: Context) = prefs(c).getString("ai_model", "") ?: ""
-        fun set(c: Context, kind: String, url: String, key: String, model: String) = prefs(c).edit()
-            .putString("ai_kind", kind).putString("ai_url", url.trim()).putString("ai_key", key.trim()).putString("ai_model", model.trim()).apply()
-        fun forget(c: Context) = prefs(c).edit().remove("ai_kind").remove("ai_url").remove("ai_key").remove("ai_model").putBoolean("ai_on", false).apply()
+        fun set(c: Context, kind: String, url: String, key: String, model: String) {
+            prefs(c).edit().putString("ai_kind", kind).putString("ai_model", model.trim()).apply()
+            keys(c).edit().putString("ai_url", url.trim()).putString("ai_key", key.trim()).apply()
+        }
+        fun forget(c: Context) {
+            prefs(c).edit().remove("ai_kind").remove("ai_model").putBoolean("ai_on", false).apply()
+            keys(c).edit().remove("ai_url").remove("ai_key").apply()
+        }
         fun ready(c: Context) = on(c) && kind(c).isNotEmpty() && (kind(c) == SERVER || model(c).isNotEmpty())
     }
 }

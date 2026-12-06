@@ -19,6 +19,7 @@ class PlantStore private constructor(context: Context) {
     private val file = File(app.filesDir, "plants.json")
     private val photoDir = File(app.filesDir, "photos").apply { mkdirs() }
     private val lock = Any()
+    private val hashLock = Any()
 
     private var homes = ArrayList<Home>()
     private var plants = ArrayList<Plant>()
@@ -77,7 +78,7 @@ class PlantStore private constructor(context: Context) {
 
     fun saveHome(h: Home, touch: Boolean = true) = synchronized(lock) {
         val i = homes.indexOfFirst { it.id == h.id }
-        val x = if (touch && h.remote.isNotEmpty()) h.copy(dirty = true) else h
+        val x = if (touch) h.copy(changed = System.currentTimeMillis(), dirty = h.remote.isNotEmpty() || h.dirty) else h
         if (i >= 0) homes[i] = x else homes.add(x)
         changed()
     }
@@ -91,6 +92,35 @@ class PlantStore private constructor(context: Context) {
     fun forgetHome(id: String) = synchronized(lock) {
         homes.removeAll { it.id == id }
         changed()
+    }
+
+    /**
+     * Deletes a home: it goes to the recycle bin for 30 days, with which plants were in it (they stay, with no home,
+     * and go back into it if it's put back).
+     */
+    fun deleteHome(h: Home) {
+        val inIt = synchronized(lock) { plants.filter { it.homeId == h.id } }
+        val data = JSONObject().put("home", h.toJson()).put("plants", JSONArray(inIt.map { JSONObject().put("id", it.id).put("spot", it.spotId) }))
+        org.plentysoftware.bin.PlentyBin.put(app, HOME_BIN_KIND, h.name, h.place, data.toString())
+        saveAll(inIt.map { it.copy(homeId = "", spotId = "", dirty = it.remote.isNotEmpty() || it.dirty, changed = System.currentTimeMillis()) })
+        forgetHome(h.id)
+    }
+
+    fun restoreHome(data: String): Boolean = try {
+        val o = JSONObject(data)
+        val h = Home.fromJson(o.getJSONObject("home"))
+        // put back as this phone's own: if it was on the server it goes up again as new
+        saveHome(h.copy(remote = "", rev = 0, dirty = false, owner = "", changed = System.currentTimeMillis()), touch = false)
+        val a = o.optJSONArray("plants") ?: JSONArray()
+        val back = (0 until a.length()).mapNotNull { a.optJSONObject(it) }.mapNotNull { e ->
+            get(e.optString("id"))?.takeIf { it.homeId.isEmpty() }?.let { p ->
+                p.copy(homeId = h.id, spotId = e.optString("spot").takeIf { s -> h.spot(s) != null }.orEmpty(), dirty = p.remote.isNotEmpty() || p.dirty, changed = System.currentTimeMillis())
+            }
+        }
+        if (back.isNotEmpty()) saveAll(back)
+        true
+    } catch (_: Exception) {
+        false
     }
 
     // ------------------------------------------------------------------------------------------------ plants
@@ -164,6 +194,74 @@ class PlantStore private constructor(context: Context) {
         return File(photoDir, name).takeIf { it.exists() }
     }
 
+    // Photos by their hash (SHA-256, base64url: the name Plenty Connect gives a file), for your other phone. A photo's
+    // file never changes once written (each has its own random name), so each hash is worked out once and kept.
+    private val hashFile = File(app.filesDir, "plants_photo_sha.json")
+    private var hashes: MutableMap<String, String>? = null
+
+    private fun hashMap(): MutableMap<String, String> = hashes ?: try {
+        val o = JSONObject(hashFile.readText())
+        o.keys().asSequence().associateWith { o.getString(it) }.toMutableMap()
+    } catch (_: Exception) {
+        HashMap()
+    }.also { hashes = it }
+
+    private fun saveHashMap() {
+        val m = hashes ?: return
+        try {
+            val tmp = File(hashFile.parentFile, hashFile.name + ".tmp")
+            tmp.writeText(JSONObject(m as Map<*, *>).toString())
+            if (!tmp.renameTo(hashFile)) {
+                hashFile.delete()
+                tmp.renameTo(hashFile)
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    /**
+     * A photo's hash, or null if there's no such photo. A photo from your other phone that hasn't arrived yet is named
+     * after its hash ([PhotoNames.waiting]), so it has one already.
+     */
+    fun photoHash(name: String): String? {
+        PhotoNames.hashIn(name)?.let { return it }
+        synchronized(hashLock) {
+            hashMap()[name]?.let { return it }
+            val f = photoFile(name) ?: return null
+            val h = try {
+                org.plentysoftware.sync.FileRef.hashOf(f)
+            } catch (_: Exception) {
+                return null
+            }
+            hashMap()[name] = h
+            saveHashMap()
+            return h
+        }
+    }
+
+    /** The photo here with this hash (its file name), or null. */
+    fun photoNamed(hash: String): String? = synchronized(hashLock) {
+        hashMap().entries.firstOrNull { it.value == hash && photoFile(it.key) != null }?.key
+            ?: PhotoNames.waiting(hash).takeIf { photoFile(it) != null }
+    }
+
+    /** A photo that came whole from your other phone (already checked against [hash]): kept under its waiting name. */
+    fun keepPhoto(hash: String, file: File): Boolean {
+        if (!org.plentysoftware.sync.FileRef.HASH.matches(hash)) return false
+        synchronized(hashLock) {
+            if (photoNamed(hash) != null) return true
+            val dest = File(photoDir, PhotoNames.waiting(hash))
+            val part = File(photoDir, dest.name + ".part")
+            return try {
+                file.inputStream().use { input -> part.outputStream().use { input.copyTo(it) } }
+                part.renameTo(dest)
+            } catch (_: Exception) {
+                part.delete()
+                false
+            }
+        }
+    }
+
     /** Saves a photo (any size: it's turned upright and made no bigger than 1600 px), and returns its file name. */
     fun savePhoto(source: File): String? = try {
         val bmp = loadUpright(source, 1600) ?: return null
@@ -211,6 +309,9 @@ class PlantStore private constructor(context: Context) {
         photoDir.listFiles()?.forEach { f ->
             if (f.name !in used && !binned.contains(f.name) && f.lastModified() < dayAgo) f.delete()
         }
+        synchronized(hashLock) {
+            if (hashMap().keys.removeAll { photoFile(it) == null }) saveHashMap()
+        }
     }
 
     // ------------------------------------------------------------------------------------------------ the bin
@@ -238,6 +339,7 @@ class PlantStore private constructor(context: Context) {
 
     companion object {
         const val BIN_KIND = "plant"
+        const val HOME_BIN_KIND = "plant_home"
         const val MAX_LOG = 300
 
         @Volatile
@@ -278,4 +380,12 @@ class PlantStore private constructor(context: Context) {
             } else turned
         }
     }
+}
+
+/** Names of photos that came from your other phone before their file did: "<hash>.jpg". */
+object PhotoNames {
+    fun waiting(hash: String) = "$hash.jpg"
+
+    /** The hash in a waiting photo's name, or null for an ordinary photo (a random name). */
+    fun hashIn(name: String): String? = name.removeSuffix(".jpg").takeIf { name.endsWith(".jpg") && org.plentysoftware.sync.FileRef.HASH.matches(it) }
 }
