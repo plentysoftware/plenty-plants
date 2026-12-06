@@ -130,7 +130,8 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                         listOf("household" to s(R.string.ps_who_household), "private" to s(R.string.ps_who_private))
                     }, { prefs.whoSees }, { prefs.whoSees = it }),
                     SettingsRow.Action(s(R.string.ps_my_name), s(R.string.ps_my_name_info), value = { PlantsSync.myName(this).ifEmpty { s(R.string.ps_not_set) } }) { a ->
-                        PlentyDialogs.ask(a, s(R.string.ps_my_name), s(R.string.ps_my_name_hint), prefs.myName) { n -> prefs.myName = n; screen.draw() }
+                        Bits.inputType(PlentyDialogs.ask(a, s(R.string.ps_my_name), s(R.string.ps_my_name_hint), prefs.myName) { n -> prefs.myName = n.take(60); screen.draw() },
+                            android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PERSON_NAME or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS)
                     },
                 )
             ),
@@ -408,9 +409,9 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                             }
                         }.takeIf { set && kind != Sources.Ai.SERVER },
                         SettingsRow.Action(s(R.string.ps_ai_model), s(R.string.ps_ai_model_info), value = { Sources.Ai.model(this).ifEmpty { s(R.string.ps_not_set) } }) { a ->
-                            PlentyDialogs.ask(a, s(R.string.ps_ai_model), s(R.string.ps_ai_model_hint), Sources.Ai.model(this)) { m ->
+                            Bits.inputType(PlentyDialogs.ask(a, s(R.string.ps_ai_model), s(R.string.ps_ai_model_hint), Sources.Ai.model(this)) { m ->
                                 Sources.Ai.set(this, kind, Sources.Ai.url(this), Sources.Ai.key(this), m); redraw()
-                            }
+                            }, android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
                         }.takeIf { set && kind != Sources.Ai.SERVER },
                         SettingsRow.Action(s(R.string.ps_ai_test), s(R.string.ps_ai_test_info)) { _ ->
                             toast(R.string.ps_ai_testing)
