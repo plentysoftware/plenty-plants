@@ -1,9 +1,9 @@
 # screens-p2-plants-dim-dark: success
 
-- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
-- time: 2026-12-06T07:46:10Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47625980603
+- time: 2026-12-06T08:35:04Z
 
 ## Errors
 ```
@@ -67,7 +67,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 > Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/LightMeterActivity.kt:216:14 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/LightMeterActivity.kt:220:14 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:190:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 
 > Task :app:compileFossDebugJavaWithJavac
@@ -78,7 +78,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796540471085.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796544502186.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -88,7 +88,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 56s
+BUILD SUCCESSFUL in 3m 15s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
