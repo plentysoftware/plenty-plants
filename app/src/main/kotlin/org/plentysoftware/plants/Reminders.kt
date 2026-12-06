@@ -70,11 +70,14 @@ object Reminders {
         a.handleNotificationPermission { granted -> if (granted) schedule(a) }
     }
 
+    /** What [show] did: shown, nothing due, reminders off or away, or notifications not allowed. */
+    enum class Shown { SHOWN, NOTHING_DUE, OFF, NOT_ALLOWED }
+
     /** Builds and shows today's reminder (background thread). */
-    fun show(c: Context) {
+    fun show(c: Context): Shown {
         val prefs = PlantsPrefs(c)
-        if (!prefs.remind || prefs.awayUntil > System.currentTimeMillis()) return
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        if (!prefs.remind || prefs.awayUntil > System.currentTimeMillis()) return Shown.OFF
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Shown.NOT_ALLOWED
         val store = PlantStore.get(c)
         val homes = store.homes()
         val weather = homes.mapNotNull { h -> Weather.report(c, h)?.let { h.id to it } }.toMap()
@@ -82,7 +85,7 @@ object Reminders {
         val due = Care.due(c, store.all().filter { it.isGrowing }, homes, Care.Extra(weather, soil)).filter { !it.skipped }
         if (due.isEmpty()) {
             c.getSystemService(NotificationManager::class.java)?.cancel(ID)
-            return
+            return Shown.NOTHING_DUE
         }
         val plants = due.map { it.plant.id }.distinct().size
         val title = c.resources.getQuantityString(R.plurals.pl_remind_title, plants, plants)
@@ -98,9 +101,11 @@ object Reminders {
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        try {
+        return try {
             c.getSystemService(NotificationManager::class.java)?.notify(ID, n)
+            Shown.SHOWN
         } catch (_: SecurityException) {
+            Shown.NOT_ALLOWED
         }
     }
 }
