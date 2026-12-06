@@ -935,4 +935,5 @@
     <string name="pl_more_sources_body">Only this phone\'s identifier is on. Online sources like Pl@ntNet (over 50,000 plants) are off until you switch them on: tap to see them.</string>
     <string name="pl_weather_off">Weather is off</string>
     <string name="pl_weather_off_info">Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.</string>
+    <string name="pl_measuring_hold">Measuring for 20 seconds: hold the phone still where the leaves are. Tap the button again to stop.</string>
 </resources>
