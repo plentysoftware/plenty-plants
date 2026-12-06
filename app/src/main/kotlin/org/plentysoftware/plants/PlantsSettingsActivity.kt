@@ -169,9 +169,18 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                     SettingsRow.Action(s(R.string.pl_tool_away), s(R.string.pl_away_info), value = {
                         if (prefs.awayUntil > System.currentTimeMillis()) Units.date(this, prefs.awayUntil) else s(R.string.ps_off)
                     }) { a -> ToolActivity.open(a, ToolActivity.AWAY) },
-                    SettingsRow.Action(s(R.string.ps_try_reminder), s(R.string.ps_try_reminder_info)) { _ ->
+                    // says what happened: shown, nothing due today, or why not (on the row and as a message)
+                    SettingsRow.Action(s(R.string.ps_try_reminder), s(R.string.ps_try_reminder_info), confirm = s(R.string.ps_try_reminder_checked)) { _ ->
                         askNotifications()
-                        ensureBackgroundThread { Reminders.show(this) }
+                        ensureBackgroundThread {
+                            val words = s(when (Reminders.show(this)) {
+                                Reminders.Shown.SHOWN -> R.string.ps_try_reminder_shown
+                                Reminders.Shown.NOTHING_DUE -> R.string.ps_try_reminder_nothing
+                                Reminders.Shown.OFF -> R.string.ps_try_reminder_off
+                                Reminders.Shown.NOT_ALLOWED -> R.string.ps_try_reminder_not_allowed
+                            })
+                            runOnUiThread { toast(words) }
+                        }
                     },
                 )
             ),
