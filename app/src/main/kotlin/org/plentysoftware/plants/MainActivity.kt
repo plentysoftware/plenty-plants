@@ -407,6 +407,18 @@ class MainActivity : PlantsBaseActivity() {
             addView(PlentyUi.text(context, getString(R.string.pl_weather_no_place), 0.92f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Bits.dp(context, 12) })
             Bits.clickable(this) { HomesActivity.edit(this@MainActivity, home.id) }
         }
+        // the weather is an online source, off until it's switched on: say so, once there's a town to ask about
+        if (wx == null && prefs.weatherCare && !Sources.isOn(this, Sources.WEATHER_OPENMETEO)) return Bits.card(this) {
+            addView(Bits.tile(context, R.drawable.pl_ic_weather, Bits.soft(context, 0xFF3C4C63.toInt()), Bits.cool(context)))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(Bits.dp(context, 12), 0, 0, 0)
+                addView(PlentyUi.text(context, getString(R.string.pl_weather_off), 1f, bold = true))
+                addView(PlentyUi.text(context, getString(R.string.pl_weather_off_info), 0.85f).apply { alpha = 0.8f })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            contentDescription = getString(R.string.pl_weather_off) + ". " + getString(R.string.pl_weather_off_info)
+            Bits.clickable(this) { HomesActivity.askWeather(this@MainActivity, { load(true) }) }
+        }
         if (wx == null) return null
         val bar = PlentyTheme.shownBarColor(this)
         val on = PlentyTheme.onColor(bar)
@@ -512,7 +524,7 @@ class MainActivity : PlantsBaseActivity() {
             needsCare -> getString(R.string.pl_needs_care)
             else -> {
                 val n = Care.nextIn(context, p, Task.WATER, home)
-                if (n == null) getString(R.string.pl_happy) else getString(R.string.pl_next_water, Bits.dueWords(context, n))
+                if (n == null) getString(R.string.pl_happy) else getString(R.string.pl_next_water, Bits.dueWords(context, n).replaceFirstChar { it.lowercase() })
             }
         }
         words.addView(PlentyUi.text(context, status, 0.8f, color = if (needsCare) Bits.warm(context) else Bits.green(context), bold = true).apply { setPadding(0, Bits.dp(context, 4), 0, 0) })
