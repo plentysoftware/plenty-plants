@@ -202,6 +202,7 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
         if (measuring) {
             measuring = false
             measureButton.text = getString(R.string.pl_measure)
+            result.removeAllViews()
             return
         }
         samples.clear()
@@ -209,6 +210,10 @@ class LightMeterActivity : PlantsBaseActivity(), SensorEventListener {
         measureStart = SystemClock.elapsedRealtime()
         measureButton.text = getString(R.string.pl_measuring_left, 20)
         result.removeAllViews()
+        // what's happening, under the button (and said by a screen reader): not only the button's countdown
+        val note = Bits.note(this, getString(R.string.pl_measuring_hold))
+        result.addView(note)
+        note.announceForAccessibility(getString(R.string.pl_measuring_hold))
     }
 
     private fun finishMeasure() {
