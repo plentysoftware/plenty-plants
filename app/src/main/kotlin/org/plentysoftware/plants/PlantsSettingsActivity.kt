@@ -170,7 +170,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                         if (prefs.awayUntil > System.currentTimeMillis()) Units.date(this, prefs.awayUntil) else s(R.string.ps_off)
                     }) { a -> ToolActivity.open(a, ToolActivity.AWAY) },
                     // says what happened: shown, nothing due today, or why not (on the row and as a message)
-                    SettingsRow.Action(s(R.string.ps_try_reminder), s(R.string.ps_try_reminder_info), confirm = s(R.string.ps_try_reminder_checked)) { _ ->
+                    SettingsRow.Action(s(R.string.ps_try_reminder), s(R.string.ps_try_reminder_info)) { _ ->
                         askNotifications()
                         ensureBackgroundThread {
                             val words = s(when (Reminders.show(this)) {
@@ -179,7 +179,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
                                 Reminders.Shown.OFF -> R.string.ps_try_reminder_off
                                 Reminders.Shown.NOT_ALLOWED -> R.string.ps_try_reminder_not_allowed
                             })
-                            runOnUiThread { toast(words) }
+                            runOnUiThread { if (!isDestroyed) PlentyDialogs.show(this, s(R.string.ps_try_reminder), words, s(org.fossify.commons.R.string.ok), {}) }
                         }
                     },
                 )
