@@ -67,6 +67,8 @@ private fun PlantsApp.settings() {
     val file = org.plentysoftware.settings.PlentySettingsFile
     file.addFile(PlantsPrefs.FILE, PlantsPrefs.DEFAULTS)
     file.addFile(Sources.FILE, Sources.defaults())
+    // the home this phone is showing is this phone's own
+    file.phoneOnly(PlantsPrefs.FILE, "home")
     file.protect(PlantsPrefs.FILE, "who_sees", safeValue = "private")
     file.protect(Sources.FILE, "ai_on", safeValue = false)
     Sources.ONLINE.forEach { file.protect(Sources.FILE, "on_$it", safeValue = false) }

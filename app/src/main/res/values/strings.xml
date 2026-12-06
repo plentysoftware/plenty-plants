@@ -104,6 +104,7 @@
     <string name="pl_close">Close</string>
     <string name="pl_closed_word">closed</string>
     <string name="pl_cm">%1$s cm</string>
+    <string name="pl_pot_in">%1$s in</string>
     <string name="pl_cool_season">cool or dry season</string>
     <string name="pl_cool_season_note">Watering is stretched out in the cool or dry season, and feeding stops until spring.</string>
     <string name="pl_cutting_from">Cutting taken from %1$s</string>
@@ -200,6 +201,7 @@
     <string name="pl_fix_drainage">Use a pot with drainage holes and tip out the saucer after watering.</string>
     <string name="pl_fix_dry_out">Let the top half of the mix dry out before watering again.</string>
     <string name="pl_fix_dry_top">Let the top 3–5 cm of the mix dry out between waterings.</string>
+    <string name="pl_fix_dry_top_in">Let the top 1–2 inches of the mix dry out between waterings.</string>
     <string name="pl_fix_feed_half">Feed with a half-strength liquid fertiliser every few weeks in the growing season.</string>
     <string name="pl_fix_flush">Flush the pot: run plenty of water through it to wash out the salts.</string>
     <string name="pl_fix_fresh_mix">Old mix runs out of food: repot in fresh mix in spring.</string>
@@ -412,6 +414,7 @@
     <string name="pl_plantnet_paste_key">Paste your key</string>
     <string name="pl_plenty_left">Plenty left</string>
     <string name="pl_pot_hint">Width across the top, in cm</string>
+    <string name="pl_pot_hint_in">Width across the top, in inches</string>
     <string name="pl_pot_label">Pot label</string>
     <string name="pl_pot_size">Pot size (across the top)</string>
     <string name="pl_privacy_note">Plenty Plants works on your phone. Online sources (Pl@ntNet, weather, Wikipedia) start off: photos and names only leave your phone for the ones you switch on, and your plants only go to your own Plenty Connect server if you join one.</string>
@@ -423,7 +426,7 @@
     <string name="pl_remove_photo">Remove this photo</string>
     <string name="pl_rename">Rename</string>
     <string name="pl_repot_last">Repotted %1$s</string>
-    <string name="pl_repot_next_size">Next pot: about %1$s cm across.</string>
+    <string name="pl_repot_next_size">Next pot: about %1$s across.</string>
     <string name="pl_repot_not_yet">Not yet: it\'s happy in its pot</string>
     <string name="pl_repot_now">Time to repot</string>
     <string name="pl_repot_season_good">Now\'s a good time: it\'s the growing season.</string>
@@ -644,8 +647,10 @@
     <string name="pl_view_only">view only</string>
     <string name="pl_warm_season">warm season</string>
     <string name="pl_water_amount">About %1$s ml each time</string>
+    <string name="pl_water_amount_oz">About %1$s fl oz each time</string>
     <string name="pl_water_anyway">Water %1$s anyway</string>
     <string name="pl_water_calc_check">Water until it just runs out the bottom. Water when the top 2–3 cm of mix is dry, even if it\'s sooner or later than this.</string>
+    <string name="pl_water_calc_check_in">Water until it just runs out the bottom. Water when the top inch of mix is dry, even if it\'s sooner or later than this.</string>
     <string name="pl_water_calc_info">A starting point. Always check the mix with your finger before watering.</string>
     <string name="pl_watered">Watered</string>
     <string name="pl_weather_hot">Hot day: outdoor plants are watered a day early</string>
@@ -899,10 +904,16 @@
     <!-- 0.20.0 -->
     <string name="pl_perm_camera_why">Scanning a pot label\'s QR code. Photos of plants go through your camera app, which needs no permission here.</string>
     <string name="pl_perm_notifications_why">The daily care reminder: what needs water and care today.</string>
-    <string name="pl_sync_refused">Plenty Connect didn\'t take some of your plants. They\'re kept on this phone and go again at the next sync.</string>
-    <string name="pl_sync_full">Your Plenty Connect server is full, so some plants didn\'t go. They\'re kept on this phone; ask an admin to make room.</string>
-    <string name="pl_sync_too_big">A plant is too big for your Plenty Connect server (too many photos). It\'s kept on this phone.</string>
+    <string name="pl_sync_refused">Plenty Connect didn\'t take it. It\'s kept on this phone and goes again at the next sync.</string>
+    <string name="pl_sync_full">Your space on your Plenty Connect server is full, so it didn\'t go. It\'s kept on this phone; ask an admin to make room.</string>
+    <string name="pl_sync_too_big">It\'s too big for your Plenty Connect server (too many photos), so it\'s kept on this phone.</string>
     <string name="pl_sync_private_only">That can only be kept private on your Plenty Connect server.</string>
+    <!-- one home or plant the server didn't keep: its name, then why (in plain words) -->
+    <string name="pl_sync_named">“%1$s”: %2$s</string>
+    <plurals name="pl_sync_more">
+        <item quantity="one">(%1$d more wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more weren\'t kept either.)</item>
+    </plurals>
     <string name="pl_share_with">Share with someone</string>
     <string name="pl_share_home_info">The home and the plants in it</string>
     <string name="pl_share_on_connect">On Plenty Connect</string>

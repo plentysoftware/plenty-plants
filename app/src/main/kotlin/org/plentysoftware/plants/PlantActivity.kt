@@ -492,9 +492,12 @@ class PlantActivity : PlantsBaseActivity() {
                     PlentyChoice(Bits.lightName(this, l.key)) { ensureBackgroundThread { store.save(p.copy(lightNeed = l.key)) } }
                 }, picked = Light.entries.indexOf(Light.of(p.lightNeed)))
             },
-            PlentyChoice(getString(R.string.pl_edit_pot), if (p.potCm > 0) getString(R.string.pl_cm, p.potCm) else getString(R.string.pl_not_set)) {
-                Bits.asNumber(PlentyDialogs.ask(this, getString(R.string.pl_edit_pot), getString(R.string.pl_pot_hint), if (p.potCm > 0) p.potCm.toString() else "") { v ->
-                    v.filter { it.isDigit() }.toIntOrNull()?.let { n -> ensureBackgroundThread { store.save(p.copy(potCm = n.coerceIn(1, 300))) } }
+            PlentyChoice(getString(R.string.pl_edit_pot), if (p.potCm > 0) Units.pot(this, p.potCm) else getString(R.string.pl_not_set)) {
+                // typed in cm, or inches when Format isn't metric; kept in cm
+                val metric = org.plentysoftware.theme.PlentyRegion.metric(this)
+                Bits.asNumber(PlentyDialogs.ask(this, getString(R.string.pl_edit_pot), getString(if (metric) R.string.pl_pot_hint else R.string.pl_pot_hint_in),
+                    if (p.potCm > 0) Units.potNumber(p.potCm, metric).toString() else "") { v ->
+                    v.filter { it.isDigit() }.toIntOrNull()?.let { n -> ensureBackgroundThread { store.save(p.copy(potCm = Units.potCm(n, metric).coerceIn(1, 300))) } }
                 })
             },
             PlentyChoice(getString(R.string.pl_edit_sensor), p.sensor.ifEmpty { getString(R.string.pl_not_set) }) { pickSensor(p) },

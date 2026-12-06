@@ -92,17 +92,40 @@ object PlantsSync {
         ConnectRestore.run(app, client, Restore(app, store, kinds))
         // homes before plants, so a plant finds its home
         pull(app, store, kinds)
-        val refused = ArrayList<String>()
+        // each home or plant the server turned down: its name and why, in plain words
+        val refused = ArrayList<Pair<String, String>>()
         if (homesOn) refused += pushEdits(app, store, HOMES)
         if (plantsOn) refused += pushEdits(app, store, PLANTS)
         var failed = 0
-        if (homesOn) failed += pushHomes(app, store).failed
-        if (plantsOn) failed += pushPlants(app, store).failed
+        if (homesOn) pushHomes(app, store).let { r -> failed += r.failed; refused += named(app, store, HOMES, r.problems) }
+        if (plantsOn) pushPlants(app, store).let { r -> failed += r.failed; refused += named(app, store, PLANTS, r.problems) }
         pushDeletes(app)
         Connect.setLastSync(app, System.currentTimeMillis())
         // the rest went; what the server turned down stays here and goes again next time
-        return refused.firstOrNull()?.let { refusal(app, it) } ?: if (failed > 0) app.getString(R.string.pl_sync_refused) else null
+        return summary(app, refused) ?: if (failed > 0) app.getString(R.string.pl_sync_refused) else null
     }
+
+    /**
+     * What to show for the homes and plants the server didn't keep: the first by name with the server's reason (its
+     * own words when it gave some, see [org.plentysoftware.connect.ConnectProblem]), and how many more there were.
+     */
+    internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
+        val (name, why) = refused.firstOrNull() ?: return null
+        val first = if (name.isBlank()) why else context.getString(R.string.pl_sync_named, name, why)
+        val more = refused.size - 1
+        return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.pl_sync_more, more, more)
+    }
+
+    /** The server's words for a problem, or Plants' own for the codes it knows. */
+    private fun words(context: Context, p: org.plentysoftware.connect.ConnectProblem?, code: String): String =
+        p?.message?.takeIf { it.isNotBlank() } ?: refusal(context, p?.code ?: code)
+
+    /** New homes or plants the server didn't keep, by name. */
+    private fun named(context: Context, store: PlantStore, kind: String, problems: List<org.plentysoftware.connect.ConnectProblem>) =
+        problems.map { p ->
+            val name = if (kind == HOMES) store.home(p.localId)?.name else store.get(p.localId)?.name
+            name.orEmpty() to words(context, p, p.code)
+        }
 
     /** What the server's answer for a home or plant it didn't take means, in plain words (server 0.20.0's errors too). */
     fun refusal(context: Context, error: String): String = context.getString(when (error) {
@@ -269,13 +292,13 @@ object PlantsSync {
 
     /**
      * Changes to things that came from the server (yours from another phone, or the household's). The last change wins.
-     * Your own carry who they're shared with too (Share with someone); someone else's only their data. Returns the
-     * errors of any the server turned down (they stay changed, and go again next time).
+     * Your own carry who they're shared with too (Share with someone); someone else's only their data. Returns each
+     * one the server turned down, by name with the reason (they stay changed, and go again next time).
      */
-    private fun pushEdits(context: Context, store: PlantStore, kind: String): List<String> {
+    private fun pushEdits(context: Context, store: PlantStore, kind: String): List<Pair<String, String>> {
         val client = Connect.client(context)
         val hashes = loadHashes(context)
-        val refused = ArrayList<String>()
+        val refused = ArrayList<Pair<String, String>>()
         val dirty: List<Edit> = when (kind) {
             HOMES -> store.homes().filter { it.remote.isNotEmpty() && it.dirty }.map { h -> Edit(h.remote, h.rev, h.share.takeIf { h.isMine && it.isNotEmpty() }) { homeData(h) } }
             else -> store.all().filter { it.remote.isNotEmpty() && it.dirty && !it.viewOnly }.map { p -> Edit(p.remote, p.rev, p.share.takeIf { p.isMine && it.isNotEmpty() }) { plantData(context, store, p, hashes) } }
@@ -301,7 +324,11 @@ object PlantsSync {
                     HOMES -> store.homes().firstOrNull { it.remote == e.remote }?.let { store.saveHome(it.copy(rev = newRev, dirty = false), touch = false) }
                     else -> store.all().firstOrNull { it.remote == e.remote }?.let { store.save(it.copy(rev = newRev, dirty = false), touch = false) }
                 }
-            } else result?.get("error")?.jsonPrimitive?.contentOrNull?.let { refused.add(it) }
+            } else result?.get("error")?.jsonPrimitive?.contentOrNull?.let { code ->
+                val name = if (kind == HOMES) store.homes().firstOrNull { it.remote == e.remote }?.name
+                else store.all().firstOrNull { it.remote == e.remote }?.name
+                refused.add(name.orEmpty() to words(context, result?.let { r -> org.plentysoftware.connect.ConnectProblem.of(r, e.remote, kind, "") }, code))
+            }
         }
         saveHashes(context, hashes)
         return refused
