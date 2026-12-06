@@ -1,16 +1,15 @@
 # build-p2-plants: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702513
-- time: 2026-12-06T04:56:30Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924319
+- time: 2026-12-06T07:09:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:66 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -92,20 +91,21 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/LightMeterActivity.kt:216:14 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:190:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
-> Task :app:mergeLibDexFossDebug
+> Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
@@ -115,7 +115,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796532817250.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796540730906.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -125,9 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 52s
+BUILD SUCCESSFUL in 3m 21s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:56:23.793Z" hostname="runnervm5g69j" time="0.054">
-<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:56:23.852Z" hostname="runnervm5g69j" time="0.067">
+<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T07:08:46.793Z" hostname="runnervm5g69j" time="0.044">
+<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T07:08:46.841Z" hostname="runnervm5g69j" time="0.053">
 ```
