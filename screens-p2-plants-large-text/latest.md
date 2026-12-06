@@ -1,9 +1,9 @@
 # screens-p2-plants-large-text: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702745
-- time: 2026-12-06T06:19:52Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
+- time: 2026-12-06T07:47:46Z
 
 ## Errors
 ```
@@ -104,9 +104,9 @@
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
-- dark (true black): main screen: opened Monstera. Water · Lounge · 1 day late
-- dark (true black): tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
+- dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - dark (true black): tab Tools, tab 4 of 4: opened Pet and kid safety
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen or dialog
 - Settings > Format: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Help: opened in the browser (already open)
+- Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
