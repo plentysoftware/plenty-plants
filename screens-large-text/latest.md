@@ -1,105 +1,105 @@
 # screens-large-text: success
 
-- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
+- commit: 3dd9c432376e4cd6c97349a792696e71dcfd8edc
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47632771658
-- time: 2026-12-06T10:09:03Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47686103734
+- time: 2026-12-06T21:51:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- light: tab Tools, tab 4 of 4: opened Pet and kid safety
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
-- Settings > Your data > What's stored: opened a new screen or dialog
-- Settings > Your data > About What's stored: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Homes and spots: opened a new screen or dialog
-- Settings > Homes and spots > Edit Home: opened a new screen or dialog
-- Settings > Homes and spots > Lounge · 3200 lux: opened a new screen or dialog
-- Settings > Homes and spots > Bedroom · Medium light: opened a new screen or dialog
-- Settings > Homes and spots > Back patio · Full sun · Outdoors: opened a new screen or dialog
-- Settings > Homes and spots > + Add a spot: opened a new screen or dialog
-- Settings > Homes and spots > Add a home: opened a new screen or dialog
-- Settings > Plants and care: opened a new screen or dialog
-- Settings > Plants and care > Follow the seasons: changed something on the page
-- Settings > Plants and care > About Follow the seasons: opened a new screen or dialog
-- Settings > Plants and care > Follow the weather: changed something on the page
-- Settings > Plants and care > About Follow the weather: opened a new screen or dialog
-- Settings > Plants and care > Rain that counts as a watering, 0.2 in: opened a new screen or dialog
-- Settings > Plants and care > About Rain that counts as a watering: opened a new screen or dialog
-- Settings > Plants and care > A hot day, 91°: opened a new screen or dialog
-- Settings > Plants and care > About A hot day: opened a new screen or dialog
-- Settings > Plants and care > Dogs: changed something on the page
-- Settings > Plants and care > Cats: changed something on the page
-- Settings > Plants and care > Young kids: changed something on the page
-- Settings > Plants and care > Who sees new plants, The household: opened a new screen or dialog
-- Settings > Plants and care > About Who sees new plants: opened a new screen or dialog
-- Settings > Plants and care > Your name in the journal, Not set: opened a new screen or dialog
-- Settings > Plants and care > About Your name in the journal: opened a new screen or dialog
-- Settings > Plants and care > Sort plants by, Needs care first: opened a new screen or dialog
-- Settings > Sources and AI: opened a new screen or dialog
-- Settings > Sources and AI > Identify, 1 on: opened a new screen or dialog
-- Settings > Sources and AI > Diagnose, 1 on: opened a new screen or dialog
-- Settings > Sources and AI > Plant info and care, 1 on: opened a new screen or dialog
-- Settings > Sources and AI > Safety, 2 on: opened a new screen or dialog
-- Settings > Sources and AI > Weather, 0 on: opened a new screen or dialog
-- Settings > Sources and AI > AI write-ups, Off: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Notifications > Daily reminder: changed something on the page
-- Settings > Notifications > About Daily reminder: opened a new screen or dialog
-- Settings > Notifications > Time, 7:00 AM: opened a new screen or dialog
-- Settings > Notifications > Away mode, Off: opened a new screen or dialog
-- Settings > Notifications > About Away mode: opened a new screen or dialog
-- Settings > Notifications > Show today's reminder now: opened a new screen or dialog
-- Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
+- Settings > Notifications > Show today's reminder now: opened a dialog
+- Settings > Notifications > About Show today's reminder now: opened a dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a new screen or dialog
+- Settings > Permissions > About Notifications: opened a dialog
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a new screen or dialog
+- Settings > Permissions > About Camera: opened a dialog
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
-- Settings > Make it yours > About Light or dark: opened a new screen or dialog
-- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
-- Settings > Make it yours > About Style: opened a new screen or dialog
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
 - Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
-- Settings > Make it yours > Use the Plenty Apps colours: opened a new screen or dialog
-- Settings > Make it yours > Settings: opened a new screen or dialog
-- Settings > Make it yours > Pet and kid safety: opened a new screen or dialog
-- Settings > Make it yours > Queensland weeds: opened a new screen or dialog
-- Settings > Make it yours > Pest guide: opened a new screen or dialog
-- Settings > Make it yours > Soil sensors: opened a new screen or dialog
-- Settings > Make it yours > Away mode: opened a new screen or dialog
-- Settings > Make it yours > Pot labels: opened a new screen or dialog
-- Settings > Make it yours > Propagation: opened a new screen or dialog
-- Settings > Make it yours > Veggie calendar: opened a new screen or dialog
-- Settings > Make it yours > Supplies: opened a new screen or dialog
-- Settings > Make it yours > Care guides: opened a new screen or dialog
-- Settings > Make it yours > Homes and spots: opened a new screen or dialog
-- Settings > Make it yours > Wishlist: opened a new screen or dialog
-- Settings > Make it yours > Today, tab 1 of 4: opened a new screen or dialog
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Orange #B04F2C: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Green #2D6A45: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Version, 0.20.1 (5): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
+- Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
+- Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
+- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
+- Settings > About > Biosecurity Queensland (link): opened a web page in the browser
+- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
 
@@ -110,22 +110,22 @@
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - dark (true black): tab Tools, tab 4 of 4: opened Pet and kid safety
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Homes and spots: opened a new screen or dialog
-- Settings > Plants and care: opened a new screen or dialog
-- Settings > Sources and AI: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Homes and spots: opened a new screen
+- Settings > Plants and care: opened a new screen
+- Settings > Sources and AI: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
