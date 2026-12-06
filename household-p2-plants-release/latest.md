@@ -1,9 +1,9 @@
 # household-p2-plants-release: success
 
-- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924612
-- time: 2026-12-06T07:13:08Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47625980750
+- time: 2026-12-06T08:29:05Z
 
 ## Errors
 ```
@@ -58,13 +58,13 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796540046185.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796544520795.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -74,7 +74,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 34s
+BUILD SUCCESSFUL in 3m 17s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:3LzgCkpHrHSB4i3I1cqz30G4j2xkYJeaiOqhpY_19Axdcoh-uA", "dev_S50PQArj.", "removed", null], ["s1:e_CYN4c5UdWKATxa4GQF4ICifjCinJpOPYsMn5822kRIzcUHklc", "dev_5yTLalT4.", "on", null], ["s1:ou0nVEYH30acFUnrcyMvL6Cu2kSRpODAjQiA1CsyVM5pvp2NKdhfVyZBMs8O0gZFhavNJpjk", "dev_TsDoWcjK.", "on", null]], "records": {"planthomes": {"dev_5yTLalT4.": 1, "dev_TsDoWcjK.": 1}, "plants": {"dev_5yTLalT4.": 1, "dev_TsDoWcjK.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:3LzgCkpHrHSB4i3I1cqz30G4j2xkYJeaiOqhpY_19Axdcoh-uA", "dev_S50PQArj.", "removed", null], ["s1:e_CYN4c5UdWKATxa4GQF4ICifjCinJpOPYsMn5822kRIzcUHklc", "dev_5yTLalT4.", "on", null], ["s1:ou0nVEYH30acFUnrcyMvL6Cu2kSRpODAjQiA1CsyVM5pvp2NKdhfVyZBMs8O0gZFhavNJpjk", "dev_TsDoWcjK.", "removed", "dev_egf8aV8L7Qhj"], ["s1:ou0nVEYH30acFUnrcyMvL6Cu2kSRpODAjQiA1CsyVM5pvp2NKdhfVyZBMs8O0gZFhavNJpjk", "dev_egf8aV8L.", "on", null]], "records": {"planthomes": {"dev_5yTLalT4.": 1, "dev_egf8aV8L.": 1}, "plants": {"dev_5yTLalT4.": 1, "dev_egf8aV8L.": 1}}}
-- left and joined again: {"devices": [["s1:3LzgCkpHrHSB4i3I1cqz30G4j2xkYJeaiOqhpY_19Axdcoh-uA", "dev_S50PQArj.", "removed", null], ["s1:e_CYN4c5UdWKATxa4GQF4ICifjCinJpOPYsMn5822kRIzcUHklc", "dev_5yTLalT4.", "on", null], ["s1:ou0nVEYH30acFUnrcyMvL6Cu2kSRpODAjQiA1CsyVM5pvp2NKdhfVyZBMs8O0gZFhavNJpjk", "dev_TsDoWcjK.", "removed", "dev_egf8aV8L7Qhj"], ["s1:ou0nVEYH30acFUnrcyMvL6Cu2kSRpODAjQiA1CsyVM5pvp2NKdhfVyZBMs8O0gZFhavNJpjk", "dev_egf8aV8L.", "on", null]], "records": {"planthomes": {"dev_5yTLalT4.": 1, "dev_egf8aV8L.": 1}, "plants": {"dev_5yTLalT4.": 1, "dev_egf8aV8L.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:pV4iQ2c6YSBWTo1-CuKxbqQ-KRPyl2n_1yunHh9FQnasstZAXQ", "dev_bcOvdAA2.", "removed", null], ["s1:4jO1O0M8JWLdyYuvyY0wbIW4GJdnLGVypiEjJ578BX3z2ZK2Rjo", "dev_TBpx30dl.", "on", null], ["s1:tiLI1ClGGlOJCT_BGSwjC3plLU5fjgLQCmujf7U-T3rcHcD9yUK9y0PK1_3OuOaKkTbmd0I1", "dev_3Idmu8_G.", "on", null]], "records": {"planthomes": {"dev_3Idmu8_G.": 1, "dev_TBpx30dl.": 1}, "plants": {"dev_3Idmu8_G.": 1, "dev_TBpx30dl.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:pV4iQ2c6YSBWTo1-CuKxbqQ-KRPyl2n_1yunHh9FQnasstZAXQ", "dev_bcOvdAA2.", "removed", null], ["s1:4jO1O0M8JWLdyYuvyY0wbIW4GJdnLGVypiEjJ578BX3z2ZK2Rjo", "dev_TBpx30dl.", "on", null], ["s1:tiLI1ClGGlOJCT_BGSwjC3plLU5fjgLQCmujf7U-T3rcHcD9yUK9y0PK1_3OuOaKkTbmd0I1", "dev_3Idmu8_G.", "removed", "dev_L4d5t1Cr0wKc"], ["s1:tiLI1ClGGlOJCT_BGSwjC3plLU5fjgLQCmujf7U-T3rcHcD9yUK9y0PK1_3OuOaKkTbmd0I1", "dev_L4d5t1Cr.", "on", null]], "records": {"planthomes": {"dev_L4d5t1Cr.": 1, "dev_TBpx30dl.": 1}, "plants": {"dev_L4d5t1Cr.": 1, "dev_TBpx30dl.": 1}}}
+- left and joined again: {"devices": [["s1:pV4iQ2c6YSBWTo1-CuKxbqQ-KRPyl2n_1yunHh9FQnasstZAXQ", "dev_bcOvdAA2.", "removed", null], ["s1:4jO1O0M8JWLdyYuvyY0wbIW4GJdnLGVypiEjJ578BX3z2ZK2Rjo", "dev_TBpx30dl.", "on", null], ["s1:tiLI1ClGGlOJCT_BGSwjC3plLU5fjgLQCmujf7U-T3rcHcD9yUK9y0PK1_3OuOaKkTbmd0I1", "dev_3Idmu8_G.", "removed", "dev_L4d5t1Cr0wKc"], ["s1:tiLI1ClGGlOJCT_BGSwjC3plLU5fjgLQCmujf7U-T3rcHcD9yUK9y0PK1_3OuOaKkTbmd0I1", "dev_L4d5t1Cr.", "on", null]], "records": {"planthomes": {"dev_L4d5t1Cr.": 1, "dev_TBpx30dl.": 1}, "plants": {"dev_L4d5t1Cr.": 1, "dev_TBpx30dl.": 1}}}
 2 problems
 ```
