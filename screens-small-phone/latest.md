@@ -1,133 +1,133 @@
 # screens-small-phone: success
 
-- commit: 5c055b036bdbd24afc6bdb86340dcdd4a2a99d42
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47530250991
-- time: 2026-12-05T15:30:50Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47632771658
+- time: 2026-12-06T10:29:55Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:163:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796481271581.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 30s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: small-phone, 720x1280
-
-## light
-
-- test data from tools/screens_seed.sh: added
-- light: main screen: opened Boston fern. Water · Bedroom · 1 day late
-- light: main screen: opened Monstera. Water · Lounge · 1 day late
-- light: tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
-- light: tab Plants, tab 2 of 4: opened Basil. Home. Needs care
-- light: tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
-- light: tab Tools, tab 4 of 4: opened Light meter
-- Settings > Homes and spots, 1: opened a new screen or dialog
-- Settings > Homes and spots, 1 > Edit Home: opened a new screen or dialog
-- Settings > Homes and spots, 1 > Lounge · 3200 lux: opened a new screen or dialog
-- Settings > Homes and spots, 1 > Bedroom · Medium light: opened a new screen or dialog
-- Settings > Homes and spots, 1 > Back patio · Full sun · Outdoors: opened a new screen or dialog
-- Settings > Homes and spots, 1 > + Add a spot: opened a new screen or dialog
-- Settings > Homes and spots, 1 > Add a home: opened a new screen or dialog
-- Settings > Plants and care: opened a new screen or dialog
-- Settings > Sources and AI: opened a new screen or dialog
+- Settings > Notifications > Show today's reminder now: opened a new screen or dialog
+- Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a new screen or dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a new screen or dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
+- Settings > Make it yours > About Light or dark: opened a new screen or dialog
+- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
+- Settings > Make it yours > About Style: opened a new screen or dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a new screen or dialog
+- Settings > Make it yours > Accent colour, Orange #B04F2C: opened a new screen or dialog
+- Settings > Make it yours > About Accent colour: opened a new screen or dialog
+- Settings > Make it yours > Theme colour, Green #2D6A45: opened a new screen or dialog
+- Settings > Make it yours > About Theme colour: opened a new screen or dialog
+- Settings > Make it yours > Corners, Round: opened a new screen or dialog
+- Settings > Make it yours > About Corners: opened a new screen or dialog
+- Settings > Make it yours > Spacing, Normal: opened a new screen or dialog
+- Settings > Make it yours > About Spacing: opened a new screen or dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a new screen or dialog
+- Settings > Make it yours > About Names under the tabs: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a new screen or dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a new screen or dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a new screen or dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a new screen or dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a new screen or dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a new screen or dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a new screen or dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a new screen or dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
 - Settings > Language and region: opened a new screen or dialog
-- Settings > Care reminders, 7:00 AM: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Language and region > Language, English: opened a new screen or dialog
+- Settings > Language and region > About Language: opened a new screen or dialog
+- Settings > Language and region > Region, As the phone: United States: opened a new screen or dialog
+- Settings > Language and region > About Region: opened a new screen or dialog
+- Settings > Language and region > Format: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
+- Settings > Format > Units, Region default: Imperial: opened a new screen or dialog
+- Settings > Format > About Units: opened a new screen or dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a new screen or dialog
+- Settings > Format > About Temperature: opened a new screen or dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a new screen or dialog
+- Settings > Format > About Currency: opened a new screen or dialog
+- Settings > Format > Date format, Region default: 12/06/2026: opened a new screen or dialog
+- Settings > Format > About Date format: opened a new screen or dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a new screen or dialog
+- Settings > Format > About Time format: opened a new screen or dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a new screen or dialog
+- Settings > Format > About First day of the week: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
+- Settings > Privacy and security > App lock, Off: opened a new screen or dialog
+- Settings > Privacy and security > About App lock: opened a new screen or dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
+- Settings > About > Version, 0.20.0 (4): **nothing happened**
+- Settings > About > About Version: opened a new screen or dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a new screen or dialog
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
+- Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
+- Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
+- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
+- Settings > About > Biosecurity Queensland (link): **nothing happened**
+- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
-- dark (true black): main screen: opened Monstera. Water · Lounge · 1 day late
-- dark (true black): tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
+- dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - dark (true black): tab Tools, tab 4 of 4: opened Light meter
-- Settings > Homes and spots, 1: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Homes and spots: opened a new screen or dialog
 - Settings > Plants and care: opened a new screen or dialog
 - Settings > Sources and AI: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
-- Settings > Care reminders, 7:00 AM: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
 
-0 problems
+2 problems
 ```
