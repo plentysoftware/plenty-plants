@@ -2,7 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Notifications > Show today's reminder now**
+None found.
 Screen: large-text, 1080x2400, text 1.5x
 
 
@@ -390,152 +390,155 @@ Settings > Notifications > About Away mode
 
 - Settings > Notifications > About Away mode: opened a new screen or dialog
 
-- Settings > Notifications > Show today's reminder now: **nothing happened**
+![Settings > Notifications > Show today's reminder now](shots/086-settings-notifications-show-today-s-reminder-now.png)  
+Settings > Notifications > Show today's reminder now
 
-![Settings > Notifications > About Show today's reminder now](shots/086-settings-notifications-about-show-today-s-reminder-now.png)  
+- Settings > Notifications > Show today's reminder now: opened a new screen or dialog
+
+![Settings > Notifications > About Show today's reminder now](shots/087-settings-notifications-about-show-today-s-reminder-now.png)  
 Settings > Notifications > About Show today's reminder now
 
 - Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
 
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 
-![Settings > Notifications > About Notification settings](shots/087-settings-notifications-about-notification-settings.png)  
+![Settings > Notifications > About Notification settings](shots/088-settings-notifications-about-notification-settings.png)  
 Settings > Notifications > About Notification settings
 
 - Settings > Notifications > About Notification settings: opened a new screen or dialog
 
-![Settings > Permissions](shots/088-settings-permissions.png)  
+![Settings > Permissions](shots/089-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen or dialog
 
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Notifications](shots/089-settings-permissions-about-notifications.png)  
+![Settings > Permissions > About Notifications](shots/090-settings-permissions-about-notifications.png)  
 Settings > Permissions > About Notifications
 
 - Settings > Permissions > About Notifications: opened a new screen or dialog
 
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Camera](shots/090-settings-permissions-about-camera.png)  
+![Settings > Permissions > About Camera](shots/091-settings-permissions-about-camera.png)  
 Settings > Permissions > About Camera
 
 - Settings > Permissions > About Camera: opened a new screen or dialog
 
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
 
-![Settings > Permissions > About App permissions](shots/091-settings-permissions-about-app-permissions.png)  
+![Settings > Permissions > About App permissions](shots/092-settings-permissions-about-app-permissions.png)  
 Settings > Permissions > About App permissions
 
 - Settings > Permissions > About App permissions: opened a new screen or dialog
 
-![Settings > Make it yours](shots/092-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/093-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Make it yours > Light or dark, Follow phone](shots/093-settings-make-it-yours-light-or-dark-follow-phone.png)  
+![Settings > Make it yours > Light or dark, Follow phone](shots/094-settings-make-it-yours-light-or-dark-follow-phone.png)  
 Settings > Make it yours > Light or dark, Follow phone
 
 - Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
 
-![Settings > Make it yours > About Light or dark](shots/094-settings-make-it-yours-about-light-or-dark.png)  
+![Settings > Make it yours > About Light or dark](shots/095-settings-make-it-yours-about-light-or-dark.png)  
 Settings > Make it yours > About Light or dark
 
 - Settings > Make it yours > About Light or dark: opened a new screen or dialog
 
-![Settings > Make it yours > Style, Plenty](shots/095-settings-make-it-yours-style-plenty.png)  
+![Settings > Make it yours > Style, Plenty](shots/096-settings-make-it-yours-style-plenty.png)  
 Settings > Make it yours > Style, Plenty
 
 - Settings > Make it yours > Style, Plenty: opened a new screen or dialog
 
-![Settings > Make it yours > About Style](shots/096-settings-make-it-yours-about-style.png)  
+![Settings > Make it yours > About Style](shots/097-settings-make-it-yours-about-style.png)  
 Settings > Make it yours > About Style
 
 - Settings > Make it yours > About Style: opened a new screen or dialog
 
 - Settings > Make it yours > True black in dark mode: changed something on the page
 
-![Settings > Make it yours > True black in dark mode (changed)](shots/097-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+![Settings > Make it yours > True black in dark mode (changed)](shots/098-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
 Settings > Make it yours > True black in dark mode (changed)
 
-![Settings > Make it yours > About True black in dark mode](shots/098-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+![Settings > Make it yours > About True black in dark mode](shots/099-settings-make-it-yours-about-true-black-in-dark-mode.png)  
 Settings > Make it yours > About True black in dark mode
 
 - Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
 
-![Settings > Make it yours > Use the Plenty Apps colours](shots/099-settings-make-it-yours-use-the-plenty-apps-colours.png)  
+![Settings > Make it yours > Use the Plenty Apps colours](shots/100-settings-make-it-yours-use-the-plenty-apps-colours.png)  
 Settings > Make it yours > Use the Plenty Apps colours
 
 - Settings > Make it yours > Use the Plenty Apps colours: opened a new screen or dialog
 
-![Settings > Make it yours > Settings](shots/100-settings-make-it-yours-settings.png)  
+![Settings > Make it yours > Settings](shots/101-settings-make-it-yours-settings.png)  
 Settings > Make it yours > Settings
 
 - Settings > Make it yours > Settings: opened a new screen or dialog
 
-![Settings > Make it yours > Pet and kid safety](shots/101-settings-make-it-yours-pet-and-kid-safety.png)  
+![Settings > Make it yours > Pet and kid safety](shots/102-settings-make-it-yours-pet-and-kid-safety.png)  
 Settings > Make it yours > Pet and kid safety
 
 - Settings > Make it yours > Pet and kid safety: opened a new screen or dialog
 
-![Settings > Make it yours > Queensland weeds](shots/102-settings-make-it-yours-queensland-weeds.png)  
+![Settings > Make it yours > Queensland weeds](shots/103-settings-make-it-yours-queensland-weeds.png)  
 Settings > Make it yours > Queensland weeds
 
 - Settings > Make it yours > Queensland weeds: opened a new screen or dialog
 
-![Settings > Make it yours > Pest guide](shots/103-settings-make-it-yours-pest-guide.png)  
+![Settings > Make it yours > Pest guide](shots/104-settings-make-it-yours-pest-guide.png)  
 Settings > Make it yours > Pest guide
 
 - Settings > Make it yours > Pest guide: opened a new screen or dialog
 
-![Settings > Make it yours > Soil sensors](shots/104-settings-make-it-yours-soil-sensors.png)  
+![Settings > Make it yours > Soil sensors](shots/105-settings-make-it-yours-soil-sensors.png)  
 Settings > Make it yours > Soil sensors
 
 - Settings > Make it yours > Soil sensors: opened a new screen or dialog
 
-![Settings > Make it yours > Away mode](shots/105-settings-make-it-yours-away-mode.png)  
+![Settings > Make it yours > Away mode](shots/106-settings-make-it-yours-away-mode.png)  
 Settings > Make it yours > Away mode
 
 - Settings > Make it yours > Away mode: opened a new screen or dialog
 
-![Settings > Make it yours > Pot labels](shots/106-settings-make-it-yours-pot-labels.png)  
+![Settings > Make it yours > Pot labels](shots/107-settings-make-it-yours-pot-labels.png)  
 Settings > Make it yours > Pot labels
 
 - Settings > Make it yours > Pot labels: opened a new screen or dialog
 
-![Settings > Make it yours > Propagation](shots/107-settings-make-it-yours-propagation.png)  
+![Settings > Make it yours > Propagation](shots/108-settings-make-it-yours-propagation.png)  
 Settings > Make it yours > Propagation
 
 - Settings > Make it yours > Propagation: opened a new screen or dialog
 
-![Settings > Make it yours > Veggie calendar](shots/108-settings-make-it-yours-veggie-calendar.png)  
+![Settings > Make it yours > Veggie calendar](shots/109-settings-make-it-yours-veggie-calendar.png)  
 Settings > Make it yours > Veggie calendar
 
 - Settings > Make it yours > Veggie calendar: opened a new screen or dialog
 
-![Settings > Make it yours > Supplies](shots/109-settings-make-it-yours-supplies.png)  
+![Settings > Make it yours > Supplies](shots/110-settings-make-it-yours-supplies.png)  
 Settings > Make it yours > Supplies
 
 - Settings > Make it yours > Supplies: opened a new screen or dialog
 
-![Settings > Make it yours > Care guides](shots/110-settings-make-it-yours-care-guides.png)  
+![Settings > Make it yours > Care guides](shots/111-settings-make-it-yours-care-guides.png)  
 Settings > Make it yours > Care guides
 
 - Settings > Make it yours > Care guides: opened a new screen or dialog
 
-![Settings > Make it yours > Homes and spots](shots/111-settings-make-it-yours-homes-and-spots.png)  
+![Settings > Make it yours > Homes and spots](shots/112-settings-make-it-yours-homes-and-spots.png)  
 Settings > Make it yours > Homes and spots
 
 - Settings > Make it yours > Homes and spots: opened a new screen or dialog
 
-![Settings > Make it yours > Wishlist](shots/112-settings-make-it-yours-wishlist.png)  
+![Settings > Make it yours > Wishlist](shots/113-settings-make-it-yours-wishlist.png)  
 Settings > Make it yours > Wishlist
 
 - Settings > Make it yours > Wishlist: opened a new screen or dialog
 
-![Settings > Make it yours > Today, tab 1 of 4](shots/113-settings-make-it-yours-today-tab-1-of-4.png)  
+![Settings > Make it yours > Today, tab 1 of 4](shots/114-settings-make-it-yours-today-tab-1-of-4.png)  
 Settings > Make it yours > Today, tab 1 of 4
 
 - Settings > Make it yours > Today, tab 1 of 4: opened a new screen or dialog
@@ -544,183 +547,183 @@ Settings > Make it yours > Today, tab 1 of 4
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/114-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/115-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/115-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/116-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/116-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/117-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/117-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/118-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/118-dark-true-black-first-open-5.png)  
+![dark (true black): first open 5](shots/119-dark-true-black-first-open-5.png)  
 dark (true black): first open 5
 
 - test data from tools/screens_seed.sh: added
 
-![dark (true black): main screen](shots/119-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/120-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/120-dark-true-black-main-screen-weather-is-off-turn-it-on-for-ra.png)  
+![dark (true black): main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/121-dark-true-black-main-screen-weather-is-off-turn-it-on-for-ra.png)  
 dark (true black): main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
 - dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
-![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late](shots/121-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late](shots/122-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
 dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late
 
 - dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
 
-![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Edit (changed)](shots/122-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Edit (changed)](shots/123-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
 dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Edit (changed)
 
-![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Share with someone (changed)](shots/123-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Share with someone (changed)](shots/124-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
 dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Share with someone (changed)
 
-![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > More (changed)](shots/124-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > More (changed)](shots/125-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
 dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > More (changed)
 
-![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Add a photo (changed)](shots/125-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Add a photo (changed)](shots/126-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
 dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Add a photo (changed)
 
-![dark (true black): tab Today, tab 1 of 4](shots/126-dark-true-black-tab-today-tab-1-of-4.png)  
+![dark (true black): tab Today, tab 1 of 4](shots/127-dark-true-black-tab-today-tab-1-of-4.png)  
 dark (true black): tab Today, tab 1 of 4
 
-![dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/127-dark-true-black-tab-today-tab-1-of-4-weather-is-off-turn-it-.png)  
+![dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/128-dark-true-black-tab-today-tab-1-of-4-weather-is-off-turn-it-.png)  
 dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
 - dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
-![dark (true black): tab Plants, tab 2 of 4](shots/128-dark-true-black-tab-plants-tab-2-of-4.png)  
+![dark (true black): tab Plants, tab 2 of 4](shots/129-dark-true-black-tab-plants-tab-2-of-4.png)  
 dark (true black): tab Plants, tab 2 of 4
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care](shots/129-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care](shots/130-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care
 
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)](shots/130-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)](shots/131-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)](shots/131-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)](shots/132-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)](shots/132-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)](shots/133-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)](shots/133-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)](shots/134-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)
 
-![dark (true black): tab Scan, tab 3 of 4](shots/134-dark-true-black-tab-scan-tab-3-of-4.png)  
+![dark (true black): tab Scan, tab 3 of 4](shots/135-dark-true-black-tab-scan-tab-3-of-4.png)  
 dark (true black): tab Scan, tab 3 of 4
 
-![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/135-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
+![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/136-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
 dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it
 
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 
-![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/136-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
+![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/137-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
 dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)
 
-![dark (true black): tab Tools, tab 4 of 4](shots/137-dark-true-black-tab-tools-tab-4-of-4.png)  
+![dark (true black): tab Tools, tab 4 of 4](shots/138-dark-true-black-tab-tools-tab-4-of-4.png)  
 dark (true black): tab Tools, tab 4 of 4
 
-![dark (true black): tab Tools, tab 4 of 4: Pet and kid safety](shots/138-dark-true-black-tab-tools-tab-4-of-4-pet-and-kid-safety.png)  
+![dark (true black): tab Tools, tab 4 of 4: Pet and kid safety](shots/139-dark-true-black-tab-tools-tab-4-of-4-pet-and-kid-safety.png)  
 dark (true black): tab Tools, tab 4 of 4: Pet and kid safety
 
 - dark (true black): tab Tools, tab 4 of 4: opened Pet and kid safety
 
-![dark (true black): tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)](shots/139-dark-true-black-tab-tools-tab-4-of-4-pet-and-kid-safety-dogs.png)  
+![dark (true black): tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)](shots/140-dark-true-black-tab-tools-tab-4-of-4-pet-and-kid-safety-dogs.png)  
 dark (true black): tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)
 
-![dark (true black): top bar Light meter](shots/140-dark-true-black-top-bar-light-meter.png)  
+![dark (true black): top bar Light meter](shots/141-dark-true-black-top-bar-light-meter.png)  
 dark (true black): top bar Light meter
 
-![dark (true black): top bar Water calculator](shots/141-dark-true-black-top-bar-water-calculator.png)  
+![dark (true black): top bar Water calculator](shots/142-dark-true-black-top-bar-water-calculator.png)  
 dark (true black): top bar Water calculator
 
-![dark (true black): top bar Repot checker](shots/142-dark-true-black-top-bar-repot-checker.png)  
+![dark (true black): top bar Repot checker](shots/143-dark-true-black-top-bar-repot-checker.png)  
 dark (true black): top bar Repot checker
 
-![dark (true black): settings](shots/143-dark-true-black-settings.png)  
+![dark (true black): settings](shots/144-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/144-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/145-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Other ways to sync](shots/145-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/146-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Your data](shots/146-settings-your-data.png)  
+![Settings > Your data](shots/147-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/147-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/148-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > Homes and spots](shots/148-settings-homes-and-spots.png)  
+![Settings > Homes and spots](shots/149-settings-homes-and-spots.png)  
 Settings > Homes and spots
 
 - Settings > Homes and spots: opened a new screen or dialog
 
-![Settings > Plants and care](shots/149-settings-plants-and-care.png)  
+![Settings > Plants and care](shots/150-settings-plants-and-care.png)  
 Settings > Plants and care
 
 - Settings > Plants and care: opened a new screen or dialog
 
-![Settings > Sources and AI](shots/150-settings-sources-and-ai.png)  
+![Settings > Sources and AI](shots/151-settings-sources-and-ai.png)  
 Settings > Sources and AI
 
 - Settings > Sources and AI: opened a new screen or dialog
 
-![Settings > Notifications](shots/151-settings-notifications.png)  
+![Settings > Notifications](shots/152-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen or dialog
 
-![Settings > Permissions](shots/152-settings-permissions.png)  
+![Settings > Permissions](shots/153-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen or dialog
 
-![Settings > Make it yours](shots/153-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/154-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/154-settings-accessibility.png)  
+![Settings > Accessibility](shots/155-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/155-settings-language-and-region.png)  
+![Settings > Language and region](shots/156-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Format](shots/156-settings-format.png)  
+![Settings > Format](shots/157-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/157-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/158-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/158-settings-about.png)  
+![Settings > About](shots/159-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -729,5 +732,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/159-app-drawer.png)  
+![app drawer](shots/160-app-drawer.png)  
 app drawer
