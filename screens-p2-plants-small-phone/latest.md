@@ -1,15 +1,16 @@
 # screens-p2-plants-small-phone: success
 
-- commit: 6ceaa248fb1437b354fdb94c0121280e0d4e803c
+- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47609702745
-- time: 2026-12-06T06:25:00Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
+- time: 2026-12-06T07:54:49Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Notifications > Show today's reminder now: **nothing happened**
 - Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a new screen or dialog
@@ -77,36 +78,35 @@
 - Settings > Format > First day of the week, Region default: Sunday: opened a new screen or dialog
 - Settings > Format > About First day of the week: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Privacy and security > App lock, Off: **crashed**
-- Settings > Change home: opened a new screen or dialog
-- Settings > Settings: opened a new screen or dialog
-- Settings > Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Settings > Your data: opened a new screen or dialog
-- Settings > Settings > Recycle bin: opened a new screen or dialog
-- Settings > Settings > Homes and spots: opened a new screen or dialog
-- Settings > Settings > Plants and care: opened a new screen or dialog
-- Settings > Settings > Sources and AI: opened a new screen or dialog
-- Settings > Settings > Notifications: opened a new screen or dialog
-- Settings > Settings > Permissions: opened a new screen or dialog
-- Settings > Settings > Make it yours: opened a new screen or dialog
-- Settings > Settings > Accessibility: opened a new screen or dialog
-- Settings > Settings > Language and region: opened a new screen or dialog
-- Settings > Settings > Format: opened a new screen or dialog
-- Settings > Settings > Privacy and security: opened a new screen or dialog
-- Settings > Settings > Help: opened another app (com.android.chrome)
-- Settings > Settings > About: opened a new screen or dialog
-- Settings > Search your plants: **nothing happened**
-- Settings > All spots: **nothing happened**
-- Settings > Lounge: opened a new screen or dialog
-- Settings > Bedroom: opened a new screen or dialog
+- Settings > Privacy and security > App lock, Off: opened a new screen or dialog
+- Settings > Privacy and security > About App lock: opened a new screen or dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
+- Settings > About > Version, 0.20.0 (4): **nothing happened**
+- Settings > About > About Version: opened a new screen or dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a new screen or dialog
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
+- Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
+- Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
+- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
+- Settings > About > Biosecurity Queensland (link): **nothing happened**
+- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
-- dark (true black): main screen: opened Monstera. Water · Lounge · 1 day late
-- dark (true black): tab Today, tab 1 of 4: opened Boston fern. Water · Bedroom · 1 day late
+- dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - dark (true black): tab Tools, tab 4 of 4: opened Light meter
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-4 problems
+3 problems
 ```
