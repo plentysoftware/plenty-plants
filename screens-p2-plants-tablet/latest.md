@@ -1,9 +1,9 @@
 # screens-p2-plants-tablet: success
 
-- commit: 4e2f49dc415716d983e8677439d8d3b717bc5bb6
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: p2-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47618924596
-- time: 2026-12-06T07:58:03Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47625980603
+- time: 2026-12-06T09:04:34Z
 
 ## Errors
 ```
@@ -84,7 +84,7 @@ Screen: tablet, 1600x2560
 - Settings > Notifications > Time, 7:00 AM: opened a new screen or dialog
 - Settings > Notifications > Away mode, Off: opened a new screen or dialog
 - Settings > Notifications > About Away mode: opened a new screen or dialog
-- Settings > Notifications > Show today's reminder now: **nothing happened**
+- Settings > Notifications > Show today's reminder now: opened a new screen or dialog
 - Settings > Notifications > About Show today's reminder now: opened a new screen or dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a new screen or dialog
@@ -129,5 +129,5 @@ Screen: tablet, 1600x2560
 
 ## The icon on the home screen
 
-1 problems
+0 problems
 ```
