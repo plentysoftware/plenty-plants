@@ -2,7 +2,8 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Plenty Connect > Light meter > Measure for 20 seconds**
+- Nothing happened after tapping **Settings > Plenty Connect > Light meter > Measure again**
 Screen: normal, 1080x2400
 
 
@@ -30,220 +31,244 @@ light: first open 3
 ![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: tab Today, tab 1 of 4](shots/006-light-tab-today-tab-1-of-4.png)  
+![light: main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/006-light-main-screen-weather-is-off-turn-it-on-for-rain-skips-h.png)  
+light: main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+- light: main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+![light: tab Today, tab 1 of 4](shots/007-light-tab-today-tab-1-of-4.png)  
 light: tab Today, tab 1 of 4
 
-![light: tab Plants, tab 2 of 4](shots/007-light-tab-plants-tab-2-of-4.png)  
+![light: tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/008-light-tab-today-tab-1-of-4-weather-is-off-turn-it-on-for-rai.png)  
+light: tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+- light: tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+![light: tab Plants, tab 2 of 4](shots/009-light-tab-plants-tab-2-of-4.png)  
 light: tab Plants, tab 2 of 4
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days](shots/008-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days](shots/010-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days
 
-- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water In 4 days
+- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water in 4 days
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Edit (changed)](shots/009-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Edit (changed)
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Edit (changed)](shots/011-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Edit (changed)
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > More (changed)](shots/010-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > More (changed)
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Share with someone (changed)](shots/012-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Share with someone (changed)
 
-![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Add a photo (changed)](shots/011-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
-light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water In 4 days > Add a photo (changed)
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > More (changed)](shots/013-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > More (changed)
 
-![light: tab Scan, tab 3 of 4](shots/012-light-tab-scan-tab-3-of-4.png)  
+![light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Add a photo (changed)](shots/014-light-tab-plants-tab-2-of-4-from-your-old-phone-plant-from-y.png)  
+light: tab Plants, tab 2 of 4: From your old phone (plant). From your old phone (home). Water in 4 days > Add a photo (changed)
+
+![light: tab Scan, tab 3 of 4](shots/015-light-tab-scan-tab-3-of-4.png)  
 light: tab Scan, tab 3 of 4
 
-![light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/013-light-tab-scan-tab-3-of-4-diagnose-a-plant-work-out-what-s-w.png)  
+![light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/016-light-tab-scan-tab-3-of-4-diagnose-a-plant-work-out-what-s-w.png)  
 light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it
 
 - light: tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 
-![light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/014-light-tab-scan-tab-3-of-4-diagnose-a-plant-work-out-what-s-w.png)  
+![light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/017-light-tab-scan-tab-3-of-4-diagnose-a-plant-work-out-what-s-w.png)  
 light: tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)
 
-![light: tab Tools, tab 4 of 4](shots/015-light-tab-tools-tab-4-of-4.png)  
+![light: tab Tools, tab 4 of 4](shots/018-light-tab-tools-tab-4-of-4.png)  
 light: tab Tools, tab 4 of 4
 
-![light: tab Tools, tab 4 of 4: Pet and kid safety](shots/016-light-tab-tools-tab-4-of-4-pet-and-kid-safety.png)  
+![light: tab Tools, tab 4 of 4: Pet and kid safety](shots/019-light-tab-tools-tab-4-of-4-pet-and-kid-safety.png)  
 light: tab Tools, tab 4 of 4: Pet and kid safety
 
 - light: tab Tools, tab 4 of 4: opened Pet and kid safety
 
-![light: tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)](shots/017-light-tab-tools-tab-4-of-4-pet-and-kid-safety-dogs-changed.png)  
+![light: tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)](shots/020-light-tab-tools-tab-4-of-4-pet-and-kid-safety-dogs-changed.png)  
 light: tab Tools, tab 4 of 4: Pet and kid safety > Dogs (changed)
 
-![light: tab Tools, tab 4 of 4: Pet and kid safety > Cats (changed)](shots/018-light-tab-tools-tab-4-of-4-pet-and-kid-safety-cats-changed.png)  
+![light: tab Tools, tab 4 of 4: Pet and kid safety > Cats (changed)](shots/021-light-tab-tools-tab-4-of-4-pet-and-kid-safety-cats-changed.png)  
 light: tab Tools, tab 4 of 4: Pet and kid safety > Cats (changed)
 
-![light: tab Tools, tab 4 of 4: Pet and kid safety > Young kids (changed)](shots/019-light-tab-tools-tab-4-of-4-pet-and-kid-safety-young-kids-cha.png)  
+![light: tab Tools, tab 4 of 4: Pet and kid safety > Young kids (changed)](shots/022-light-tab-tools-tab-4-of-4-pet-and-kid-safety-young-kids-cha.png)  
 light: tab Tools, tab 4 of 4: Pet and kid safety > Young kids (changed)
 
-![light: top bar Light meter](shots/020-light-top-bar-light-meter.png)  
+![light: top bar Light meter](shots/023-light-top-bar-light-meter.png)  
 light: top bar Light meter
 
-![light: top bar Water calculator](shots/021-light-top-bar-water-calculator.png)  
+![light: top bar Water calculator](shots/024-light-top-bar-water-calculator.png)  
 light: top bar Water calculator
 
-![light: top bar Repot checker](shots/022-light-top-bar-repot-checker.png)  
+![light: top bar Repot checker](shots/025-light-top-bar-repot-checker.png)  
 light: top bar Repot checker
 
-![light: settings](shots/023-light-settings.png)  
+![light: settings](shots/026-light-settings.png)  
 light: settings
 
-![Settings > Homes and spots, 2](shots/024-settings-homes-and-spots-2.png)  
-Settings > Homes and spots, 2
-
-- Settings > Homes and spots, 2: opened a new screen or dialog
-
-![Settings > Homes and spots, 2 > Edit From your old phone (home)](shots/025-settings-homes-and-spots-2-edit-from-your-old-phone-home.png)  
-Settings > Homes and spots, 2 > Edit From your old phone (home)
-
-- Settings > Homes and spots, 2 > Edit From your old phone (home): opened a new screen or dialog
-
-![Settings > Homes and spots, 2 > Lounge · Medium light](shots/026-settings-homes-and-spots-2-lounge-medium-light.png)  
-Settings > Homes and spots, 2 > Lounge · Medium light
-
-- Settings > Homes and spots, 2 > Lounge · Medium light: opened a new screen or dialog
-
-![Settings > Homes and spots, 2 > + Add a spot](shots/027-settings-homes-and-spots-2-add-a-spot.png)  
-Settings > Homes and spots, 2 > + Add a spot
-
-- Settings > Homes and spots, 2 > + Add a spot: opened a new screen or dialog
-
-- Settings > Homes and spots, 2 > Show this home on Today: changed something on the page
-
-![Settings > Homes and spots, 2 > Show this home on Today (changed)](shots/028-settings-homes-and-spots-2-show-this-home-on-today-changed.png)  
-Settings > Homes and spots, 2 > Show this home on Today (changed)
-
-![Settings > Homes and spots, 2 > Edit From your other phone (home)](shots/029-settings-homes-and-spots-2-edit-from-your-other-phone-home.png)  
-Settings > Homes and spots, 2 > Edit From your other phone (home)
-
-- Settings > Homes and spots, 2 > Edit From your other phone (home): opened a new screen or dialog
-
-![Settings > Homes and spots, 2 > Add a home](shots/030-settings-homes-and-spots-2-add-a-home.png)  
-Settings > Homes and spots, 2 > Add a home
-
-- Settings > Homes and spots, 2 > Add a home: opened a new screen or dialog
-
-![Settings > Plants and care](shots/031-settings-plants-and-care.png)  
-Settings > Plants and care
-
-- Settings > Plants and care: opened a new screen or dialog
-
-![Settings > Sources and AI](shots/032-settings-sources-and-ai.png)  
-Settings > Sources and AI
-
-- Settings > Sources and AI: opened a new screen or dialog
-
-![Settings > Make it yours](shots/033-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/034-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/035-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Care reminders, 7:00 AM](shots/036-settings-care-reminders-7-00-am.png)  
-Settings > Care reminders, 7:00 AM
-
-- Settings > Care reminders, 7:00 AM: opened a new screen or dialog
-
-- Settings > Notification settings: opened another app (com.android.settings)
-
-![Settings > About Notification settings](shots/037-settings-about-notification-settings.png)  
-Settings > About Notification settings
-
-- Settings > About Notification settings: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/038-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/027-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/039-settings-your-data.png)  
-Settings > Your data
+![Settings > Plenty Connect > Sync now](shots/028-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/040-settings-recycle-bin.png)  
-Settings > Recycle bin
+![Settings > Plenty Connect > Settings](shots/029-settings-plenty-connect-settings.png)  
+Settings > Plenty Connect > Settings
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/041-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Plenty Connect > Settings > Plenty Connect](shots/030-settings-plenty-connect-settings-plenty-connect.png)  
+Settings > Plenty Connect > Settings > Plenty Connect
 
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/042-settings-privacy-and-security.png)  
-Settings > Privacy and security
+![Settings > Plenty Connect > Settings > Other ways to sync](shots/031-settings-plenty-connect-settings-other-ways-to-sync.png)  
+Settings > Plenty Connect > Settings > Other ways to sync
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Advanced](shots/043-settings-advanced.png)  
-Settings > Advanced
+![Settings > Plenty Connect > Settings > Your data](shots/032-settings-plenty-connect-settings-your-data.png)  
+Settings > Plenty Connect > Settings > Your data
 
-- Settings > Advanced: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
 
-- Settings > Help: opened another app (com.android.chrome)
+![Settings > Plenty Connect > Settings > Recycle bin](shots/033-settings-plenty-connect-settings-recycle-bin.png)  
+Settings > Plenty Connect > Settings > Recycle bin
 
-![Settings > About](shots/044-settings-about.png)  
-Settings > About
+- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
 
-- Settings > About: opened a new screen or dialog
+![Settings > Plenty Connect > Settings > Homes and spots](shots/034-settings-plenty-connect-settings-homes-and-spots.png)  
+Settings > Plenty Connect > Settings > Homes and spots
+
+- Settings > Plenty Connect > Settings > Homes and spots: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Plants and care](shots/035-settings-plenty-connect-settings-plants-and-care.png)  
+Settings > Plenty Connect > Settings > Plants and care
+
+- Settings > Plenty Connect > Settings > Plants and care: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Sources and AI](shots/036-settings-plenty-connect-settings-sources-and-ai.png)  
+Settings > Plenty Connect > Settings > Sources and AI
+
+- Settings > Plenty Connect > Settings > Sources and AI: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Notifications](shots/037-settings-plenty-connect-settings-notifications.png)  
+Settings > Plenty Connect > Settings > Notifications
+
+- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Permissions](shots/038-settings-plenty-connect-settings-permissions.png)  
+Settings > Plenty Connect > Settings > Permissions
+
+- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Make it yours](shots/039-settings-plenty-connect-settings-make-it-yours.png)  
+Settings > Plenty Connect > Settings > Make it yours
+
+- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Accessibility](shots/040-settings-plenty-connect-settings-accessibility.png)  
+Settings > Plenty Connect > Settings > Accessibility
+
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Language and region](shots/041-settings-plenty-connect-settings-language-and-region.png)  
+Settings > Plenty Connect > Settings > Language and region
+
+- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Format](shots/042-settings-plenty-connect-settings-format.png)  
+Settings > Plenty Connect > Settings > Format
+
+- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Privacy and security](shots/043-settings-plenty-connect-settings-privacy-and-security.png)  
+Settings > Plenty Connect > Settings > Privacy and security
+
+- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+
+- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+
+![Settings > Plenty Connect > Settings > About](shots/044-settings-plenty-connect-settings-about.png)  
+Settings > Plenty Connect > Settings > About
+
+- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+
+![Settings > Plenty Connect > Light meter](shots/045-settings-plenty-connect-light-meter.png)  
+Settings > Plenty Connect > Light meter
+
+- Settings > Plenty Connect > Light meter: opened a new screen or dialog
+
+- Settings > Plenty Connect > Light meter > Measure for 20 seconds: **nothing happened**
+
+- Settings > Plenty Connect > Light meter > Measure again: **nothing happened**
+
+![Settings > Plenty Connect > Light meter > Save to a spot](shots/046-settings-plenty-connect-light-meter-save-to-a-spot.png)  
+Settings > Plenty Connect > Light meter > Save to a spot
+
+- Settings > Plenty Connect > Light meter > Save to a spot: opened a new screen or dialog
+
+![Settings > Plenty Connect > Water calculator](shots/047-settings-plenty-connect-water-calculator.png)  
+Settings > Plenty Connect > Water calculator
+
+- Settings > Plenty Connect > Water calculator: opened a new screen or dialog
+
+![Settings > Plenty Connect > Water calculator > 10 cm](shots/048-settings-plenty-connect-water-calculator-10-cm.png)  
+Settings > Plenty Connect > Water calculator > 10 cm
+
+- Settings > Plenty Connect > Water calculator > 10 cm: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "on", null]], "records": {"planthomes": {"dev_FbaU415Y.": 1, "dev_VEm6QpG3.": 1}, "plants": {"dev_FbaU415Y.": 1, "dev_VEm6QpG3.": 1}}}
 
-![reinstalled: first open 1](shots/045-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/049-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/046-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/050-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/047-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/051-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/048-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/052-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "removed", "dev_w8DR_46tKZ09"], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_w8DR_46t.", "on", null]], "records": {"planthomes": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}, "plants": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}}}
 
-![reinstalled: main screen](shots/049-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/053-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/050-plenty-connect-page.png)  
+![Plenty Connect page](shots/054-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/051-left-plenty-connect.png)  
+![left Plenty Connect](shots/055-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
+![join screen](shots/056-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "removed", "dev_w8DR_46tKZ09"], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_w8DR_46t.", "on", null]], "records": {"planthomes": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}, "plants": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-Zs47eU
+Plenty Connect 0.20.1 on port 8787, data in /tmp/household-BH6RcY
 ```

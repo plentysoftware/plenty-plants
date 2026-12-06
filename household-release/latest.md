@@ -1,23 +1,15 @@
 # household-release: success
 
-- commit: 5c055b036bdbd24afc6bdb86340dcdd4a2a99d42
+- commit: d5028571eeb4ad159b0698b17c26d63a20f69cf5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47530250869
-- time: 2026-12-05T15:04:53Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47632771606
+- time: 2026-12-06T09:59:42Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
@@ -29,15 +21,20 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -48,10 +45,11 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossReleaseJavaWithJavac
@@ -66,7 +64,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796482177615.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796549996889.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -76,19 +74,17 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 40s
+BUILD SUCCESSFUL in 2m 55s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-plants/plenty-plants/.household/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
 Screen: normal, 1080x2400
 
 ## Plenty Connect app first
@@ -97,37 +93,41 @@ Screen: normal, 1080x2400
 
 ## light
 
-- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water In 4 days
+- light: main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+- light: tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+- light: tab Plants, tab 2 of 4: opened From your old phone (plant). From your old phone (home). Water in 4 days
 - light: tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 - light: tab Tools, tab 4 of 4: opened Pet and kid safety
-- Settings > Homes and spots, 2: opened a new screen or dialog
-- Settings > Homes and spots, 2 > Edit From your old phone (home): opened a new screen or dialog
-- Settings > Homes and spots, 2 > Lounge · Medium light: opened a new screen or dialog
-- Settings > Homes and spots, 2 > + Add a spot: opened a new screen or dialog
-- Settings > Homes and spots, 2 > Show this home on Today: changed something on the page
-- Settings > Homes and spots, 2 > Edit From your other phone (home): opened a new screen or dialog
-- Settings > Homes and spots, 2 > Add a home: opened a new screen or dialog
-- Settings > Plants and care: opened a new screen or dialog
-- Settings > Sources and AI: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Care reminders, 7:00 AM: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
 - Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+- Settings > Plenty Connect > Settings: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Homes and spots: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plants and care: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Sources and AI: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > Light meter: opened a new screen or dialog
+- Settings > Plenty Connect > Light meter > Measure for 20 seconds: **nothing happened**
+- Settings > Plenty Connect > Light meter > Measure again: **nothing happened**
+- Settings > Plenty Connect > Light meter > Save to a spot: opened a new screen or dialog
+- Settings > Plenty Connect > Water calculator: opened a new screen or dialog
+- Settings > Plenty Connect > Water calculator > 10 cm: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_OMSIYGXB.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_dOu85-Fy.", "removed", null], ["Work phone", "dev_NTgmTduN.", "on", null], ["Google sdk_gphone64_x86_64", "dev_OMSIYGXB.", "removed", "dev_v8kx1sKfG9Fk"], ["Google sdk_gphone64_x86_64", "dev_v8kx1sKf.", "on", null]], "records": {"planthomes": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}, "plants": {"dev_NTgmTduN.": 1, "dev_v8kx1sKf.": 1}}}
-0 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "on", null]], "records": {"planthomes": {"dev_FbaU415Y.": 1, "dev_VEm6QpG3.": 1}, "plants": {"dev_FbaU415Y.": 1, "dev_VEm6QpG3.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "removed", "dev_w8DR_46tKZ09"], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_w8DR_46t.", "on", null]], "records": {"planthomes": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}, "plants": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}}}
+- left and joined again: {"devices": [["s1:wwQmT_6G3sBADHCHR7a7U-MUkdketuEr7Vfo4DhreBSB0IMytA", "dev_ekNueVhM.", "removed", null], ["s1:lElHAGRDYJc6c1WbwqJmOrJCOEubkToHt5Pw1b6SEhJocPG-vcA", "dev_VEm6QpG3.", "on", null], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_FbaU415Y.", "removed", "dev_w8DR_46tKZ09"], ["s1:PvKLcSFSGZiY8m3CFI0jUQKAsiDALJ7Bvr_ntkrn0RejI6LndRI8VAFPMi4FiWqbYvmxliE9", "dev_w8DR_46t.", "on", null]], "records": {"planthomes": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}, "plants": {"dev_VEm6QpG3.": 1, "dev_w8DR_46t.": 1}}}
+2 problems
 ```
