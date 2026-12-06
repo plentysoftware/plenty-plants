@@ -335,7 +335,7 @@ class MainActivity : PlantsBaseActivity() {
             if (best == null || n < best.second) best = p to n
         }
         val b = best ?: return getString(R.string.pl_all_done_info)
-        return getString(R.string.pl_next_up, b.first.name, Bits.dueWords(this, b.second))
+        return getString(R.string.pl_next_up, b.first.name, Bits.dueWords(this, b.second).replaceFirstChar { it.lowercase() })
     }
 
     private fun dueCard(d: Care.Due): View = Bits.card(this) {
