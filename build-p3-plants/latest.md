@@ -1,9 +1,9 @@
 # build-p3-plants: success
 
-- commit: 7387b97f7539ed953e82e18ff61d77642a14662e
+- commit: 79e8a01e710039a99f511b6c70418a34794a0895
 - ref: p3-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47653777692
-- time: 2026-12-06T13:25:47Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47654261712
+- time: 2026-12-06T13:26:16Z
 
 ## Errors
 ```
@@ -98,10 +98,10 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:192:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsSync.kt:330:68 Unnecessary safe call on a non-null receiver of type 'JsonObject'.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
+> Task :app:mergeLibDexFossDebug
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
@@ -114,7 +114,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796563388246.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796563387967.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -124,10 +124,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 26s
+BUILD SUCCESSFUL in 2m 56s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:29.844Z" hostname="runnervm5g69j" time="0.064">
-<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:29.910Z" hostname="runnervm5g69j" time="0.002">
-<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:29.916Z" hostname="runnervm5g69j" time="0.063">
+<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.048Z" hostname="runnervm5g69j" time="0.058">
+<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.109Z" hostname="runnervm5g69j" time="0.003">
+<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.117Z" hostname="runnervm5g69j" time="0.074">
 ```
