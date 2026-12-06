@@ -1,9 +1,9 @@
 # build-p3-plants: success
 
-- commit: 79e8a01e710039a99f511b6c70418a34794a0895
+- commit: 3dd9c432376e4cd6c97349a792696e71dcfd8edc
 - ref: p3-plants
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47654261712
-- time: 2026-12-06T13:26:16Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47656363441
+- time: 2026-12-06T14:16:27Z
 
 ## Errors
 ```
@@ -89,8 +89,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
@@ -101,20 +101,20 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
-> Task :app:mergeLibDexFossDebug
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:mergeLibDexFossDebug
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796563387967.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796566435005.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -124,10 +124,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 56s
+BUILD SUCCESSFUL in 2m 20s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.048Z" hostname="runnervm5g69j" time="0.058">
-<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.109Z" hostname="runnervm5g69j" time="0.003">
-<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:25:59.117Z" hostname="runnervm5g69j" time="0.074">
+<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:16:10.140Z" hostname="runnervm5g69j" time="0.054">
+<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:16:10.197Z" hostname="runnervm5g69j" time="0.002">
+<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:16:10.205Z" hostname="runnervm5g69j" time="0.058">
 ```
