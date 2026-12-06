@@ -97,11 +97,15 @@ object Sources {
      * update doesn't quietly stop its weather or Wikipedia. A new install starts with the online ones off.
      */
     fun keepOldDefaults(c: Context, hadData: Boolean) {
+        // the marker is kept with the keys (this phone only), so Reset all settings doesn't bring the old defaults back;
+        // reading that file also moves the keys out of the settings, before anything can save settings to a file
+        val k = keys(c)
+        if (k.getBoolean("set_020", false)) return
         val p = prefs(c)
-        if (p.getBoolean("was_set_020", false)) return
         val e = p.edit()
         if (hadData) ONLINE.forEach { id -> if (!p.contains("on_$id")) e.putBoolean("on_$id", true) }
-        e.putBoolean("was_set_020", true).apply()
+        e.commit()
+        k.edit().putBoolean("set_020", true).apply()
     }
 
     /** This file's settings with their defaults, for settings files and phone sync. */

@@ -47,5 +47,5 @@ adb shell rm -f /data/local/tmp/plants-seed.json
 # show the seeded home on Today
 adb shell run-as "$PKG" sh -c "'mkdir -p shared_prefs; [ -f shared_prefs/plenty_plants.xml ] || printf \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><map><string name=\\\"home\\\">seed-home</string></map>\" > shared_prefs/plenty_plants.xml'" || true
 # weather and Wikipedia switched on (online sources start off), so the screens with them are checked too
-adb shell run-as "$PKG" sh -c "'mkdir -p shared_prefs; [ -f shared_prefs/plenty_plants_sources.xml ] || printf \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><map><boolean name=\\\"on_weather-openmeteo\\\" value=\\\"true\\\" /><boolean name=\\\"on_info-wikipedia\\\" value=\\\"true\\\" /><boolean name=\\\"was_set_020\\\" value=\\\"true\\\" /></map>\" > shared_prefs/plenty_plants_sources.xml'" || true
+adb shell run-as "$PKG" sh -c "'mkdir -p shared_prefs; [ -f shared_prefs/plenty_plants_sources.xml ] || printf \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><map><boolean name=\\\"on_weather-openmeteo\\\" value=\\\"true\\\" /><boolean name=\\\"on_info-wikipedia\\\" value=\\\"true\\\" /></map>\" > shared_prefs/plenty_plants_sources.xml'" || true
 echo "seeded"

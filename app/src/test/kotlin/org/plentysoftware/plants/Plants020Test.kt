@@ -108,7 +108,6 @@ class Plants020Test {
         for (k in listOf("custom", "plantnet_key", "ai_key", "ai_url")) assertFalse(k, s.containsKey(k))
         assertTrue(PlentySettingsRules.isSecret("plantnet_key"))
         assertTrue(PlentySettingsRules.isSecret("ai_url"))
-        assertTrue("this phone only", PlentySettingsRules.isThisPhoneOnly("was_set_020"))
     }
 
     @Test
