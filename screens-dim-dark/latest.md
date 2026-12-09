@@ -1,16 +1,15 @@
 # screens-dim-dark: success
 
-- commit: 3dd9c432376e4cd6c97349a792696e71dcfd8edc
+- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47686103734
-- time: 2026-12-06T21:10:22Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210369
+- time: 2026-12-09T17:52:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
@@ -47,12 +46,12 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -74,19 +73,19 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/plenty-apps/commons/src/
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/LightMeterActivity.kt:220:14 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:192:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsApp.kt:194:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/plentysoftware/plants/PlantsSync.kt:330:68 Unnecessary safe call on a non-null receiver of type 'JsonObject'.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796586338657.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796831937723.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -96,7 +95,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 43s
+BUILD SUCCESSFUL in 2m 45s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -113,6 +112,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Homes and spots: opened a new screen
 - Settings > Plants and care: opened a new screen

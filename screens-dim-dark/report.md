@@ -128,64 +128,69 @@ Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/034-settings-recycle-bin.png)  
+![Settings > Backups](shots/034-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Recycle bin](shots/035-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Homes and spots](shots/035-settings-homes-and-spots.png)  
+![Settings > Homes and spots](shots/036-settings-homes-and-spots.png)  
 Settings > Homes and spots
 
 - Settings > Homes and spots: opened a new screen
 
-![Settings > Plants and care](shots/036-settings-plants-and-care.png)  
+![Settings > Plants and care](shots/037-settings-plants-and-care.png)  
 Settings > Plants and care
 
 - Settings > Plants and care: opened a new screen
 
-![Settings > Sources and AI](shots/037-settings-sources-and-ai.png)  
+![Settings > Sources and AI](shots/038-settings-sources-and-ai.png)  
 Settings > Sources and AI
 
 - Settings > Sources and AI: opened a new screen
 
-![Settings > Notifications](shots/038-settings-notifications.png)  
+![Settings > Notifications](shots/039-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/039-settings-permissions.png)  
+![Settings > Permissions](shots/040-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/040-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/041-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/041-settings-accessibility.png)  
+![Settings > Accessibility](shots/042-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/042-settings-language-and-region.png)  
+![Settings > Language and region](shots/043-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/043-settings-format.png)  
+![Settings > Format](shots/044-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/044-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/045-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/045-settings-about.png)  
+![Settings > About](shots/046-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -194,5 +199,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/046-app-drawer.png)  
+![app drawer](shots/047-app-drawer.png)  
 app drawer
