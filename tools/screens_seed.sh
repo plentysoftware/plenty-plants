@@ -5,7 +5,9 @@
 set -euo pipefail
 PKG="${PLENTY_PKG:?}"
 # a release build can't be written to from adb: nothing to add (the check runs with the app as a new person sees it)
-if ! adb shell run-as "$PKG" true >/dev/null 2>&1; then echo "not a debug build: no test data"; exit 0; fi
+# (adb shell's exit code isn't always run-as's, so the words are checked too)
+probe="$(adb shell run-as "$PKG" echo ok 2>&1 || true)"
+if [ "$(echo "$probe" | tr -d '\r')" != "ok" ]; then echo "not a debug build: no test data"; exit 0; fi
 adb shell am force-stop "$PKG"
 python3 - > /tmp/plants-seed.json <<'PY'
 import json, time, uuid

@@ -66,6 +66,7 @@ class PlantsSettingsActivity : PlantsBaseActivity() {
             context = this,
             icon = R.drawable.pl_ic_plants,
             description = s(R.string.ps_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection(
                     // where plants live first, then how they're cared for, then where answers come from

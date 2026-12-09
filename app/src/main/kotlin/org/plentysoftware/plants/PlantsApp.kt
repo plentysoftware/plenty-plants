@@ -36,6 +36,8 @@ class PlantsApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.bin.PlentyBin.restorers[PlantStore.HOME_BIN_KIND] = { c, e -> PlantStore.get(c).restoreHome(e.data) }
         // Settings > Your data
         org.plentysoftware.share.PlentyData.app = PlantsData
+        // scheduled backups (Settings › Backups): the same export as Your data's
+        org.plentysoftware.share.PlentyBackups.schedule(this)
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> PlantsSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> PlantsSync.forget(c) }
