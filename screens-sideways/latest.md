@@ -1,19 +1,15 @@
 # screens-sideways: success
 
-- commit: 3dd9c432376e4cd6c97349a792696e71dcfd8edc
+- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47686103734
-- time: 2026-12-06T22:09:41Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210369
+- time: 2026-12-09T18:16:52Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > Daily reminder: changed something on the page
-- Settings > Notifications > About Daily reminder: opened a dialog
-- Settings > Notifications > Time, 7:00 AM: opened a dialog
-- Settings > Notifications > Away mode, Off: opened a new screen
 - Settings > Notifications > About Away mode: opened a dialog
 - Settings > Notifications > Show today's reminder now: opened a dialog
 - Settings > Notifications > About Show today's reminder now: opened a dialog
@@ -76,7 +72,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -89,16 +85,18 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (5): changed something on the page
+- Settings > About > Version, 0.20.4 (6): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
 - Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 - Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
-- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened a web page in the browser
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
 - Settings > About > iNaturalist (link): opened another app (com.android.chrome)
 - Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
@@ -109,10 +107,12 @@
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): tab All spots: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Homes and spots: opened a new screen
 - Settings > Plants and care: opened a new screen
