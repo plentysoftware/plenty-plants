@@ -1,27 +1,26 @@
 # household: success
 
-- commit: 3dd9c432376e4cd6c97349a792696e71dcfd8edc
+- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/47686103700
-- time: 2026-12-06T20:29:56Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210223
+- time: 2026-12-09T15:57:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
-- Settings > Your data > Move to a new phone > Share: opened a dialog
-- Settings > Your data > Move to a new phone > About Share: opened a dialog
-- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
-- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
-- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
-- Settings > Your data > Move to a new phone > About From a file: opened a dialog
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
-- Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Homes and spots: opened a new screen
 - Settings > Homes and spots > Edit From your old phone (home): opened a dialog
@@ -111,6 +110,7 @@
 - Settings > Notifications > Time, 7:00 AM: opened a dialog
 - Settings > Notifications > Away mode, Off: opened a new screen
 - Settings > Notifications > Away mode, Off > 3 days: opened a new screen
+- Settings > Notifications > Away mode, Off > Recycle bin: opened a new screen
 - Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
 - Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
 - Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:pE4YLGRZAhXsuXpslXTEYpkACmjbOXPcUQmhJItIyaBpBslL7g", "dev_0zyBrxJU.", "removed", null], ["s1:ul_bT0HRzbZIsfeVBMXnA5t4N94FB5ItNfx64E8WvdgFUhe2rMY", "dev_A9J1o0NR.", "on", null], ["s1:D8g6zjupl7oOcHR9kgmTxGYLW5B6MDt3mglOqnadfx_SFkpvD0oPi3TGrNjfCQyoz05y4q2m", "dev_GA-HMYAT.", "on", null]], "records": {"planthomes": {"dev_A9J1o0NR.": 1, "dev_GA-HMYAT.": 1}, "plants": {"dev_A9J1o0NR.": 1, "dev_GA-HMYAT.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:pE4YLGRZAhXsuXpslXTEYpkACmjbOXPcUQmhJItIyaBpBslL7g", "dev_0zyBrxJU.", "removed", null], ["s1:ul_bT0HRzbZIsfeVBMXnA5t4N94FB5ItNfx64E8WvdgFUhe2rMY", "dev_A9J1o0NR.", "on", null], ["s1:D8g6zjupl7oOcHR9kgmTxGYLW5B6MDt3mglOqnadfx_SFkpvD0oPi3TGrNjfCQyoz05y4q2m", "dev_GA-HMYAT.", "removed", "dev_s3_E5OFqM1pY"], ["s1:D8g6zjupl7oOcHR9kgmTxGYLW5B6MDt3mglOqnadfx_SFkpvD0oPi3TGrNjfCQyoz05y4q2m", "dev_s3_E5OFq.", "on", null]], "records": {"planthomes": {"dev_A9J1o0NR.": 1, "dev_s3_E5OFq.": 1}, "plants": {"dev_A9J1o0NR.": 1, "dev_s3_E5OFq.": 1}}}
-- left and joined again: {"devices": [["s1:pE4YLGRZAhXsuXpslXTEYpkACmjbOXPcUQmhJItIyaBpBslL7g", "dev_0zyBrxJU.", "removed", null], ["s1:ul_bT0HRzbZIsfeVBMXnA5t4N94FB5ItNfx64E8WvdgFUhe2rMY", "dev_A9J1o0NR.", "on", null], ["s1:D8g6zjupl7oOcHR9kgmTxGYLW5B6MDt3mglOqnadfx_SFkpvD0oPi3TGrNjfCQyoz05y4q2m", "dev_GA-HMYAT.", "removed", "dev_s3_E5OFqM1pY"], ["s1:D8g6zjupl7oOcHR9kgmTxGYLW5B6MDt3mglOqnadfx_SFkpvD0oPi3TGrNjfCQyoz05y4q2m", "dev_s3_E5OFq.", "on", null]], "records": {"planthomes": {"dev_A9J1o0NR.": 1, "dev_s3_E5OFq.": 1}, "plants": {"dev_A9J1o0NR.": 1, "dev_s3_E5OFq.": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:R-C2sl7xJsuc2cEg35gosgYmzjXVpKcNX_cX8Ympue4Uyo2yOw", "dev_nqKSl1oc.", "removed", null], ["s1:dWbbnkyT2rC1V14yLBQkv8X4pbD1ZrkcHe3aJQqVEAIoPEKE9VY", "dev_43GdjPrI.", "on", null], ["s1:b-ZTnksSDEumGQ0AxpDw3ZujoqqMDV-_4bJpjPmQohFuWc-thHFBg32zjhoXMCTFDnWp7Izi", "dev_pen1IrSu.", "on", null]], "records": {"planthomes": {"dev_43GdjPrI.": 1, "dev_pen1IrSu.": 1}, "plants": {"dev_43GdjPrI.": 1, "dev_pen1IrSu.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:R-C2sl7xJsuc2cEg35gosgYmzjXVpKcNX_cX8Ympue4Uyo2yOw", "dev_nqKSl1oc.", "removed", null], ["s1:dWbbnkyT2rC1V14yLBQkv8X4pbD1ZrkcHe3aJQqVEAIoPEKE9VY", "dev_43GdjPrI.", "on", null], ["s1:b-ZTnksSDEumGQ0AxpDw3ZujoqqMDV-_4bJpjPmQohFuWc-thHFBg32zjhoXMCTFDnWp7Izi", "dev_pen1IrSu.", "removed", "dev_uiTCM-DJ1lQX"], ["s1:b-ZTnksSDEumGQ0AxpDw3ZujoqqMDV-_4bJpjPmQohFuWc-thHFBg32zjhoXMCTFDnWp7Izi", "dev_uiTCM-DJ.", "on", null]], "records": {"planthomes": {"dev_43GdjPrI.": 1, "dev_uiTCM-DJ.": 1}, "plants": {"dev_43GdjPrI.": 1, "dev_uiTCM-DJ.": 1}}}
+- left and joined again: {"devices": [["s1:R-C2sl7xJsuc2cEg35gosgYmzjXVpKcNX_cX8Ympue4Uyo2yOw", "dev_nqKSl1oc.", "removed", null], ["s1:dWbbnkyT2rC1V14yLBQkv8X4pbD1ZrkcHe3aJQqVEAIoPEKE9VY", "dev_43GdjPrI.", "on", null], ["s1:b-ZTnksSDEumGQ0AxpDw3ZujoqqMDV-_4bJpjPmQohFuWc-thHFBg32zjhoXMCTFDnWp7Izi", "dev_pen1IrSu.", "removed", "dev_uiTCM-DJ1lQX"], ["s1:b-ZTnksSDEumGQ0AxpDw3ZujoqqMDV-_4bJpjPmQohFuWc-thHFBg32zjhoXMCTFDnWp7Izi", "dev_uiTCM-DJ.", "on", null]], "records": {"planthomes": {"dev_43GdjPrI.": 1, "dev_uiTCM-DJ.": 1}, "plants": {"dev_43GdjPrI.": 1, "dev_uiTCM-DJ.": 1}}}
+0 problems
 ```
