@@ -1,8 +1,6 @@
-**Plenty Plants 0.20.1 (beta)** is a small fix-up of 0.20.0.
+**Plenty Plants  0.20.4 (beta)**
 
-- **Pot sizes and water follow Format.** With imperial units (Settings › Format), pot sizes show and are typed in inches, the water calculator gives fluid ounces, and the care tips say inches. Plants still keeps everything in metric, so switching back changes nothing.
-- **Says which plant or home didn't sync, and why.** If your Plenty Connect server doesn't keep one (your space is full, it has too many photos, or it can only be kept private), the Plenty Connect page names it and gives the reason in plain words, and says how many more there were.
-- **The home you're looking at stays on this phone**, so your other phone keeps showing its own.
-- **From the shared Plenty code:** long setting names and values wrap instead of being cut off, hints in text boxes are easier to read, the last settings row stays clear of a tablet's taskbar, About says "Version copied" when you tap the version, and Sync with your other phone copes better with a lot of photos at once.
-
-Nothing on your phone or your server is changed or removed. Works with Plenty Connect 0.20.0 and later.
+- **Backups:** Settings › Backups makes a copy of your plants, homes, spots, care journals and photos every day or week, to a folder you pick, locked with your backup password. A locked copy can go to Plenty Connect too.
+- Your settings are kept on your Plenty Connect server, privately (needs Plenty Connect 0.21.3): a new phone gets them back, and a change on one phone reaches your others.
+- About has a Privacy row, the same in every Plenty app.
+- Sync now says when it's done, and big backups, exports and moves never run the phone out of memory.
