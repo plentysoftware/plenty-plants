@@ -1,9 +1,9 @@
 # build: success
 
-- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
+- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325209893
-- time: 2026-12-09T16:50:39Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176086832
+- time: 2026-12-13T23:47:54Z
 
 ## Errors
 ```
@@ -101,11 +101,11 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:bundleFossDebugClassesToRuntimeJar
-> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeLibDexFossDebug
+> Task :app:dexBuilderFossDebug
+> Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
@@ -114,7 +114,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796834845079.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797205495890.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -124,10 +124,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 15s
+BUILD SUCCESSFUL in 2m
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:49:35.398Z" hostname="runnervm5g69j" time="0.063">
-<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:49:35.465Z" hostname="runnervm5g69j" time="0.002">
-<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:49:35.471Z" hostname="runnervm5g69j" time="0.06">
+<testsuite name="org.plentysoftware.plants.ModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-13T23:46:50.973Z" hostname="ip-10-0-142-117" time="0.046">
+<testsuite name="org.plentysoftware.plants.Plants0201Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-13T23:46:51.020Z" hostname="ip-10-0-142-117" time="0.001">
+<testsuite name="org.plentysoftware.plants.Plants020Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-13T23:46:51.024Z" hostname="ip-10-0-142-117" time="0.044">
 ```
