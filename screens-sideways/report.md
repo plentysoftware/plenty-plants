@@ -657,10 +657,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/131-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/131-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/132-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -738,7 +738,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -747,19 +747,19 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened a web page in the browser
 
 - Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 
 - Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
 
-- Settings > About > Wikipedia (CC BY-SA 4.0): opened a web page in the browser
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
 
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
 
 - Settings > About > iNaturalist (link): opened another app (com.android.chrome)
 
-- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
+- Settings > About > ASPCA plant list (link): opened a web page in the browser
 
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 

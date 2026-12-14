@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
+- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210369
-- time: 2026-12-09T18:16:52Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176087151
+- time: 2026-12-14T04:06:02Z
 
 ## Errors
 ```
@@ -72,7 +72,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -90,16 +90,16 @@
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
 - Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened a web page in the browser
 - Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 - Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
-- Settings > About > Wikipedia (CC BY-SA 4.0): opened a web page in the browser
+- Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
 - Settings > About > iNaturalist (link): opened another app (com.android.chrome)
-- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
+- Settings > About > ASPCA plant list (link): opened a web page in the browser
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 - Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
