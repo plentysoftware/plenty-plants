@@ -719,10 +719,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/149-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/149-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/150-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -811,7 +811,7 @@ Settings > About > About Fossify
 
 - Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
 
-- Settings > About > Pl@ntNet (with your own key): opened a web page in the browser
+- Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 
 - Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
 
@@ -819,9 +819,9 @@ Settings > About > About Fossify
 
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
 
-- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
+- Settings > About > iNaturalist (link): opened a web page in the browser
 
-- Settings > About > ASPCA plant list (link): opened a web page in the browser
+- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
 
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 
@@ -836,148 +836,182 @@ Settings > About > About Fossify
 ![dark (true black): first open 1](shots/165-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
+![dark (true black): first open 2](shots/166-dark-true-black-first-open-2.png)  
+dark (true black): first open 2
+
+![dark (true black): first open 3](shots/167-dark-true-black-first-open-3.png)  
+dark (true black): first open 3
+
+![dark (true black): first open 4](shots/168-dark-true-black-first-open-4.png)  
+dark (true black): first open 4
+
+![dark (true black): first open 5](shots/169-dark-true-black-first-open-5.png)  
+dark (true black): first open 5
+
 - test data from tools/screens_seed.sh: added
 
-![dark (true black): main screen](shots/166-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/170-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Today, tab 1 of 4](shots/167-dark-true-black-tab-today-tab-1-of-4.png)  
+![dark (true black): main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/171-dark-true-black-main-screen-weather-is-off-turn-it-on-for-ra.png)  
+dark (true black): main screen: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late](shots/172-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late
+
+- dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
+
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Edit (changed)](shots/173-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Edit (changed)
+
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Share with someone (changed)](shots/174-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Share with someone (changed)
+
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > More (changed)](shots/175-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > More (changed)
+
+![dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Add a photo (changed)](shots/176-dark-true-black-main-screen-boston-fern-water-bedroom-1-day-.png)  
+dark (true black): main screen: Boston fern. Water · Bedroom · 1 day late > Add a photo (changed)
+
+![dark (true black): tab Today, tab 1 of 4](shots/177-dark-true-black-tab-today-tab-1-of-4.png)  
 dark (true black): tab Today, tab 1 of 4
 
-![dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/168-dark-true-black-tab-today-tab-1-of-4-weather-is-off-turn-it-.png)  
+![dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.](shots/178-dark-true-black-tab-today-tab-1-of-4-weather-is-off-turn-it-.png)  
 dark (true black): tab Today, tab 1 of 4: Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
 - dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 
-![dark (true black): tab Plants, tab 2 of 4](shots/169-dark-true-black-tab-plants-tab-2-of-4.png)  
+![dark (true black): tab Plants, tab 2 of 4](shots/179-dark-true-black-tab-plants-tab-2-of-4.png)  
 dark (true black): tab Plants, tab 2 of 4
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care](shots/170-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care](shots/180-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care
 
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)](shots/171-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)](shots/181-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Edit (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)](shots/172-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)](shots/182-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Share with someone (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)](shots/173-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)](shots/183-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > More (changed)
 
-![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)](shots/174-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
+![dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)](shots/184-dark-true-black-tab-plants-tab-2-of-4-basil-home-needs-care-.png)  
 dark (true black): tab Plants, tab 2 of 4: Basil. Home. Needs care > Add a photo (changed)
 
-![dark (true black): tab Scan, tab 3 of 4](shots/175-dark-true-black-tab-scan-tab-3-of-4.png)  
+![dark (true black): tab Scan, tab 3 of 4](shots/185-dark-true-black-tab-scan-tab-3-of-4.png)  
 dark (true black): tab Scan, tab 3 of 4
 
-![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/176-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
+![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it](shots/186-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
 dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it
 
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
 
-![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/177-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
+![dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)](shots/187-dark-true-black-tab-scan-tab-3-of-4-diagnose-a-plant-work-ou.png)  
 dark (true black): tab Scan, tab 3 of 4: Diagnose a plant. Work out what's wrong and how to fix it > A plant that isn't in my list (changed)
 
-![dark (true black): tab Tools, tab 4 of 4](shots/178-dark-true-black-tab-tools-tab-4-of-4.png)  
+![dark (true black): tab Tools, tab 4 of 4](shots/188-dark-true-black-tab-tools-tab-4-of-4.png)  
 dark (true black): tab Tools, tab 4 of 4
 
-![dark (true black): tab Tools, tab 4 of 4: Light meter](shots/179-dark-true-black-tab-tools-tab-4-of-4-light-meter.png)  
+![dark (true black): tab Tools, tab 4 of 4: Light meter](shots/189-dark-true-black-tab-tools-tab-4-of-4-light-meter.png)  
 dark (true black): tab Tools, tab 4 of 4: Light meter
 
 - dark (true black): tab Tools, tab 4 of 4: opened Light meter
 
-![dark (true black): top bar Light meter](shots/180-dark-true-black-top-bar-light-meter.png)  
+![dark (true black): top bar Light meter](shots/190-dark-true-black-top-bar-light-meter.png)  
 dark (true black): top bar Light meter
 
-![dark (true black): top bar Water calculator](shots/181-dark-true-black-top-bar-water-calculator.png)  
+![dark (true black): top bar Water calculator](shots/191-dark-true-black-top-bar-water-calculator.png)  
 dark (true black): top bar Water calculator
 
-![dark (true black): top bar Repot checker](shots/182-dark-true-black-top-bar-repot-checker.png)  
+![dark (true black): top bar Repot checker](shots/192-dark-true-black-top-bar-repot-checker.png)  
 dark (true black): top bar Repot checker
 
-![dark (true black): settings](shots/183-dark-true-black-settings.png)  
+![dark (true black): settings](shots/193-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/184-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/194-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/185-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/195-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/186-settings-your-data.png)  
+![Settings > Your data](shots/196-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/187-settings-backups.png)  
+![Settings > Backups](shots/197-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/188-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/198-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Homes and spots](shots/189-settings-homes-and-spots.png)  
+![Settings > Homes and spots](shots/199-settings-homes-and-spots.png)  
 Settings > Homes and spots
 
 - Settings > Homes and spots: opened a new screen
 
-![Settings > Plants and care](shots/190-settings-plants-and-care.png)  
+![Settings > Plants and care](shots/200-settings-plants-and-care.png)  
 Settings > Plants and care
 
 - Settings > Plants and care: opened a new screen
 
-![Settings > Sources and AI](shots/191-settings-sources-and-ai.png)  
+![Settings > Sources and AI](shots/201-settings-sources-and-ai.png)  
 Settings > Sources and AI
 
 - Settings > Sources and AI: opened a new screen
 
-![Settings > Notifications](shots/192-settings-notifications.png)  
+![Settings > Notifications](shots/202-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/193-settings-permissions.png)  
+![Settings > Permissions](shots/203-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/194-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/204-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/195-settings-accessibility.png)  
+![Settings > Accessibility](shots/205-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/196-settings-language-and-region.png)  
+![Settings > Language and region](shots/206-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/197-settings-format.png)  
+![Settings > Format](shots/207-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/198-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/208-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/199-settings-about.png)  
+![Settings > About](shots/209-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -986,5 +1020,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/200-app-drawer.png)  
+![app drawer](shots/210-app-drawer.png)  
 app drawer

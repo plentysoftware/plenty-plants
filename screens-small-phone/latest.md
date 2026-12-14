@@ -1,17 +1,15 @@
 # screens-small-phone: success
 
-- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
+- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210369
-- time: 2026-12-09T17:03:33Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176087151
+- time: 2026-12-14T04:07:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > About Show today's reminder now: opened a dialog
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a dialog
 - Settings > Permissions: opened a new screen
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
@@ -70,7 +68,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -92,12 +90,12 @@
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
-- Settings > About > Pl@ntNet (with your own key): opened a web page in the browser
+- Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 - Settings > About > Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
 - Settings > About > Wikipedia (CC BY-SA 4.0): opened another app (com.android.chrome)
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
-- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
-- Settings > About > ASPCA plant list (link): opened a web page in the browser
+- Settings > About > iNaturalist (link): opened a web page in the browser
+- Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 - Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
@@ -105,6 +103,8 @@
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
+- dark (true black): main screen: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
+- dark (true black): main screen: opened Boston fern. Water · Bedroom · 1 day late
 - dark (true black): tab Today, tab 1 of 4: opened Weather is off. Turn it on for rain skips, hot days and Diagnose. Tap to see what it sends.
 - dark (true black): tab Plants, tab 2 of 4: opened Basil. Home. Needs care
 - dark (true black): tab Scan, tab 3 of 4: opened Diagnose a plant. Work out what's wrong and how to fix it
