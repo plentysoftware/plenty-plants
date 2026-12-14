@@ -778,59 +778,64 @@ Settings > Notifications > Away mode, Off > 3 days
 
 - Settings > Notifications > Away mode, Off > 3 days: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Homes and spots](shots/160-settings-notifications-away-mode-off-homes-and-spots.png)  
+![Settings > Notifications > Away mode, Off > Recycle bin](shots/160-settings-notifications-away-mode-off-recycle-bin.png)  
+Settings > Notifications > Away mode, Off > Recycle bin
+
+- Settings > Notifications > Away mode, Off > Recycle bin: opened a new screen
+
+![Settings > Notifications > Away mode, Off > Homes and spots](shots/161-settings-notifications-away-mode-off-homes-and-spots.png)  
 Settings > Notifications > Away mode, Off > Homes and spots
 
 - Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Plants and care](shots/161-settings-notifications-away-mode-off-plants-and-care.png)  
+![Settings > Notifications > Away mode, Off > Plants and care](shots/162-settings-notifications-away-mode-off-plants-and-care.png)  
 Settings > Notifications > Away mode, Off > Plants and care
 
 - Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Sources and AI](shots/162-settings-notifications-away-mode-off-sources-and-ai.png)  
+![Settings > Notifications > Away mode, Off > Sources and AI](shots/163-settings-notifications-away-mode-off-sources-and-ai.png)  
 Settings > Notifications > Away mode, Off > Sources and AI
 
 - Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Notifications](shots/163-settings-notifications-away-mode-off-notifications.png)  
+![Settings > Notifications > Away mode, Off > Notifications](shots/164-settings-notifications-away-mode-off-notifications.png)  
 Settings > Notifications > Away mode, Off > Notifications
 
 - Settings > Notifications > Away mode, Off > Notifications: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Permissions](shots/164-settings-notifications-away-mode-off-permissions.png)  
+![Settings > Notifications > Away mode, Off > Permissions](shots/165-settings-notifications-away-mode-off-permissions.png)  
 Settings > Notifications > Away mode, Off > Permissions
 
 - Settings > Notifications > Away mode, Off > Permissions: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Make it yours](shots/165-settings-notifications-away-mode-off-make-it-yours.png)  
+![Settings > Notifications > Away mode, Off > Make it yours](shots/166-settings-notifications-away-mode-off-make-it-yours.png)  
 Settings > Notifications > Away mode, Off > Make it yours
 
 - Settings > Notifications > Away mode, Off > Make it yours: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Accessibility](shots/166-settings-notifications-away-mode-off-accessibility.png)  
+![Settings > Notifications > Away mode, Off > Accessibility](shots/167-settings-notifications-away-mode-off-accessibility.png)  
 Settings > Notifications > Away mode, Off > Accessibility
 
 - Settings > Notifications > Away mode, Off > Accessibility: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Language and region](shots/167-settings-notifications-away-mode-off-language-and-region.png)  
+![Settings > Notifications > Away mode, Off > Language and region](shots/168-settings-notifications-away-mode-off-language-and-region.png)  
 Settings > Notifications > Away mode, Off > Language and region
 
 - Settings > Notifications > Away mode, Off > Language and region: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Format](shots/168-settings-notifications-away-mode-off-format.png)  
+![Settings > Notifications > Away mode, Off > Format](shots/169-settings-notifications-away-mode-off-format.png)  
 Settings > Notifications > Away mode, Off > Format
 
 - Settings > Notifications > Away mode, Off > Format: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Privacy and security](shots/169-settings-notifications-away-mode-off-privacy-and-security.png)  
+![Settings > Notifications > Away mode, Off > Privacy and security](shots/170-settings-notifications-away-mode-off-privacy-and-security.png)  
 Settings > Notifications > Away mode, Off > Privacy and security
 
 - Settings > Notifications > Away mode, Off > Privacy and security: opened a new screen
 
-- Settings > Notifications > Away mode, Off > Help: opened another app (com.android.chrome)
+- Settings > Notifications > Away mode, Off > Help: opened a web page in the browser
 
-![Settings > Notifications > Away mode, Off > About](shots/170-settings-notifications-away-mode-off-about.png)  
+![Settings > Notifications > Away mode, Off > About](shots/171-settings-notifications-away-mode-off-about.png)  
 Settings > Notifications > Away mode, Off > About
 
 - Settings > Notifications > Away mode, Off > About: opened a new screen
@@ -839,35 +844,35 @@ Settings > Notifications > Away mode, Off > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "on", null]], "records": {"planthomes": {"dev_dzbhJhWr.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_dzbhJhWr.": 1, "dev_xCRnVzoR.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "on", null]], "records": {"planthomes": {"dev_cYfF4Z_E.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_cYfF4Z_E.": 1, "dev_n6qfzrEm.": 1}}}
 
-![reinstalled: first open 1](shots/171-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/172-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/172-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/173-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/173-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/174-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/174-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/175-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "removed", "dev_gRQUnmrW-yjL"], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_gRQUnmrW.", "on", null]], "records": {"planthomes": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "removed", "dev_jmc0qzPlCuTB"], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_jmc0qzPl.", "on", null]], "records": {"planthomes": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}}}
 
-![reinstalled: main screen](shots/175-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/176-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/176-plenty-connect-page.png)  
+![Plenty Connect page](shots/177-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/177-left-plenty-connect.png)  
+![left Plenty Connect](shots/178-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/178-join-screen.png)  
+![join screen](shots/179-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "removed", "dev_gRQUnmrW-yjL"], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_gRQUnmrW.", "on", null]], "records": {"planthomes": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}}}
+- left and joined again: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "removed", "dev_jmc0qzPlCuTB"], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_jmc0qzPl.", "on", null]], "records": {"planthomes": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -885,5 +890,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.21.3 on port 8787, data in /tmp/household-Hw4Wsy
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-RJpngo
 ```

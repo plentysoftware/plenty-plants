@@ -1,16 +1,15 @@
 # household-release: success
 
-- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
+- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210223
-- time: 2026-12-09T15:47:40Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176087096
+- time: 2026-12-14T03:03:13Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
 - Settings > Backups > About Backup folder: opened a dialog
@@ -111,6 +110,7 @@
 - Settings > Notifications > Time, 7:00 AM: opened a dialog
 - Settings > Notifications > Away mode, Off: opened a new screen
 - Settings > Notifications > Away mode, Off > 3 days: opened a new screen
+- Settings > Notifications > Away mode, Off > Recycle bin: opened a new screen
 - Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
 - Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
 - Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
@@ -121,13 +121,13 @@
 - Settings > Notifications > Away mode, Off > Language and region: opened a new screen
 - Settings > Notifications > Away mode, Off > Format: opened a new screen
 - Settings > Notifications > Away mode, Off > Privacy and security: opened a new screen
-- Settings > Notifications > Away mode, Off > Help: opened another app (com.android.chrome)
+- Settings > Notifications > Away mode, Off > Help: opened a web page in the browser
 - Settings > Notifications > Away mode, Off > About: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "on", null]], "records": {"planthomes": {"dev_dzbhJhWr.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_dzbhJhWr.": 1, "dev_xCRnVzoR.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "removed", "dev_gRQUnmrW-yjL"], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_gRQUnmrW.", "on", null]], "records": {"planthomes": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}}}
-- left and joined again: {"devices": [["s1:wnrEyw-EoYV31MsXoPH0KOPYeUXOU1MoQSwmbz6ENON9AH4Kpw", "dev_ZnTBptE9.", "removed", null], ["s1:V0N-smNyj-vPCQLCKS1JP6EXpsXvU0sTWUUnD5mEH2jfb1cP_Sc", "dev_xCRnVzoR.", "on", null], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_dzbhJhWr.", "removed", "dev_gRQUnmrW-yjL"], ["s1:H3Ec78EuAnYRjoEhnIN56D1Y1DTndjfQR67h_w573k2JLqGRyAGUzHKncEmhrnkzj-5oakvj", "dev_gRQUnmrW.", "on", null]], "records": {"planthomes": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}, "plants": {"dev_gRQUnmrW.": 1, "dev_xCRnVzoR.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "on", null]], "records": {"planthomes": {"dev_cYfF4Z_E.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_cYfF4Z_E.": 1, "dev_n6qfzrEm.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "removed", "dev_jmc0qzPlCuTB"], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_jmc0qzPl.", "on", null]], "records": {"planthomes": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}}}
+- left and joined again: {"devices": [["s1:bhjAM_bpg-zOWfwobKs8fbV96XGqSXRjF2aJh6FAN9Qh9s10GQ", "dev_oM3TCCL0.", "removed", null], ["s1:IyShKG11xryoNO2JNwlNUSn1BkrxUdp1K-upbitKBapWtE6JWwo", "dev_n6qfzrEm.", "on", null], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_cYfF4Z_E.", "removed", "dev_jmc0qzPlCuTB"], ["s1:-iPQlYuDC8Myeqh8Hkr4FoXCW-Y0IOo838TfksZu-ISwFTMdhP1I0WBZ0NbNTyP7xfSU_MdW", "dev_jmc0qzPl.", "on", null]], "records": {"planthomes": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}, "plants": {"dev_jmc0qzPl.": 1, "dev_n6qfzrEm.": 1}}}
 0 problems
 ```
