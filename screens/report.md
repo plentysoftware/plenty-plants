@@ -722,10 +722,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/150-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/150-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/151-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -812,7 +812,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened a web page in the browser
+- Settings > About > Iris plant identifier by Bruno Paiva (CC BY 4.0): opened another app (com.android.chrome)
 
 - Settings > About > Pl@ntNet (with your own key): opened another app (com.android.chrome)
 
@@ -828,7 +828,7 @@ Settings > About > About Fossify
 
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 
-- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > TensorFlow Lite (Apache-2.0): opened a web page in the browser
 
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
@@ -1015,7 +1015,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/211-settings-about.png)  
 Settings > About
