@@ -722,10 +722,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/150-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/150-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/151-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -822,7 +822,7 @@ Settings > About > About Fossify
 
 - Settings > About > GBIF (CC BY 4.0): opened another app (com.android.chrome)
 
-- Settings > About > iNaturalist (link): opened another app (com.android.chrome)
+- Settings > About > iNaturalist (link): opened a web page in the browser
 
 - Settings > About > ASPCA plant list (link): opened another app (com.android.chrome)
 
