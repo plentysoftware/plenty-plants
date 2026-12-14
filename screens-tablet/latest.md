@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 4d44644960aceff67acf26e4b6bc789dddc170ad
+- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/48325210369
-- time: 2026-12-09T19:22:38Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176087151
+- time: 2026-12-14T05:28:44Z
 
 ## Errors
 ```
@@ -75,7 +75,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
