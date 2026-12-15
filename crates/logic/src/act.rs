@@ -284,6 +284,45 @@ pub fn set_every(
     Ok(r)
 }
 
+/// The water calculator's "Use for a plant": its watering every `days` (warm season), and the pot size when it had
+/// none (0.20.4).
+pub fn water_from_calculator(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    plant: &str,
+    days: i32,
+    pot_cm: i32,
+) -> Result<bool, Problem> {
+    let r = with_plant(k, phone, plant, |p, _| {
+        p.set_every(Task::Water, days.max(0));
+        if p.pot_cm == 0 {
+            p.pot_cm = pot_cm;
+        }
+    })?;
+    changed(phone);
+    Ok(r)
+}
+
+/// The repot checker's "I've repotted it": repotting logged as done now by `by`, and the new pot size (0 the same
+/// pot, fresh mix).
+pub fn repotted(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    plant: &str,
+    by: &str,
+    pot_cm: i32,
+) -> Result<bool, Problem> {
+    let id = Ids::new(phone).next();
+    let r = with_plant(k, phone, plant, |p, now| {
+        care::done(p, Task::Repot, &id, by, now);
+        if pot_cm > 0 {
+            p.pot_cm = pot_cm;
+        }
+    })?;
+    changed(phone);
+    Ok(r)
+}
+
 /// Moves a plant to a home and spot (logged "Moved").
 pub fn move_plant(
     k: &mut Kept,

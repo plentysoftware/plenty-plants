@@ -41,5 +41,6 @@ pub mod progress;
 pub mod settings;
 pub mod sync;
 pub mod takeover;
+pub mod tools;
 pub mod units;
 pub mod weather;

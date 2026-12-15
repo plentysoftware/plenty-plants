@@ -308,18 +308,19 @@ pub fn report(
         for m in Measure::ALL {
             if let Some((a, b, c)) = progress::change(p, m, from, to) {
                 any = true;
-                d.line(
-                    10.5,
-                    false,
-                    0.0,
-                    &format!(
+                // one reading has nothing to compare with: just the reading
+                let words = if progress::readings(p, m, from, to).len() >= 2 {
+                    format!(
                         "{}: {} to {} ({})",
                         m.name(),
                         m.shown(a, metric),
                         m.shown(b, metric),
                         m.change(c, metric)
-                    ),
-                );
+                    )
+                } else {
+                    format!("{}: {}", m.name(), m.shown(b, metric))
+                };
+                d.line(10.5, false, 0.0, &words);
             }
         }
         if !any {

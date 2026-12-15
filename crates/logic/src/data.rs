@@ -310,13 +310,16 @@ pub fn whats_stored(k: &Kept) -> String {
         .map(|d| d.count())
         .unwrap_or(0);
     let binned = k.bin_rows().len();
+    let n = |count: usize, one: &str, many: &str| {
+        format!("{count} {}", if count == 1 { one } else { many })
+    };
     format!(
-        "{} homes, {} plants, {} supplies, {} recent scans, {} photos, {} in the recycle bin.",
-        k.homes.len(),
-        k.plants.len(),
-        k.supplies.len(),
-        k.scans.len(),
-        photos,
+        "{}, {}, {}, {}, {}, {} in the recycle bin.",
+        n(k.homes.len(), "home", "homes"),
+        n(k.plants.len(), "plant", "plants"),
+        n(k.supplies.len(), "supply", "supplies"),
+        n(k.scans.len(), "recent scan", "recent scans"),
+        n(photos, "photo", "photos"),
         binned
     )
 }

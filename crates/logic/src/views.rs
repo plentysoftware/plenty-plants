@@ -441,7 +441,18 @@ pub fn tiles(
     chip: usize,
     query: &str,
 ) -> (Vec<Tile>, String) {
-    let shown = plants_shown(k);
+    let mut shown = plants_shown(k);
+    // the Wishlist shows wishlist plants that aren't in any home yet too, whichever home is on show
+    if chip == 5 {
+        for p in &k.plants {
+            if p.status == status::WISHLIST
+                && p.home_id.is_empty()
+                && !shown.iter().any(|x| x.id == p.id)
+            {
+                shown.push(p);
+            }
+        }
+    }
     let due: Vec<String> = due_all(k, phone, lib)
         .into_iter()
         .filter(|d| !d.skipped)
