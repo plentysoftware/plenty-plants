@@ -1316,10 +1316,11 @@ fn run_identify(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, f: &Form)
     let weak = win.as_weak();
     std::thread::spawn(move || {
         let found = {
-            let t = kept::lock(&k);
+            // what's kept is held only to read the sources: the identifying runs without it
+            let asked = plants_logic::identify::asked(&kept::lock(&k), &work, "identify", None);
             let server = client.as_ref().map(|c| crate::kept::ClientServer(c));
-            plants_logic::identify::identify(
-                &t,
+            plants_logic::identify::identify_with(
+                &asked,
                 &work,
                 server
                     .as_ref()
@@ -1371,8 +1372,12 @@ fn run_diagnose(
     let weak = win.as_weak();
     std::thread::spawn(move || {
         let (report, ai) = {
-            let t = kept::lock(&k);
-            let p = t.plant(&plant).cloned();
+            let (p, asked) = {
+                let t = kept::lock(&k);
+                let p = t.plant(&plant).cloned();
+                let asked = plants_logic::identify::asked(&t, &work, "diagnose", p.as_ref());
+                (p, asked)
+            };
             let server = client.as_ref().map(|c| crate::kept::ClientServer(c));
             // the close-ups: every photo after the first (the whole plant)
             let close: Vec<Vec<u8>> = photos.iter().skip(1).cloned().collect();
@@ -1381,8 +1386,8 @@ fn run_diagnose(
             } else {
                 close
             };
-            plants_logic::identify::diagnose(
-                &t,
+            plants_logic::identify::diagnose_with(
+                &asked,
                 &work,
                 server
                     .as_ref()
