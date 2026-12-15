@@ -25,6 +25,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rus
 
 ## Decisions made for Declan
 
+- 16 Dec: the release build stopped at R8 (zxing-android-embedded's unused ScanContract names androidx.activity, not in the app); `-dontwarn` for that one class in `android/app/proguard-rules.pro`. For the Plenty Core chat: the same line could go in plenty-shell's consumer-rules.pro for every app.
 - Part 1's stand (0.21.0, `rten` and our own converter, Pillow's framing, deletes to the bin with no question, files read as 0.20.4 reads them, photos kept where they are, `progress` on plants, online sources kept on for old installs, "1 home", PDFs on Plenty Core's `pdf-writer`).
 - 15 Dec: **a home with no town yet follows southern seasons** (0.20.4 read its 0° as the north, so it stretched watering in an Australian summer). People may notice: such a home waters on its plain numbers in December.
 - 15 Dec: **the daily reminder is planned ahead** (Plenty Core's reminders) with what's due, and planned again after every change, sync and the 6-hourly weather fetch; the shell shows it even when Plants is closed. All done logs as you; Snooze till tomorrow puts each task off a day.

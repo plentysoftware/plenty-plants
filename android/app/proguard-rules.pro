@@ -3,3 +3,6 @@
 # SettingsEntry, LabelOpen) are named in the manifest.
 -keep class org.plentysoftware.shell.** { *; }
 -keep class org.plentysoftware.plants.** { *; }
+# zxing-android-embedded's ScanContract names androidx.activity's ActivityResultContract, which isn't in the app
+# (Plenty Core's shell starts the scanner by intent, never through ScanContract); R8 stopped the release build on it.
+-dontwarn androidx.activity.result.contract.ActivityResultContract
