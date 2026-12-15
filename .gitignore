@@ -7,3 +7,11 @@ local.properties
 captures/
 *.keystore
 *.jks
+
+# Rust
+/target
+/crates/app/jniLibs
+/crates/app/target
+
+# the identifier's model, fetched and converted by the build (tools/iris-model.sh), pinned by SHA-256
+/android/app/src/main/assets/iris/

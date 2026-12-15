@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "guides": [
+  {
+   "title": "Watering well",
+   "icon": "pl_ic_water",
+   "points": [
+    "Water when the plant needs it, not on a fixed day: push a finger into the mix; if the top 2–3 cm is dry, water.",
+    "Water slowly until it runs out of the drainage holes, then tip out the saucer after 15 minutes.",
+    "Pots without holes are the most common cause of root rot. Use a nursery pot inside a decorative one.",
+    "Plants drink far less in winter or the dry season and in low light. Plenty Plants stretches the schedule for you.",
+    "Wilting with dry mix means thirsty; wilting with wet mix means the roots are struggling: stop watering."
+   ]
+  },
+  {
+   "title": "Light",
+   "icon": "pl_ic_sun",
+   "points": [
+    "Light is a plant's food. Most 'low light' plants survive in the dark but grow in bright, indirect light.",
+    "Bright indirect: near a window, but out of the sun's direct rays. Most indoor plants love it.",
+    "Direct sun through glass can scorch leaves in summer; a sheer curtain softens it.",
+    "Measure your spots with the light meter and save the reading, so each plant is checked against its spot.",
+    "Turn plants a quarter turn every week or two so they grow evenly."
+   ]
+  },
+  {
+   "title": "Feeding",
+   "icon": "pl_ic_feed",
+   "points": [
+    "Feed during the growing season only: spring and summer (or the wet season in the tropics).",
+    "Half-strength liquid fertiliser every 2–4 weeks is safer than full strength.",
+    "Water first; never feed a dry or sick plant.",
+    "White crust on the mix is salt build-up: flush with plenty of water every few months.",
+    "Slow-release pellets in spring are an easy alternative."
+   ]
+  },
+  {
+   "title": "Repotting",
+   "icon": "pl_ic_pot",
+   "points": [
+    "Repot when roots circle the pot or poke out of the holes, water runs straight through, or it dries out in a day or two.",
+    "Go up just one size (2–5 cm wider). A much bigger pot holds too much water.",
+    "Spring or early in the growing season is best.",
+    "Use fresh mix made for the plant: premium potting mix, or a chunky aroid or cactus mix.",
+    "Water well afterwards, keep it out of strong sun for a week, and hold off feeding for a month."
+   ]
+  },
+  {
+   "title": "Taking cuttings",
+   "icon": "pl_ic_cutting",
+   "points": [
+    "Cut just below a node (where a leaf meets the stem) with clean, sharp scissors.",
+    "Pothos, monstera, philodendron and tradescantia root easily in a glass of water; change the water weekly.",
+    "Succulents: let the cut end dry for a few days, then sit it on dry mix.",
+    "Pot up water cuttings when roots are 3–5 cm long.",
+    "Add the cutting in Plenty Plants (More > Add a cutting) to keep its family tree."
+   ]
+  },
+  {
+   "title": "Humidity",
+   "icon": "pl_ic_mist",
+   "points": [
+    "Tropical plants (calatheas, ferns, alocasias) like humid air; aircon and heaters dry it out.",
+    "Group plants together, or stand pots on a tray of wet pebbles.",
+    "Misting helps only for a few minutes; a humidifier works best.",
+    "Crispy brown leaf edges often mean dry air."
+   ]
+  },
+  {
+   "title": "Pests, the natural way",
+   "icon": "pl_ic_bug",
+   "points": [
+    "Check new plants before they join the others, and keep them apart for two weeks.",
+    "Look under leaves when you water: catching pests early is most of the battle.",
+    "Wiping and rinsing removes most pests; soapy water and horticultural oil handle the rest.",
+    "See the Pest guide in Tools for each pest."
+   ]
+  },
+  {
+   "title": "Holidays",
+   "icon": "pl_ic_away",
+   "points": [
+    "Water everything well the day you leave and move pots out of direct sun.",
+    "Group plants in a cool, bright room or the bath on a wet towel.",
+    "Turn on Away mode in Tools to pause reminders and print a note for your plant sitter."
+   ]
+  }
+ ]
+}
