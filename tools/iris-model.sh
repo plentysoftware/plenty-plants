@@ -27,7 +27,8 @@ if [ ! -x "$venv/bin/python" ]; then
   python3 -m venv "$venv"
   "$venv/bin/pip" -q install tensorflow-cpu==2.15.1 tf2onnx==1.16.1 onnx==1.16.2 numpy==1.26.4 protobuf==3.20.3
 fi
-"$venv/bin/python" -I -m tf2onnx.convert --tflite "$dir/plants.tflite" --output "$dir/iris9-raw.onnx" --opset 15 > "$dir/convert.log" 2>&1 \
+# tf2onnx walks Python sets, so its graph depends on the hash seed: fixed here (and so not -I, which ignores it)
+PYTHONHASHSEED=0 "$venv/bin/python" -P -m tf2onnx.convert --tflite "$dir/plants.tflite" --output "$dir/iris9-raw.onnx" --opset 15 > "$dir/convert.log" 2>&1 \
   || { tail -30 "$dir/convert.log" >&2; exit 1; }
 "$venv/bin/python" -I "$(dirname "$0")/iris-tidy.py" "$dir/iris9-raw.onnx" "$dir/iris9.onnx"
 sum=$(sha256sum "$dir/iris9.onnx" | cut -d' ' -f1)
