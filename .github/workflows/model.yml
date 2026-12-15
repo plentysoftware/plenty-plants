@@ -25,11 +25,14 @@ jobs:
       - name: Fetch and convert the model (printing the ONNX file's SHA-256)
         run: |
           IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
-          # a second conversion, to see that it comes out the same each time (so the build can pin it)
-          cp "$RUNNER_TEMP/iris/iris9.onnx" "$RUNNER_TEMP/first.onnx"
-          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
-          cmp "$RUNNER_TEMP/first.onnx" "$RUNNER_TEMP/iris/iris9.onnx" && echo "The conversion is the same each time"
-          sh tools/iris-model.sh "$RUNNER_TEMP/iris" || echo "::warning::iris9.onnx isn't pinned yet (see the SHA-256 above)"
+          # a second conversion in its own folder, to see that it comes out the same each time (so the build can pin it)
+          mkdir -p "$RUNNER_TEMP/again"
+          cp "$RUNNER_TEMP"/iris/plants.tflite "$RUNNER_TEMP"/iris/labels.txt "$RUNNER_TEMP"/iris/model.json "$RUNNER_TEMP/again/"
+          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/again"
+          if cmp "$RUNNER_TEMP/again/iris9.onnx" "$RUNNER_TEMP/iris/iris9.onnx"; then echo "The conversion is the same each time"
+          else echo "::warning::the conversion differs from run to run"; fi
+          cp "$RUNNER_TEMP/iris/iris9.onnx" "$RUNNER_TEMP/kept.onnx"
+          sh tools/iris-model.sh "$RUNNER_TEMP/iris" || { echo "::warning::iris9.onnx isn't pinned yet (see the SHA-256 above)"; cp "$RUNNER_TEMP/kept.onnx" "$RUNNER_TEMP/iris/iris9.onnx"; }
       - name: Eight test photos (Wikimedia Commons, 960 px)
         run: |
           mkdir -p "$RUNNER_TEMP/photos"
@@ -67,4 +70,6 @@ jobs:
             ${{ runner.temp }}/rust-*.json
             ${{ runner.temp }}/work/tflite.json
             ${{ runner.temp }}/iris/iris9.onnx
+            ${{ runner.temp }}/iris/iris9-raw.onnx
+            ${{ runner.temp }}/again/iris9-raw.onnx
             ${{ runner.temp }}/iris/convert.log
