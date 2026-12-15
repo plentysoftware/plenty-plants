@@ -722,10 +722,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/150-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/150-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/151-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -784,10 +784,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (6): changed something on the page
+- Settings > About > Version, 0.21.0 (7): changed something on the page
 
-![Settings > About > Version, 0.20.4 (6) (changed)](shots/162-settings-about-version-0-20-4-6-changed.png)  
-Settings > About > Version, 0.20.4 (6) (changed)
+![Settings > About > Version, 0.21.0 (7) (changed)](shots/162-settings-about-version-0-21-0-7-changed.png)  
+Settings > About > Version, 0.21.0 (7) (changed)
 
 ![Settings > About > About Version](shots/163-settings-about-about-version.png)  
 Settings > About > About Version
@@ -828,7 +828,7 @@ Settings > About > About Fossify
 
 - Settings > About > Biosecurity Queensland (link): opened another app (com.android.chrome)
 
-- Settings > About > TensorFlow Lite (Apache-2.0): opened a web page in the browser
+- Settings > About > TensorFlow Lite (Apache-2.0): opened another app (com.android.chrome)
 
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
