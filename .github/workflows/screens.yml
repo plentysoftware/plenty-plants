@@ -2,11 +2,15 @@ name: Screens
 # Goes through first open, every tab, and every settings page and button on an Android emulator, on a phone and on
 # every other screen in the shared workflow (large text, small phone, tablet, sideways, dim dark). The workflow is
 # plenty-apps' (shared by every Plenty app). Screenshots and a report for each go to the ci-results branch: "screens"
-# for the phone, "screens-<variant>" for the rest. Runs on every push to main and the round's work branches (p1-..., p2-...: results in "screens-<branch>"), or start it by hand.
+# for the phone, "screens-<variant>" for the rest ("screens-<branch>" for the round's work branches, p2-... and p3-...).
+# Runs on every push to main and to those branches, or start it by hand.
+# From 0.21.0 the app is the Rust one (android/, built by build.yml); the shared check builds with one Gradle task, so
+# it still goes through the Kotlin app kept in app/, as Budget's, Notes' and Recipes' do, until plenty-apps' check can
+# build a Rust app (asked of the Plenty Connect chat).
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p1-*', 'p2-*', 'p3-*']
+    branches: [main, 'p2-*', 'p3-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true

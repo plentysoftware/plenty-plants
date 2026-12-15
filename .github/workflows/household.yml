@@ -1,11 +1,15 @@
 name: Household
 # Joins this app to a test Plenty Connect household on an Android emulator and goes through every screen, joined
-# (the shared workflow and its test household are in plentysoftware/plenty-apps). Runs on every push to main and the round's work branches (p1-..., p2-...: results in "household-<branch>"), or by hand.
-# Screenshots and a report go to the ci-results branch (folder "household").
+# (the shared workflow and its test household are in plentysoftware/plenty-apps). Runs on every push to main and to
+# p2-... and p3-... branches, or by hand. Screenshots and a report go to the ci-results branch (folder "household", or
+# "household-<branch>" for a work branch).
+# From 0.21.0 the app is the Rust one (android/, built by build.yml); the shared check builds with one Gradle task, so
+# it still goes through the Kotlin app kept in app/, as Budget's, Notes' and Recipes' do, until plenty-apps' check can
+# build a Rust app (asked of the Plenty Connect chat).
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p1-*', 'p2-*', 'p3-*']
+    branches: [main, 'p2-*', 'p3-*']
 concurrency:
   group: household-${{ github.ref }}
   cancel-in-progress: true

@@ -527,6 +527,7 @@ pub(crate) fn menu(
     st.menu_for = what.into();
     st.menu_values = items.into_iter().map(|(_, v, _)| v).collect();
     win.set_menu_items(ModelRc::new(VecModel::from(m)));
+    win.set_menu_at_action(false);
     win.set_menu(1);
 }
 
