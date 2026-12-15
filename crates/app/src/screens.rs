@@ -846,6 +846,7 @@ pub(crate) fn wire(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     on!(win, st, phone, on_add_tapped, || {
         let mut s = take!(st);
         add_plant_menu(&win, &mut s);
+        win.set_menu_at_action(true);
     });
     // Today
     on!(win, st, phone, on_t_first_tapped, || {

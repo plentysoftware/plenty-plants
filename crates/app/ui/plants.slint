@@ -392,6 +392,8 @@ export component PlantsWindow inherits PlentyWindow {
     callback dialog-back();
     in-out property <int> menu;
     in property <[MenuItem]> menu-items;
+    // the + menu opens above the + (Plenty Core 0.19.0), every other menu under the top bar
+    in property <bool> menu-at-action;
     callback menu-picked(int);
     in-out property <string> message;
     in property <bool> can-undo;
@@ -967,7 +969,7 @@ export component PlantsWindow inherits PlentyWindow {
                                     line: r.line;
                                     opens: true;
                                 }
-                                ta := TouchArea {
+                                sta := TouchArea {
                                     clicked => {
                                         if (!parent.was-held) { root.s-recent-tapped(i); }
                                         parent.was-held = false;
@@ -975,7 +977,7 @@ export component PlantsWindow inherits PlentyWindow {
                                 }
                                 Timer {
                                     interval: 550ms;
-                                    running: ta.pressed && !parent.was-held;
+                                    running: sta.pressed && !parent.was-held;
                                     triggered => { parent.was-held = true; root.s-recent-held(i); }
                                 }
                             }
@@ -1581,6 +1583,7 @@ export component PlantsWindow inherits PlentyWindow {
 
     if root.menu != 0: PlentyMenu {
         items: root.menu-items;
+        at-action: root.menu-at-action;
         picked(i) => { root.menu-picked(i); }
         closed => { root.menu = 0; }
     }
