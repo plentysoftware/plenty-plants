@@ -4,8 +4,8 @@
 //! care library where a source gave none, and toxic and weed flags.
 //!
 //! The identifier on the phone is the Iris 9 classifier by Bruno Paiva (CC BY 4.0; 1,569 species, MobileNetV3-Large),
-//! the same file 0.20.4 shipped, run by Plenty Core's `plenty-ml` (rten) from an ONNX copy made once by
-//! `tools/iris-model.sh` and pinned here. Its scores are averaged over the photos (up to five); the best five at 3%
+//! the same file 0.20.4 shipped, run by Plenty Core's `plenty-ml` (rten) from an ONNX copy made by our own converter
+//! (`tools/iris-model.sh`, `tools/iris-onnx.py`) and pinned here. Its scores are averaged over the photos (up to five); the best five at 3%
 //! or more are its answer, named from its fact sheet's `species` map. Online sources get only the photos (and the
 //! part of the plant), nothing else; their answers are read here.
 
@@ -19,6 +19,16 @@ pub const IRIS9_TFLITE_SHA256: &str =
     "a919ae6a24f7e7717a36d5213a800a3410f7cee0f694f5014ba8eb07f0a6caa3";
 /// Its size in bytes.
 pub const IRIS9_TFLITE_SIZE: u64 = 9_005_584;
+/// The ONNX copy the app runs (`iris9.onnx` in its assets), made from that file by `tools/iris-onnx.py` (our own
+/// converter: the same bytes every time) and checked against this before it's used.
+pub const IRIS9_ONNX_SHA256: &str =
+    "03ad1bdd0c4e249ea9026ae1bacd8d34f534cfcc59c1ba33cc5005410cb44b17";
+/// Its size in bytes.
+pub const IRIS9_ONNX_SIZE: u64 = 8_956_985;
+/// Its name in the app's assets.
+pub const IRIS9_ONNX: &str = "iris9.onnx";
+/// The fact sheet (`model.json`: the species' scientific names), and the labels in output order.
+pub const IRIS9_FILES: [&str; 2] = ["model.json", "labels.txt"];
 /// The Hugging Face revision every file is fetched at.
 pub const IRIS_REVISION: &str = "0d5bd2131f62c7ccbb2af2dbf772e391397ab8b7";
 /// How many species Iris 9 knows (its `labels.txt`, in output order).
@@ -533,6 +543,14 @@ mod tests {
         let (back, used) = read_scan(&data);
         assert_eq!(back, vec![a]);
         assert_eq!(used, vec!["This phone"]);
+    }
+
+    #[test]
+    fn the_build_script_fetches_the_pinned_files() {
+        let script = include_str!("../../../tools/iris-model.sh");
+        assert!(script.contains(IRIS9_ONNX_SHA256));
+        assert!(script.contains(IRIS9_TFLITE_SHA256));
+        assert!(script.contains(IRIS_REVISION));
     }
 
     #[test]

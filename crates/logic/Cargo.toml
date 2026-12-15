@@ -10,6 +10,8 @@ plants = { path = "../plants" }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+sha2 = "0.10"
 
 [dev-dependencies]
 tempfile = "3"
