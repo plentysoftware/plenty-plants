@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Today's care widget (handover §6.1): "Today's care" and the home in the app colour, then today's tasks, each
+     with a done button. Rust (plants-logic's widgets) says what each view shows. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/pl_widget_bg" android:clipToOutline="true">
+    <LinearLayout android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/pl_widget_bg" android:paddingStart="16dp"
+        android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+        <TextView android:id="@+id/w_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF" android:textSize="18sp" android:textStyle="bold" android:text="@string/pl_widget_name" />
+        <TextView android:id="@+id/w_line" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <ListView android:id="@+id/w_list" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:divider="@null" android:paddingStart="8dp" android:paddingEnd="8dp" />
+    <TextView android:id="@+id/w_empty" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:textColor="#FFB8B8B8" android:textSize="15sp"
+        android:text="@string/pl_widget_empty" />
+</LinearLayout>

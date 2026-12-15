@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- only for the online sources you switch on (identify, weather, plant info: all off to start with), your own
+         Plenty Connect server, and your other devices (Wi-Fi, on your own network) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device: finding your paired device on the Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- the daily care reminder, asked for when it first matters (after the first plant) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- setting the daily reminder again after the phone restarts, on time -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- scanning a pot label's code or a Transfer code (asked for only when used); photos go through the phone's own
+         camera app; the shell declares CAMERA -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- the light meter uses the light sensor when there is one (plenty-shell's PlentySensor; no permission) -->
+    <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
+    <!-- App lock with a fingerprint -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (the reminder and its buttons, the widget, the
+             door, sync) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_plants" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut while the app is
+             already open -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_plants" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons keep working -->
+        <activity-alias android:name="org.plentysoftware.plants.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_plants" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens
+             here; plenty-shell's PlentyOpen opens Plants afresh with the link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- a pot label's code opened by the phone's camera (plentyplants:plant?id=…): Plants at that plant -->
+        <activity android:name="org.plentysoftware.plants.LabelOpen" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyplants" />
+            </intent-filter>
+        </activity>
+        <!-- Android's app-settings button: 0.20.4's name (`.SettingsEntry`); PlentyOpen opens Plants at Settings -->
+        <activity android:name="org.plentysoftware.plants.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- the daily care reminder: 0.20.4's receiver name, so its alarm and boot news still arrive; plenty-shell's
+             PlentyReminder plans and shows it (channel plants_care) -->
+        <receiver android:name="org.plentysoftware.plants.ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- the Today's care widget (new in 0.21.0): a list of today's tasks, each with a done button -->
+        <receiver android:name="org.plentysoftware.plants.CareWidget" android:exported="true" android:label="@string/pl_widget_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pl_widget_care_info" />
+        </receiver>
+        <service android:name="org.plentysoftware.shell.PlentyWidgetRows" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- the Quick Settings tile "Identify a plant" (new in 0.21.0) -->
+        <service android:name="org.plentysoftware.plants.IdentifyTile" android:exported="true"
+            android:label="@string/pl_tile" android:icon="@drawable/pl_sc_identify"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="identify" />
+        </service>
+    </application>
+</manifest>

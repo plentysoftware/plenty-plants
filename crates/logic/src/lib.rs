@@ -57,3 +57,28 @@ pub const APP: &str = "plants";
 pub const APP_ID: &str = "org.plentysoftware.plants";
 /// The version.
 pub const VERSION: &str = "0.21.0";
+
+/// A word: Plants' own names, else Plenty Core's (`words/core.json`).
+pub fn w(key: &str) -> String {
+    match key {
+        "app_name" | "app_launcher_name" => "Plenty Plants".into(),
+        "app_home_name" => "Plants".into(),
+        _ => plenty_ui::words::word(key).to_string(),
+    }
+}
+
+/// A word with its blanks filled (`%s`, `%1$s`, `%d`).
+pub fn fill(key: &str, args: &[&str]) -> String {
+    let mut s = w(key);
+    for (i, a) in args.iter().enumerate() {
+        s = s
+            .replace(&format!("%{}$s", i + 1), a)
+            .replace(&format!("%{}$d", i + 1), a);
+    }
+    for a in args {
+        if let Some(at) = s.find("%s").or_else(|| s.find("%d")) {
+            s.replace_range(at..at + 2, a);
+        }
+    }
+    s
+}
