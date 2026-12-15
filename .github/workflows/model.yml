@@ -1,6 +1,6 @@
 name: Plant identifier model
 # The identifier on the phone (Iris 9 by Bruno Paiva, CC BY 4.0) for the Rust app: fetched at its pinned revision and
-# checked by SHA-256, converted once to ONNX (tools/iris-model.sh, pinned tf2onnx), then run by Plenty Core's
+# checked by SHA-256, turned into ONNX by our own converter (tools/iris-model.sh, tools/iris-onnx.py), then run by Plenty Core's
 # plenty-ml (rten) beside TensorFlow Lite on eight photos of plants from Wikimedia Commons and three made-up inputs
 # (tools/iris-check.py). The model is never committed; the report and the ONNX file are kept as the run's artifact.
 on:
@@ -16,23 +16,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      # 3.13 for the converter; 3.11 for TensorFlow Lite (TensorFlow 2.15), the check's answers to compare with
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: |
+            3.11
+            3.13
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: plenty-core -> target
       - name: Fetch and convert the model (printing the ONNX file's SHA-256)
         run: |
-          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
+          IRIS_PRINT=1 IRIS_PYTHON=python3.13 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
           # a second conversion in its own folder, to see that it comes out the same each time (so the build can pin it)
           mkdir -p "$RUNNER_TEMP/again"
           cp "$RUNNER_TEMP"/iris/plants.tflite "$RUNNER_TEMP"/iris/labels.txt "$RUNNER_TEMP"/iris/model.json "$RUNNER_TEMP/again/"
-          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/again"
+          IRIS_PRINT=1 IRIS_PYTHON=python3.13 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/again"
           if cmp "$RUNNER_TEMP/again/iris9.onnx" "$RUNNER_TEMP/iris/iris9.onnx"; then echo "The conversion is the same each time"
           else echo "::warning::the conversion differs from run to run"; fi
           cp "$RUNNER_TEMP/iris/iris9.onnx" "$RUNNER_TEMP/kept.onnx"
-          sh tools/iris-model.sh "$RUNNER_TEMP/iris" || { echo "::warning::iris9.onnx isn't pinned yet (see the SHA-256 above)"; cp "$RUNNER_TEMP/kept.onnx" "$RUNNER_TEMP/iris/iris9.onnx"; }
+          IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris" || { echo "::warning::iris9.onnx isn't pinned yet (see the SHA-256 above)"; cp "$RUNNER_TEMP/kept.onnx" "$RUNNER_TEMP/iris/iris9.onnx"; }
       - name: Eight test photos (Wikimedia Commons, 960 px)
         run: |
           mkdir -p "$RUNNER_TEMP/photos"
@@ -45,8 +48,9 @@ jobs:
           sha256sum "$RUNNER_TEMP"/photos/*
       - name: TensorFlow Lite's answers (the model's own framing, with Pillow)
         run: |
-          "$RUNNER_TEMP/venv/bin/pip" -q install pillow==12.0.0
-          "$RUNNER_TEMP/venv/bin/python" tools/iris-check.py prepare "$RUNNER_TEMP/iris" "$RUNNER_TEMP/photos" "$RUNNER_TEMP/work"
+          python3.11 -m venv "$RUNNER_TEMP/tf"
+          "$RUNNER_TEMP/tf/bin/pip" -q install tensorflow-cpu==2.15.1 numpy==1.26.4 pillow==11.3.0
+          "$RUNNER_TEMP/tf/bin/python" tools/iris-check.py prepare "$RUNNER_TEMP/iris" "$RUNNER_TEMP/photos" "$RUNNER_TEMP/work"
       - name: plenty-ml's answers (rten, Rust)
         run: |
           rustup toolchain install stable --profile minimal
@@ -58,7 +62,7 @@ jobs:
           grep load_ms "$RUNNER_TEMP/rust-f32.json"
       - name: Compare
         run: |
-          "$RUNNER_TEMP/venv/bin/python" tools/iris-check.py compare "$RUNNER_TEMP/work" "$RUNNER_TEMP/rust-f32.json" \
+          "$RUNNER_TEMP/tf/bin/python" tools/iris-check.py compare "$RUNNER_TEMP/work" "$RUNNER_TEMP/rust-f32.json" \
             "$RUNNER_TEMP/rust-png.json" "$RUNNER_TEMP/rust-photo.json" "$RUNNER_TEMP/report.md"
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
       - if: always()
@@ -70,6 +74,3 @@ jobs:
             ${{ runner.temp }}/rust-*.json
             ${{ runner.temp }}/work/tflite.json
             ${{ runner.temp }}/iris/iris9.onnx
-            ${{ runner.temp }}/iris/iris9-raw.onnx
-            ${{ runner.temp }}/again/iris9-raw.onnx
-            ${{ runner.temp }}/iris/convert.log
