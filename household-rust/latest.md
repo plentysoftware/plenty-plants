@@ -1,0 +1,133 @@
+# household-rust: success
+
+- commit: 5d705c8e34716ab0fd3d96bd64929d439fe6666c
+- ref: rust
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49530367306
+- time: 2026-12-15T12:27:16Z
+
+## Errors
+```
+```
+## End of the log
+```
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Homes and spots: opened a new screen
+- Settings > Homes and spots > Edit From your old phone (home): opened a dialog
+- Settings > Homes and spots > Lounge · Medium light: opened a dialog
+- Settings > Homes and spots > + Add a spot: opened a dialog
+- Settings > Homes and spots > Show this home on Today: changed something on the page
+- Settings > Homes and spots > Edit From your other phone (home): opened a dialog
+- Settings > Homes and spots > Add a home: opened a dialog
+- Settings > Plants and care: opened a new screen
+- Settings > Plants and care > Follow the seasons: changed something on the page
+- Settings > Plants and care > About Follow the seasons: opened a dialog
+- Settings > Plants and care > Follow the weather: changed something on the page
+- Settings > Plants and care > About Follow the weather: opened a dialog
+- Settings > Plants and care > Rain that counts as a watering, 0.2 in: opened a dialog
+- Settings > Plants and care > About Rain that counts as a watering: opened a dialog
+- Settings > Plants and care > A hot day, 91°: opened a dialog
+- Settings > Plants and care > About A hot day: opened a dialog
+- Settings > Plants and care > Dogs: changed something on the page
+- Settings > Plants and care > Cats: changed something on the page
+- Settings > Plants and care > Young kids: changed something on the page
+- Settings > Plants and care > Who sees new plants, The household: opened a dialog
+- Settings > Plants and care > About Who sees new plants: opened a dialog
+- Settings > Plants and care > Your name in the journal, Declan: opened a dialog
+- Settings > Plants and care > About Your name in the journal: opened a dialog
+- Settings > Plants and care > Sort plants by, Needs care first: opened a dialog
+- Settings > Sources and AI: opened a new screen
+- Settings > Sources and AI > Identify, 1 on: opened a new screen
+- Settings > Sources and AI > Identify, 1 on > On this phone: changed something on the page
+- Settings > Sources and AI > Identify, 1 on > About On this phone: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > Your Plenty Connect server: changed something on the page
+- Settings > Sources and AI > Identify, 1 on > About Your Plenty Connect server: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > Pl@ntNet: changed something on the page
+- Settings > Sources and AI > Identify, 1 on > About Pl@ntNet: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > iNaturalist: changed something on the page
+- Settings > Sources and AI > Identify, 1 on > About iNaturalist: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > Add a source: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > About Add a source: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > Change the order: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > About Change the order: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > Pl@ntNet key, Not set: opened a dialog
+- Settings > Sources and AI > Identify, 1 on > About Pl@ntNet key: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on: opened a new screen
+- Settings > Sources and AI > Diagnose, 1 on > Plant checker: changed something on the page
+- Settings > Sources and AI > Diagnose, 1 on > About Plant checker: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet diseases: changed something on the page
+- Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet diseases: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > Add a source: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > About Add a source: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > Change the order: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > About Change the order: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet key, Not set: opened a dialog
+- Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet key: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on: opened a new screen
+- Settings > Sources and AI > Plant info and care, 1 on > Care library: changed something on the page
+- Settings > Sources and AI > Plant info and care, 1 on > About Care library: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > Wikipedia: changed something on the page
+- Settings > Sources and AI > Plant info and care, 1 on > About Wikipedia: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > GBIF: changed something on the page
+- Settings > Sources and AI > Plant info and care, 1 on > About GBIF: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > Add a source: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > About Add a source: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > Change the order: opened a dialog
+- Settings > Sources and AI > Plant info and care, 1 on > About Change the order: opened a dialog
+- Settings > Sources and AI > Safety, 2 on: opened a new screen
+- Settings > Sources and AI > Safety, 2 on > Care library safety: changed something on the page
+- Settings > Sources and AI > Safety, 2 on > About Care library safety: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > ASPCA plant list: changed something on the page
+- Settings > Sources and AI > Safety, 2 on > About ASPCA plant list: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > Queensland weeds: changed something on the page
+- Settings > Sources and AI > Safety, 2 on > About Queensland weeds: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > Add a source: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > About Add a source: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > Change the order: opened a dialog
+- Settings > Sources and AI > Safety, 2 on > About Change the order: opened a dialog
+- Settings > Sources and AI > Weather, 0 on: opened a new screen
+- Settings > Sources and AI > Weather, 0 on > Open-Meteo: changed something on the page
+- Settings > Sources and AI > Weather, 0 on > About Open-Meteo: opened a dialog
+- Settings > Sources and AI > Weather, 0 on > Add a source: opened a dialog
+- Settings > Sources and AI > Weather, 0 on > About Add a source: opened a dialog
+- Settings > Sources and AI > AI write-ups, Off: opened a new screen
+- Settings > Sources and AI > AI write-ups, Off > AI write-ups: opened a dialog
+- Settings > Sources and AI > AI write-ups, Off > About AI write-ups: opened a dialog
+- Settings > Sources and AI > AI write-ups, Off > Which AI, Not set: opened a dialog
+- Settings > Notifications: opened a new screen
+- Settings > Notifications > Daily reminder: changed something on the page
+- Settings > Notifications > About Daily reminder: opened a dialog
+- Settings > Notifications > Time, 7:00 AM: opened a dialog
+- Settings > Notifications > Away mode, Off: opened a new screen
+- Settings > Notifications > Away mode, Off > 3 days: opened a new screen
+- Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
+- Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
+- Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
+- Settings > Notifications > Away mode, Off > Notifications: opened a new screen
+- Settings > Notifications > Away mode, Off > Permissions: opened a new screen
+- Settings > Notifications > Away mode, Off > Make it yours: opened a new screen
+- Settings > Notifications > Away mode, Off > Accessibility: opened a new screen
+- Settings > Notifications > Away mode, Off > Language and region: opened a new screen
+- Settings > Notifications > Away mode, Off > Format: opened a new screen
+- Settings > Notifications > Away mode, Off > Privacy and security: opened a new screen
+- Settings > Notifications > Away mode, Off > Help: opened another app (com.android.chrome)
+- Settings > Notifications > Away mode, Off > About: opened a new screen
+
+## Scenarios (checked on the server)
+
+- first install, after the Plenty Connect app: {"devices": [["s1:qQex7eHklV1ad5055X4rX1mRY_Ii0PJoxfd-AR-kLdbWQ7y4Bw", "dev_9cKQBKqA.", "removed", null], ["s1:Mgf0MNl-WOlDRE9NLVgtSKQ0We9Ymoq2kFesi9sgL7B69jwZLoY", "dev_qo2eQn4L.", "on", null], ["s1:dO3exuvqLuuyQ7TCa8m0Uj1eY13UFR2x486a2SPQeCP8nNxVmNxfYcqaFw-XzXcKxUihU9T-", "dev_fo1pJTzq.", "on", null]], "records": {"planthomes": {"dev_fo1pJTzq.": 1, "dev_qo2eQn4L.": 1}, "plants": {"dev_fo1pJTzq.": 1, "dev_qo2eQn4L.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:qQex7eHklV1ad5055X4rX1mRY_Ii0PJoxfd-AR-kLdbWQ7y4Bw", "dev_9cKQBKqA.", "removed", null], ["s1:Mgf0MNl-WOlDRE9NLVgtSKQ0We9Ymoq2kFesi9sgL7B69jwZLoY", "dev_qo2eQn4L.", "on", null], ["s1:dO3exuvqLuuyQ7TCa8m0Uj1eY13UFR2x486a2SPQeCP8nNxVmNxfYcqaFw-XzXcKxUihU9T-", "dev_fo1pJTzq.", "removed", "dev_TlTZfz3YSJnU"], ["s1:dO3exuvqLuuyQ7TCa8m0Uj1eY13UFR2x486a2SPQeCP8nNxVmNxfYcqaFw-XzXcKxUihU9T-", "dev_TlTZfz3Y.", "on", null]], "records": {"planthomes": {"dev_TlTZfz3Y.": 1, "dev_qo2eQn4L.": 1}, "plants": {"dev_TlTZfz3Y.": 1, "dev_qo2eQn4L.": 1}}}
+- left and joined again: {"devices": [["s1:qQex7eHklV1ad5055X4rX1mRY_Ii0PJoxfd-AR-kLdbWQ7y4Bw", "dev_9cKQBKqA.", "removed", null], ["s1:Mgf0MNl-WOlDRE9NLVgtSKQ0We9Ymoq2kFesi9sgL7B69jwZLoY", "dev_qo2eQn4L.", "on", null], ["s1:dO3exuvqLuuyQ7TCa8m0Uj1eY13UFR2x486a2SPQeCP8nNxVmNxfYcqaFw-XzXcKxUihU9T-", "dev_fo1pJTzq.", "removed", "dev_TlTZfz3YSJnU"], ["s1:dO3exuvqLuuyQ7TCa8m0Uj1eY13UFR2x486a2SPQeCP8nNxVmNxfYcqaFw-XzXcKxUihU9T-", "dev_TlTZfz3Y.", "on", null]], "records": {"planthomes": {"dev_TlTZfz3Y.": 1, "dev_qo2eQn4L.": 1}, "plants": {"dev_TlTZfz3Y.": 1, "dev_qo2eQn4L.": 1}}}
+0 problems
+```
