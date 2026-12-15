@@ -25,7 +25,7 @@ export struct PToolRow { tools: [PTool] }
 export struct PToolGroup { label: string, rows: [PToolRow] }
 // A field on a form: 0 words, 1 a number, 2 a row that opens something, 3 a switch, 4 one of some chips, 5 a note,
 // 6 a red button, 7 photos, 8 some of some chips, 9 long words, 10 a section label.
-export struct FField { kind: int, label: string, text: string, value: string, on: bool, options: [string], chosen: int, picks: [bool], line: string, problem: string, photos: [image], captions: [string], hint: string }
+export struct FField { kind: int, label: string, text: string, value: string, on: bool, options: [string], chosen: int, picks: [bool], line: string, problem: string, photos: [image], captions: [string], hint: string, per: int }
 // A measurement on a plant's Progress.
 export struct PMeasure { name: string, value: string, change: string }
 // A care row on a plant.
@@ -153,14 +153,15 @@ component TaskCard inherits Rectangle {
 component InfoCard inherits Rectangle {
     in property <PCard> c;
     callback tapped();
-    min-height: 64px;
+    // at least as tall as its words need (a long safety note was cut off: the Pixel check, 15 Dec 2026)
+    min-height: max(64px, lay.min-height);
     border-radius: PlentyTheme.card-corner;
     background: PlentyTheme.card;
     accessible-role: button;
     accessible-label: root.c.title + ". " + root.c.line;
     accessible-action-default => { root.tapped(); }
     TouchArea { clicked => { root.tapped(); } }
-    HorizontalLayout {
+    lay := HorizontalLayout {
         padding: 14px;
         spacing: 12px;
         Image { source: root.c.icon; colorize: PlentyTheme.text-accent; width: 28px; height: 28px; y: (parent.height - self.height) / 2; accessible-role: none; }
@@ -333,7 +334,7 @@ component Fields inherits VerticalLayout {
             }
         }
         if f.kind == 4 || f.kind == 8: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
-        if f.kind == 4: ChipWrap { labels: f.options; chosen: f.chosen; per: f.options.length > 4 ? 3 : 4; picked(c) => { root.chose(i, c); } }
+        if f.kind == 4: ChipWrap { labels: f.options; chosen: f.chosen; per: f.per; picked(c) => { root.chose(i, c); } }
         if f.kind == 8: ChipWrap { labels: f.options; picks: f.picks; many: true; per: 2; picked(c) => { root.chose(i, c); } }
         if (f.kind == 4 || f.kind == 8) && f.line != "": Text { text: f.line; color: PlentyTheme.quiet; font-size: 0.857rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
         if f.kind == 5: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
@@ -365,6 +366,19 @@ export component PlantsWindow inherits PlentyWindow {
         else if (root.f-asking) { root.f-asking = false; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.screen == 0 && root.tab != 0) { root.tab = 0; root.tab-chosen(0); }
+        // every screen's Back does what its top bar's arrow does: Settings a page at a time, a form asks Save your
+        // changes?, the light meter lets go of the sensor
+        else if (root.screen == 1) { root.settings-back(); }
+        else if (root.screen == 5) { root.screen = 1; }
+        else if (root.screen == 7) { root.join-back(); }
+        else if (root.screen == 10) { root.pv-back(); }
+        else if (root.screen == 11) { root.pg-back(); }
+        else if (root.screen == 12) { root.p-back(); }
+        else if (root.screen == 13) { root.f-back(); }
+        else if (root.screen == 14) { root.sw-back(); }
+        else if (root.screen == 16) { root.lm-back(); }
+        else if (root.screen == 17) { root.cm-back(); }
+        else if (root.screen == 18) { root.pk-back(); }
         else { root.screen-back(); }
     }
     changed screen => { self.take-back-focus(); }
@@ -937,13 +951,33 @@ export component PlantsWindow inherits PlentyWindow {
                         VerticalLayout {
                             padding: 6px;
                             if root.s-recent.length == 0: Text { text: root.s-none; color: PlentyTheme.quiet; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
-                            for r[i] in root.s-recent: Row {
-                                icon: r.icon;
-                                has-icon: true;
-                                label: r.title;
-                                line: r.line;
-                                opens: true;
-                                clicked => { root.s-recent-tapped(i); }
+                            // tap reopens; hold: Delete (a hold is never also a tap)
+                            for r[i] in root.s-recent: Rectangle {
+                                property <bool> was-held;
+                                height: rw.preferred-height;
+                                accessible-role: button;
+                                accessible-label: r.title + ", " + r.line;
+                                accessible-action-default => { root.s-recent-tapped(i); }
+                                accessible-action-expand => { root.s-recent-held(i); }
+                                rw := Row {
+                                    width: parent.width;
+                                    icon: r.icon;
+                                    has-icon: true;
+                                    label: r.title;
+                                    line: r.line;
+                                    opens: true;
+                                }
+                                ta := TouchArea {
+                                    clicked => {
+                                        if (!parent.was-held) { root.s-recent-tapped(i); }
+                                        parent.was-held = false;
+                                    }
+                                }
+                                Timer {
+                                    interval: 550ms;
+                                    running: ta.pressed && !parent.was-held;
+                                    triggered => { parent.was-held = true; root.s-recent-held(i); }
+                                }
                             }
                         }
                     }
@@ -964,7 +998,7 @@ export component PlantsWindow inherits PlentyWindow {
             }
             BottomBar {
                 tabs: root.tabs;
-                current: root.tab;
+                current <=> root.tab;
                 labels-always: root.tab-labels;
                 chosen(i) => { root.tab = i; root.tab-chosen(i); }
             }
@@ -1144,14 +1178,14 @@ export component PlantsWindow inherits PlentyWindow {
                     if root.p-follow != "": InfoCard { c: { title: root.p-follow, line: root.p-follow-line, icon: @image-url("icons/pl-diagnose.svg") }; tapped => { root.p-follow-tapped(); } }
                     // Progress
                     HorizontalLayout {
-                        SectionTitle { text: root.p-progress-label; horizontal-stretch: 1; }
+                        SectionTitle { text: root.p-progress-label; horizontal-stretch: 1; vertical-alignment: center; }
                         if root.p-strip.length >= 2: Rectangle {
                             min-height: PlentyTheme.touch;
                             width: max(PlentyTheme.touch, cmp.preferred-width + 16px);
                             accessible-role: button;
                             accessible-label: root.p-compare;
                             accessible-action-default => { root.p-compare-tapped(); }
-                            cmp := Text { text: root.p-compare; color: PlentyTheme.text-accent; font-size: 1.0rem; font-weight: 700; accessible-role: none; }
+                            cmp := Text { text: root.p-compare; color: PlentyTheme.text-accent; font-size: 1.0rem; font-weight: 700; vertical-alignment: center; horizontal-alignment: right; accessible-role: none; }
                             TouchArea { clicked => { root.p-compare-tapped(); } }
                         }
                     }
@@ -1383,12 +1417,15 @@ export component PlantsWindow inherits PlentyWindow {
             HorizontalLayout {
                 vertical-stretch: 1;
                 padding: PlentyTheme.gap;
+                padding-bottom: PlentyTheme.gap + PlentyTheme.inset-bottom;
                 spacing: PlentyTheme.gap;
+                // each photo with its date straight under it, the pair in the middle of the screen
                 for side[i] in [root.cm-left, root.cm-right]: VerticalLayout {
                     horizontal-stretch: 1;
+                    alignment: center;
                     spacing: 6px;
                     Rectangle {
-                        vertical-stretch: 1;
+                        height: self.width * 4 / 3;
                         border-radius: PlentyTheme.card-corner;
                         clip: true;
                         accessible-role: button;

@@ -270,9 +270,20 @@ fn show_today(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let done: Vec<PCard> = v
         .done
         .iter()
-        .map(|(_, line)| PCard {
-            title: line.split(" · ").nth(1).unwrap_or("").into(),
-            line: line.clone().into(),
+        .map(|(_, line)| {
+            // the plant's name is the title; the line is what was done and by whom
+            let parts: Vec<&str> = line.split(" · ").collect();
+            let rest: Vec<&str> = parts
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| *i != 1)
+                .map(|(_, x)| *x)
+                .collect();
+            (parts.get(1).copied().unwrap_or(""), rest.join(" · "))
+        })
+        .map(|(title, line)| PCard {
+            title: title.into(),
+            line: line.into(),
             icon: icon("check"),
             tap: SharedString::new(),
         })
@@ -458,7 +469,12 @@ pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) 
             Some(PMeasure {
                 name: m.name().into(),
                 value: m.shown(last, u.metric).into(),
-                change: m.change(change, u.metric).into(),
+                // a change needs two readings: one alone has nothing to compare with
+                change: if progress::readings(&p, *m, 0, i64::MAX).len() >= 2 {
+                    m.change(change, u.metric).into()
+                } else {
+                    SharedString::new()
+                },
             })
         })
         .collect();
@@ -995,7 +1011,33 @@ pub(crate) fn wire(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
             .get(usize::try_from(i).unwrap_or(usize::MAX))
             .cloned()
         {
-            pages::open(&win, &mut s, phone.as_ref(), &format!("scan:{id}"));
+            // reopened as it was: Best matches, or Diagnose's results
+            let Some(scan) = s.t().scans.iter().find(|x| x.id == id).cloned() else {
+                return;
+            };
+            s.found_photos = vec![scan.photo.clone()]
+                .into_iter()
+                .filter(|n| !n.is_empty())
+                .collect();
+            if scan.kind == "diagnose" {
+                let o = plants::json::object(&scan.data).unwrap_or_default();
+                let report = plants::diagnose::Report::from_json(&o);
+                let ai = plants::json::text(&o, "ai");
+                s.diagnosed = Some((
+                    report,
+                    if ai.is_empty() { None } else { Some(ai) },
+                    scan.plant_id.clone(),
+                ));
+                pages::open(&win, &mut s, phone.as_ref(), "diagnosed");
+            } else {
+                let (candidates, used) = plants::identify::read_scan(&scan.data);
+                s.found = Some(plants_logic::identify::Found {
+                    candidates,
+                    used,
+                    problems: Vec::new(),
+                });
+                pages::open(&win, &mut s, phone.as_ref(), "found");
+            }
         }
     });
     on!(win, st, phone, on_s_recent_held, |i| {

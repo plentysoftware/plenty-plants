@@ -9,7 +9,8 @@ use std::collections::BTreeSet;
 use std::rc::Rc;
 
 use plants::library::{self, GUIDES_JSON, PESTS_JSON, VEGGIES_JSON, WEEDS_JSON};
-use plants::model::{status, Light, Task};
+use plants::model::{kind, status, Light, Task};
+use plants::{tools, units};
 use plants_logic::{act, sources, views};
 use plenty_ui::settings::{make, Row, Section};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
@@ -41,6 +42,13 @@ pub(crate) struct PageState {
     pub(crate) from: i64,
     pub(crate) to: i64,
     pub(crate) parts: [bool; 5],
+    /// The water calculator: the pot (cm), the kind of plant and its light.
+    pub(crate) pot: i32,
+    pub(crate) thirst: String,
+    pub(crate) light: String,
+    /// The repot checker: the plant ("" any plant) and the signs seen.
+    pub(crate) plant: String,
+    pub(crate) signs: BTreeSet<String>,
 }
 
 /// A picker open: what for, and its items (id, name, line).
@@ -123,6 +131,9 @@ fn fresh_state(key: &str) -> PageState {
     let mut s = PageState {
         parts: [true, true, true, true, false],
         over: 182,
+        pot: 18,
+        thirst: "average".into(),
+        light: "medium".into(),
         ..PageState::default()
     };
     if key == "labels" {
@@ -201,6 +212,22 @@ fn months_of(o: &plants::json::Obj, climate: &str) -> Vec<i64> {
                 .collect()
         })
         .unwrap_or_default()
+}
+
+/// "Every 8 days".
+fn every_words(days: i32) -> String {
+    if days == 1 {
+        "Every day".into()
+    } else {
+        format!("Every {days} days")
+    }
+}
+
+/// Whether it's the warm season at the home on show (the water calculator, as 0.20.4).
+fn water_warm(t: &plants_logic::keep::Kept, phone: &dyn AppPhone) -> bool {
+    let home = views::shown_home(t).or_else(|| t.homes.first());
+    let month = plants::dates::month(phone.now(), &plants_logic::phone::tz(phone));
+    plants::care::is_warm_season(home, month)
 }
 
 fn month_name(m: i64) -> &'static str {
@@ -556,6 +583,148 @@ fn build(st: &mut Ui, phone: &dyn AppPhone, key: &str, state: &PageState) -> Vie
                 }
             }
         }
+        "water" => {
+            v.title = "Water calculator".into();
+            v.header = "Water calculator".into();
+            v.icon = "pl-water".into();
+            v.line =
+                "A starting point. Always check the mix with your finger before watering.".into();
+            let warm = water_warm(&t, phone);
+            let light = Light::of(&state.light);
+            let thirst = tools::THIRSTS
+                .iter()
+                .find(|x| x.0 == state.thirst)
+                .map_or("", |x| x.1);
+            let light_words = light
+                .and_then(|l| Light::ALL.iter().position(|x| *x == l))
+                .and_then(|i| forms::LIGHTS.get(i).copied())
+                .unwrap_or("");
+            v.section(
+                None,
+                vec![
+                    line_row(
+                        "Pot size (across the top)",
+                        "",
+                        Some(&units::pot(state.pot, u.metric)),
+                        "water_pot",
+                    ),
+                    line_row("Kind of plant", "", Some(thirst), "water_thirst"),
+                    line_row("Light", "", Some(light_words), "water_light"),
+                ],
+            );
+            let (ml, every) = tools::water(state.pot, &state.thirst, light, warm);
+            v.section(
+                Some("About right"),
+                vec![
+                    note_row(&units::water(ml, u.metric)),
+                    note_row(&format!(
+                        "{} · {}",
+                        every_words(every),
+                        if warm {
+                            "warm season"
+                        } else {
+                            "cool or dry season"
+                        }
+                    )),
+                    note_row(if u.metric {
+                        "Water until it just runs out the bottom. Water when the top 2–3 cm of mix is dry, even if it's sooner or later than this."
+                    } else {
+                        "Water until it just runs out the bottom. Water when the top inch of mix is dry, even if it's sooner or later than this."
+                    }),
+                ],
+            );
+            if t.plants.iter().any(|p| p.is_growing() && !p.view_only) {
+                v.buttons
+                    .push(("Use for a plant".into(), "water_use".into()));
+            }
+        }
+        "repot" => {
+            v.title = "Repot checker".into();
+            v.header = "Repot checker".into();
+            v.icon = "pl-pot".into();
+            v.line = "Whether it's time for a bigger pot, from what you can see.".into();
+            let p = t.plant(&state.plant).cloned();
+            let now = phone.now();
+            let (title, line) = match &p {
+                Some(p) => {
+                    let repotted = p
+                        .log
+                        .iter()
+                        .rev()
+                        .find(|e| e.kind == kind::REPOT)
+                        .map(|e| e.at);
+                    let mut line = match repotted {
+                        Some(at) => format!("Repotted {}", views::day_words(at, phone)),
+                        None => format!("Added {}", views::day_words(p.created, phone)),
+                    };
+                    if p.pot_cm > 0 {
+                        line.push_str(&format!(" · {}", units::pot(p.pot_cm, u.metric)));
+                    }
+                    (p.name.clone(), line)
+                }
+                None => ("Any plant".to_string(), String::new()),
+            };
+            v.section(
+                Some("Which plant?"),
+                vec![line_row(&title, &line, Some("Change"), "repot_plant")],
+            );
+            let signs: Vec<(Row, String)> = tools::REPOT_SIGNS
+                .iter()
+                .map(|(k, words)| {
+                    toggle_row(words, "", state.signs.contains(*k), &format!("sign:{k}"))
+                })
+                .collect();
+            v.section(Some("What do you see?"), signs);
+            let years = p.as_ref().map_or(0.0, |p| {
+                let since = p
+                    .log
+                    .iter()
+                    .rev()
+                    .find(|e| e.kind == kind::REPOT)
+                    .map_or(p.created, |e| e.at);
+                (now - since) as f64 / (365.25 * 86_400_000.0)
+            });
+            let seen: Vec<&str> = state.signs.iter().map(String::as_str).collect();
+            let verdict = tools::repot(&seen, years);
+            let mut rows = vec![note_row(verdict.words())];
+            if years >= 2.0 {
+                rows.push(note_row(&format!(
+                    "It's been {} years in the same mix.",
+                    years as i64
+                )));
+            }
+            if verdict != tools::Repot::NotYet {
+                let home = p
+                    .as_ref()
+                    .and_then(|p| t.home(&p.home_id))
+                    .or_else(|| views::shown_home(&t))
+                    .or_else(|| t.homes.first());
+                let month = plants::dates::month(now, &plants_logic::phone::tz(phone));
+                rows.push(note_row(if plants::care::is_warm_season(home, month) {
+                    "Now's a good time: it's the growing season."
+                } else {
+                    "If you can, wait for spring or the start of the growing season."
+                }));
+                if let Some(cm) = p.as_ref().map(|p| p.pot_cm).filter(|cm| *cm > 0) {
+                    rows.push(note_row(&format!(
+                        "Next pot: about {} across.",
+                        units::pot(tools::next_pot(cm), u.metric)
+                    )));
+                }
+                for tip in [
+                    "• Go up just one size; a much bigger pot stays wet.",
+                    "• Use fresh mix made for the plant, in a pot with drainage holes.",
+                    "• Water well, keep it out of strong sun for a week, and don't feed for a month.",
+                ] {
+                    rows.push(note_row(tip));
+                }
+                if p.as_ref().is_some_and(|p| !p.view_only) {
+                    v.buttons
+                        .push(("I've repotted it".into(), "repotted".into()));
+                }
+            }
+            v.section(Some("Verdict"), rows);
+        }
         "sensors" => {
             v.title = "Soil sensors".into();
             v.header = "Soil sensors".into();
@@ -852,9 +1021,10 @@ fn build(st: &mut Ui, phone: &dyn AppPhone, key: &str, state: &PageState) -> Vie
                     line_row(
                         &h.name,
                         &format!(
-                            "{place} · {n} {} · {} spots",
+                            "{place} · {n} {} · {} {}",
                             if n == 1 { "plant" } else { "plants" },
-                            h.spots.len()
+                            h.spots.len(),
+                            if h.spots.len() == 1 { "spot" } else { "spots" }
                         ),
                         None,
                         &format!("home:{}", h.id),
@@ -876,7 +1046,13 @@ fn build(st: &mut Ui, phone: &dyn AppPhone, key: &str, state: &PageState) -> Vie
                     } else {
                         &h.place
                     },
-                    plants::model::Climate::of(&h.climate).key()
+                    {
+                        let key = plants::model::Climate::of(&h.climate).key();
+                        crate::forms::CLIMATES
+                            .iter()
+                            .find(|c| c.0 == key)
+                            .map_or(key, |c| c.1)
+                    }
                 );
                 v.section(
                     None,
@@ -969,9 +1145,6 @@ fn build(st: &mut Ui, phone: &dyn AppPhone, key: &str, state: &PageState) -> Vie
                 v.buttons
                     .push(("Make the report".into(), "report_make".into()));
             }
-        }
-        k if k.starts_with("scan:") => {
-            v.title = "Scan".into();
         }
         _ => {}
     }
@@ -1204,6 +1377,98 @@ fn act_on(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
                 .map(|m| (m.to_string(), month_name(m).to_string()))
                 .collect();
             choose(win, st, "veg_month", "Month", options, "");
+        }
+        "water_pot" => {
+            let metric = views::units(&st.t(), phone).metric;
+            let now = st.page.as_ref().map(|o| o.state.pot).unwrap_or(18);
+            let options = tools::POT_SIZES
+                .iter()
+                .map(|cm| (cm.to_string(), units::pot(*cm, metric)))
+                .collect();
+            choose(
+                win,
+                st,
+                "water_pot",
+                "Pot size (across the top)",
+                options,
+                &now.to_string(),
+            );
+        }
+        "water_thirst" => {
+            let now = st
+                .page
+                .as_ref()
+                .map(|o| o.state.thirst.clone())
+                .unwrap_or_default();
+            let options = tools::THIRSTS
+                .iter()
+                .map(|(k, w)| ((*k).to_string(), (*w).to_string()))
+                .collect();
+            choose(win, st, "water_thirst", "Kind of plant", options, &now);
+        }
+        "water_light" => {
+            let now = st
+                .page
+                .as_ref()
+                .map(|o| o.state.light.clone())
+                .unwrap_or_default();
+            let options = Light::ALL
+                .iter()
+                .zip(forms::LIGHTS)
+                .map(|(l, w)| (l.key().to_string(), w.to_string()))
+                .collect();
+            choose(win, st, "water_light", "Light", options, &now);
+        }
+        "water_use" => {
+            let options: Vec<(String, String)> = {
+                let t = st.t();
+                let mut list: Vec<_> = t
+                    .plants
+                    .iter()
+                    .filter(|p| p.is_growing() && !p.view_only)
+                    .map(|p| (p.id.clone(), p.name.clone()))
+                    .collect();
+                list.sort_by_key(|x| x.1.to_lowercase());
+                list
+            };
+            choose(win, st, "water_use", "Use for a plant", options, "");
+        }
+        "repot_plant" => {
+            let mut options: Vec<(String, String)> = {
+                let t = st.t();
+                let mut list: Vec<_> = t
+                    .plants
+                    .iter()
+                    .filter(|p| p.is_growing())
+                    .map(|p| (p.id.clone(), p.name.clone()))
+                    .collect();
+                list.sort_by_key(|x| x.1.to_lowercase());
+                list
+            };
+            options.push((String::new(), "Any plant".into()));
+            let now = st
+                .page
+                .as_ref()
+                .map(|o| o.state.plant.clone())
+                .unwrap_or_default();
+            choose(win, st, "repot_plant", "Which plant?", options, &now);
+        }
+        "repotted" => {
+            let metric = views::units(&st.t(), phone).metric;
+            let options = tools::NEW_POT_SIZES
+                .iter()
+                .map(|cm| {
+                    (
+                        cm.to_string(),
+                        if *cm == 0 {
+                            "Same pot, fresh mix".to_string()
+                        } else {
+                            units::pot(*cm, metric)
+                        },
+                    )
+                })
+                .collect();
+            choose(win, st, "repotted", "New pot size", options, "");
         }
         "supply_add" => forms::open_supply(win, st, None),
         "library" => open_library(win, st, phone, "read"),
@@ -1826,6 +2091,12 @@ pub(crate) fn wire(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
                 } else {
                     o.state.picked.remove(id);
                 }
+            } else if let Some(sign) = what.strip_prefix("sign:") {
+                if on {
+                    o.state.signs.insert(sign.into());
+                } else {
+                    o.state.signs.remove(sign);
+                }
             } else if let Some(i) = what
                 .strip_prefix("part:")
                 .and_then(|i| i.parse::<usize>().ok())
@@ -2112,7 +2383,56 @@ pub(crate) fn menu_picked(
 
 /// A choice that's a page's.
 pub(crate) fn chose(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v: &str) {
-    if what == "veg_month" {
+    if let Some(field) = what
+        .strip_prefix("water_")
+        .filter(|f| matches!(*f, "pot" | "thirst" | "light"))
+    {
+        if let Some(o) = st.page.as_mut() {
+            match field {
+                "pot" => o.state.pot = v.parse().unwrap_or(18),
+                "thirst" => o.state.thirst = v.into(),
+                _ => o.state.light = v.into(),
+            }
+        }
+        show_key(win, st, phone, "water");
+    } else if what == "water_use" {
+        let (pot, thirst, light) = st
+            .page
+            .as_ref()
+            .map(|o| (o.state.pot, o.state.thirst.clone(), o.state.light.clone()))
+            .unwrap_or((18, "average".into(), "medium".into()));
+        let warm = water_warm(&st.t(), phone);
+        let (_, every) = tools::water(pot, &thirst, Light::of(&light), warm);
+        let base = tools::water_base(every, &thirst, warm);
+        let done = act::water_from_calculator(&mut st.t(), phone, v, base, pot);
+        let name = st.t().plant(v).map(|p| p.name.clone()).unwrap_or_default();
+        match done {
+            Ok(true) => say(win, Some(format!("Set for {name}"))),
+            Ok(false) => {}
+            Err(e) => say(win, Some(e.0)),
+        }
+    } else if what == "repot_plant" {
+        if let Some(o) = st.page.as_mut() {
+            o.state.plant = v.into();
+        }
+        show_key(win, st, phone, "repot");
+    } else if what == "repotted" {
+        let plant = st
+            .page
+            .as_ref()
+            .map(|o| o.state.plant.clone())
+            .unwrap_or_default();
+        let by = st.me(phone);
+        let done = act::repotted(&mut st.t(), phone, &plant, &by, v.parse().unwrap_or(0));
+        if let Some(o) = st.page.as_mut() {
+            o.state.signs.clear();
+        }
+        match done {
+            Ok(_) => say(win, Some("Logged".into())),
+            Err(e) => say(win, Some(e.0)),
+        }
+        show_key(win, st, phone, "repot");
+    } else if what == "veg_month" {
         if let Some(o) = st.page.as_mut() {
             o.state.month = v.parse().unwrap_or(0);
         }

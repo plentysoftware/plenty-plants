@@ -263,9 +263,24 @@ pub(crate) fn show(win: &PlantsWindow, st: &Ui) {
                 Vec::new()
             }),
             hint: x.hint.clone().into(),
+            per: chips_per(&x.options),
         })
         .collect();
     win.set_f_fields(ModelRc::new(VecModel::from(fields)));
+}
+
+/// How many chips go on a line so that every line fits a phone's width: a chip is about 7.2 dp a letter plus 34 dp
+/// of padding, 6 dp apart (measured on the Pixel 9a), with room to spare for a larger text size; at least one.
+fn chips_per(labels: &[String]) -> i32 {
+    const ROOM: f32 = 412.0 - 40.0;
+    let width = |l: &String| l.chars().count() as f32 * 8.0 + 34.0;
+    let fits = |per: usize| {
+        labels
+            .chunks(per)
+            .all(|c| c.iter().map(width).sum::<f32>() + 6.0 * (c.len() as f32 - 1.0) <= ROOM)
+    };
+    let most = labels.len().clamp(1, 4);
+    (1..=most).rev().find(|n| fits(*n)).unwrap_or(1) as i32
 }
 
 fn open(win: &PlantsWindow, st: &mut Ui, mut f: Form) {
@@ -288,7 +303,7 @@ fn safety_index(p: &plants::model::Plant) -> i32 {
     }
 }
 
-const LIGHTS: [&str; 4] = ["Low light", "Medium light", "Bright, indirect", "Full sun"];
+pub(crate) const LIGHTS: [&str; 4] = ["Low light", "Medium light", "Bright, indirect", "Full sun"];
 
 fn light_index(key: &str) -> i32 {
     Light::of(key)
@@ -394,7 +409,7 @@ pub(crate) fn open_new_plant(
     open(win, st, f);
 }
 
-const CLIMATES: [(&str, &str, &str); 5] = [
+pub(crate) const CLIMATES: [(&str, &str, &str); 5] = [
     (
         "tropical",
         "Tropical",
@@ -1744,7 +1759,39 @@ pub(crate) fn date_picked(
 
 /// Something picked on a picker for the open form.
 pub(crate) fn picked(win: &PlantsWindow, st: &mut Ui, what: &str, id: &str, words: &str) {
+    // Diagnose: the plant picked fills in where it lives, its light and how often it's watered, as opening Diagnose
+    // from the plant does
+    let about = if what == "form_plant" {
+        let t = st.t();
+        let a = t.plant(id).map(|p| {
+            let (light, outdoors) = t
+                .home(&p.home_id)
+                .and_then(|h| h.spot(&p.spot_id))
+                .map(|s| (s.light.clone(), s.outdoors))
+                .unwrap_or_default();
+            plants::diagnose::answers_for(p, &light, outdoors)
+        });
+        drop(t);
+        a
+    } else {
+        None
+    };
     if let Some(f) = st.form.as_mut() {
+        if let Some(a) = about.filter(|_| f.kind == Kind::Diagnose) {
+            if let Some(x) = f.fm("where") {
+                x.chosen = i32::from(a.outdoors);
+            }
+            if let Some(x) = f.fm("light") {
+                x.chosen = light_index(&a.light);
+            }
+            if let Some(x) = f.fm("water") {
+                x.text = if a.water_days > 0 {
+                    a.water_days.to_string()
+                } else {
+                    String::new()
+                };
+            }
+        }
         match what {
             "care" => {
                 f.picked.insert("care".into(), id.into());
