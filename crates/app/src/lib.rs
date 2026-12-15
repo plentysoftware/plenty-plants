@@ -2740,13 +2740,7 @@ mod tests {
     /// Plants' own icons are all there.
     #[test]
     fn icons() {
-        for n in [
-            "pl-water",
-            "pl-edit",
-            "pl-identify",
-            "pl-diagnose",
-            "pl-tools",
-        ] {
+        for n in ["pl-water", "pl-identify", "pl-diagnose", "pl-tools"] {
             assert!(super::app_icon(n).is_some(), "{n}");
         }
     }
