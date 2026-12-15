@@ -12,6 +12,13 @@ serde_json = { version = "1", features = ["preserve_order"] }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 sha2 = "0.10"
+base64 = "0.22"
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-ml = { path = "../../plenty-core/crates/plenty-ml" }
+plenty-pdf = { path = "../../plenty-core/crates/plenty-pdf" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 
 [dev-dependencies]
 tempfile = "3"

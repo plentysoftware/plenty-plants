@@ -35,6 +35,34 @@ pub trait Phone {
     }
     /// Draws the Today's care widget again.
     fn widgets_changed(&self) {}
+    /// Sets the icon's shortcuts.
+    fn set_shortcuts(&self, _list: &[plenty_shell::shortcut::Shortcut]) {}
+    /// Shows a notification (the daily reminder, shown now), with its buttons.
+    fn show(&self, _notice: &crate::remind::Notice) {}
+    /// Takes a notification away.
+    fn hide(&self, _id: i32) {}
+    /// Whether Plants may show notifications at all.
+    fn notifications_allowed(&self) -> bool {
+        true
+    }
+    /// Plans the reminders (the shell sets each with Android's alarms and shows it when it comes).
+    fn plan_reminders(&self, _list: &[plenty_shell::remind::Reminder]) {}
+    /// Runs a background job in `secs` seconds.
+    fn run_later(&self, _job: &str, _secs: i64) {}
+    /// Runs a background job every `minutes` (0: stops it).
+    fn every(&self, _job: &str, _minutes: i64) {}
+    /// The phone's country ("AU").
+    fn country(&self) -> String {
+        "AU".into()
+    }
+    /// The network (None on a computer without one, and in tests that don't give one).
+    fn http(&self) -> Option<std::sync::Arc<dyn plenty_sync::http::Http>> {
+        None
+    }
+    /// One of the app's own files inside the APK (the identifier's model).
+    fn asset(&self, _name: &str) -> Option<Vec<u8>> {
+        None
+    }
     /// Runs a background job soon (a sync after a change), on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
     /// A line in the phone's log: ids and counts only, never a plant's name or words.
@@ -45,6 +73,8 @@ pub trait Phone {
 pub fn tz(phone: &dyn Phone) -> jiff::tz::TimeZone {
     jiff::tz::TimeZone::get(&phone.zone()).unwrap_or(jiff::tz::TimeZone::UTC)
 }
+
+static RUN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 /// New ids (UUIDs, as 0.20.4's) from the phone's random source: each the SHA-256 of the seed, the moment and a count,
 /// so two are never the same.
@@ -68,10 +98,13 @@ impl Ids {
     pub fn next(&self) -> String {
         let n = self.n.get();
         self.n.set(n + 1);
+        // a count for the whole run too, so ids made in the same millisecond from the same seed still differ
+        let run = RUN.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let mut h = Sha256::new();
         h.update(&self.seed);
         h.update(self.now.to_le_bytes());
         h.update(n.to_le_bytes());
+        h.update(run.to_le_bytes());
         let mut b: [u8; 16] = [0; 16];
         b.copy_from_slice(h.finalize().get(..16).unwrap_or(&[0; 16]));
         b[6] = (b[6] & 0x0F) | 0x40;
@@ -91,4 +124,33 @@ impl Ids {
     pub fn maker(&self) -> impl FnMut() -> String + '_ {
         move || self.next()
     }
+}
+
+/// Today on the phone.
+pub fn today(phone: &dyn Phone) -> jiff::civil::Date {
+    jiff::Timestamp::from_millisecond(phone.now())
+        .map(|t| t.to_zoned(tz(phone)).date())
+        .unwrap_or_default()
+}
+
+/// Minutes after midnight now, on the phone.
+pub fn minutes(phone: &dyn Phone) -> i64 {
+    jiff::Timestamp::from_millisecond(phone.now())
+        .map(|t| {
+            let z = t.to_zoned(tz(phone));
+            i64::from(z.hour()) * 60 + i64::from(z.minute())
+        })
+        .unwrap_or(0)
+}
+
+/// The background jobs.
+pub mod jobs {
+    /// Plenty Connect's sync (soon after a change, and every so often).
+    pub const SYNC: &str = "sync";
+    /// A scheduled backup.
+    pub const BACKUP: &str = "backup";
+    /// Sync with your other devices and the folder.
+    pub const OTHER: &str = "other_sync";
+    /// The weather and sensors fetched before the daily reminder.
+    pub const MORNING: &str = "morning";
 }
