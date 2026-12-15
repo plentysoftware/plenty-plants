@@ -1,7 +1,8 @@
 #!/bin/sh
 # The plant identifier on the phone (Iris 9 by Bruno Paiva, CC BY 4.0, https://huggingface.co/brunopaiva15/iris):
 # fetches its three files at a pinned revision, checks each against its SHA-256, converts the TensorFlow Lite model
-# to ONNX once (tf2onnx, pinned versions) for Plenty Core's plenty-ml (rten), and checks the ONNX file against its pin
+# to ONNX once (tf2onnx, pinned versions) for Plenty Core's plenty-ml (rten), tidies it so every conversion is the
+# same (tools/iris-tidy.py: names renumbered, float16 weights kept as float16), and checks the ONNX file against its pin
 # too (crates/plants/src/identify.rs, IRIS9_ONNX). Nothing here is ever committed: the files are 9 MB.
 # Usage: tools/iris-model.sh <folder>      (IRIS_PRINT=1 prints the ONNX file's SHA-256 instead of checking it)
 set -eu
@@ -26,8 +27,9 @@ if [ ! -x "$venv/bin/python" ]; then
   python3 -m venv "$venv"
   "$venv/bin/pip" -q install tensorflow-cpu==2.15.1 tf2onnx==1.16.1 onnx==1.16.2 numpy==1.26.4 protobuf==3.20.3
 fi
-"$venv/bin/python" -I -m tf2onnx.convert --tflite "$dir/plants.tflite" --output "$dir/iris9.onnx" --opset 15 > "$dir/convert.log" 2>&1 \
+"$venv/bin/python" -I -m tf2onnx.convert --tflite "$dir/plants.tflite" --output "$dir/iris9-raw.onnx" --opset 15 > "$dir/convert.log" 2>&1 \
   || { tail -30 "$dir/convert.log" >&2; exit 1; }
+"$venv/bin/python" -I "$(dirname "$0")/iris-tidy.py" "$dir/iris9-raw.onnx" "$dir/iris9.onnx"
 sum=$(sha256sum "$dir/iris9.onnx" | cut -d' ' -f1)
 size=$(wc -c < "$dir/iris9.onnx")
 if [ "${IRIS_PRINT:-}" = 1 ]; then echo "iris9.onnx $size bytes, SHA-256 $sum"; exit 0; fi
