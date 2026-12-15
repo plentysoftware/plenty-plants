@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: f1932471d38472f862e3af2996dfd8e9bbe08ed7
+- commit: 077ac234bf1a098f36bfdc01c106f3ecba1568fd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49176087151
-- time: 2026-12-14T01:23:09Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49546109532
+- time: 2026-12-15T13:17:37Z
 
 ## Errors
 ```
@@ -80,12 +80,12 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/app/src/main/kotlin/org/
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
 > Task :app:mergeLibDexFossDebug
+> Task :app:mergeProjectDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797204812579.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797339737298.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/build/reports/problems/problems-report.html
 
@@ -95,7 +95,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 51s
+BUILD SUCCESSFUL in 1m 50s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
