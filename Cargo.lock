@@ -620,8 +620,10 @@ version = "0.21.0"
 dependencies = [
  "jiff",
  "plants",
+ "plenty-backup",
  "plenty-store",
  "serde_json",
+ "sha2",
  "tempfile",
 ]
 
