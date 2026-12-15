@@ -30,6 +30,7 @@
 pub mod bin;
 pub mod care;
 pub mod dates;
+pub mod diagnose;
 pub mod export;
 pub mod identify;
 pub mod json;
@@ -41,3 +42,4 @@ pub mod settings;
 pub mod sync;
 pub mod takeover;
 pub mod units;
+pub mod weather;

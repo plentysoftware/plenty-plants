@@ -70,7 +70,8 @@ pub struct Shown {
 /// Whether it's the warm season at a home: October to March in the south (a home with no town counts as south,
 /// as 0.20.4), April to September in the north.
 pub fn is_warm_season(home: Option<&Home>, month: i8) -> bool {
-    let south = home.map(|h| h.lat).unwrap_or(-27.0) < 0.0;
+    // a home with no town yet counts as south (0.20.4 read its 0° as north)
+    let south = home.filter(|h| h.has_place()).map_or(-27.0, |h| h.lat) < 0.0;
     let summerish = (4..=9).contains(&month);
     if south {
         !summerish
