@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names, icon colour and widget words Android shows, the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Plants</string>
+    <string name="app_home_name">Plants</string>
+    <string name="settings">Settings</string>
+    <string name="pl_widget_name">Today\'s care</string>
+    <string name="pl_widget_desc">What needs watering and care today, each with a done button.</string>
+    <string name="pl_widget_empty">All done for today</string>
+    <string name="pl_tile">Identify a plant</string>
+    <color name="plants_icon_background">#FF2D6A45</color>
+</resources>
