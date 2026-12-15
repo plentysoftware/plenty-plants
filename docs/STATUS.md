@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule on `plants-core` 215c4b8: 0.19.1 with Plants' pieces), VERSION_CODE 7 (APKs 71, 72, 73). Not released: Plenty Core with Plants' pieces comes first, then 0.21.0.
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
