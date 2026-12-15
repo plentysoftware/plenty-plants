@@ -106,6 +106,20 @@ The plant checker works through what you've noticed, how often you water, its li
 </details>
 
 <details>
+<summary><b>How much water does my plant need?</b></summary>
+
+**Tools › Water calculator**: pick the pot size, the kind of plant and its light, and it says about how much each time and how often, for this season. **Use for a plant** sets that plant's watering. Always check the mix with your finger first.
+
+</details>
+
+<details>
+<summary><b>Is it time to repot?</b></summary>
+
+**Tools › Repot checker**: pick the plant and tick what you see (roots out of the holes, circling roots, water running straight through and so on). It says Not yet, Soon or Time to repot, the next pot size and whether now's a good season. **I've repotted it** logs it and keeps the new pot size.
+
+</details>
+
+<details>
 <summary><b>Why did it skip watering my outdoor plants?</b></summary>
 
 When rain has fallen (yesterday) or is due today, outdoor plants skip a watering. You can set how much rain counts, or turn it off, in **Settings › Plants and care**. Tap **Water anyway** if they still need it.
