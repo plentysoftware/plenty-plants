@@ -12,6 +12,8 @@ Rewritten in Rust on Plenty Core. Everything is where it was: your plants, homes
 - First open is one screen; Settings, the recycle bin, Make it yours and About look and work like every Plenty app.
 - The identifier frames photos exactly as it was trained, so its answers can differ a little from 0.20.4's.
 - A home with no town yet follows southern seasons.
+- The **+** on Plants opens its menu just above the button; the **Wishlist** shows wishlist plants that aren't in a home yet, whichever home is on show.
+- Tap a **recent scan** to see its results again; hold it to delete it.
 
 **Still here, as in 0.20.4**
 - **Identify** from up to five photos: the built-in identifier (about 1,500 plants, offline), Pl@ntNet with your free key, your Plenty Connect server, sources you add; toxic plants and Queensland weeds flagged.
