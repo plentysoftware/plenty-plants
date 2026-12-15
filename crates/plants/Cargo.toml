@@ -1,0 +1,23 @@
+[package]
+name = "plants"
+description = "Plenty Plants' engine: homes and spots, plants and their care schedules (seasons, weather, sensors, snooze, skip, away), the care journal with photos, progress updates and their maths, identification results (the identifier on the phone, Pl@ntNet, Plant.id, the server) combined, the care library and the tools' data, the takeover of 0.20.4's files, Plenty Connect's and other-device sync's records, the recycle bin, the app's own zip and Send once, CSV, pot labels, settings and their rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+sha2 = "0.10"
+base64 = "0.22"
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+
+[dev-dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+
+[lints]
+workspace = true

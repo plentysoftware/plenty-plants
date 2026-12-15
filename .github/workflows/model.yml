@@ -1,36 +1,70 @@
 name: Plant identifier model
-# Brings the on-phone plant identifier (Iris 9 by Bruno Paiva, CC BY 4.0) into the app's assets and commits it, so
-# every build (and F-Droid) uses the same files. Runs when this file changes, or by hand.
-# Source: https://huggingface.co/brunopaiva15/iris  (plants.tflite, labels.txt, model.json)
+# The identifier on the phone (Iris 9 by Bruno Paiva, CC BY 4.0) for the Rust app: fetched at its pinned revision and
+# checked by SHA-256, converted once to ONNX (tools/iris-model.sh, pinned tf2onnx), then run by Plenty Core's
+# plenty-ml (rten) beside TensorFlow Lite on eight photos of plants from Wikimedia Commons and three made-up inputs
+# (tools/iris-check.py). The model is never committed; the report and the ONNX file are kept as the run's artifact.
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/model.yml']
-permissions:
-  contents: write
+    branches: [rust]
+    paths: ['.github/workflows/model.yml', 'tools/iris-*']
 jobs:
   model:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Download the model
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: plenty-core -> target
+      - name: Fetch and convert the model (printing the ONNX file's SHA-256)
         run: |
-          set -e
-          dir=app/src/main/assets/iris
-          mkdir -p "$dir"
-          base=https://huggingface.co/brunopaiva15/iris/resolve/main
-          for f in plants.tflite labels.txt model.json; do
-            curl -fsSL --retry 3 -o "$dir/$f" "$base/$f"
+          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
+          # a second conversion, to see that it comes out the same each time (so the build can pin it)
+          cp "$RUNNER_TEMP/iris/iris9.onnx" "$RUNNER_TEMP/first.onnx"
+          IRIS_PRINT=1 IRIS_VENV="$RUNNER_TEMP/venv" sh tools/iris-model.sh "$RUNNER_TEMP/iris"
+          cmp "$RUNNER_TEMP/first.onnx" "$RUNNER_TEMP/iris/iris9.onnx" && echo "The conversion is the same each time"
+          sh tools/iris-model.sh "$RUNNER_TEMP/iris" || echo "::warning::iris9.onnx isn't pinned yet (see the SHA-256 above)"
+      - name: Eight test photos (Wikimedia Commons, 960 px)
+        run: |
+          mkdir -p "$RUNNER_TEMP/photos"
+          for f in Monstera_deliciosa3.jpg Ocimum_basilicum_8zz.jpg Spathiphyllum_cochlearispathum_RTBG.jpg \
+                   Rose_Papa_Meilland.jpg Epipremnum_aureum_31082012.jpg Aloe_vera_flower_inset.png Ficus_lyrata1.jpg \
+                   Sunflower_sky_backdrop.jpg; do
+            curl -sSfL --retry 3 -A "PlentyPlants (+https://github.com/plentysoftware/plenty-plants)" \
+              -o "$RUNNER_TEMP/photos/$f" "https://commons.wikimedia.org/wiki/Special:FilePath/$f?width=960"
           done
-          ls -la "$dir"
-          sha256sum "$dir"/* | tee "$dir/SHA256SUMS"
-          head -c 600 "$dir/model.json"; echo
-          head -5 "$dir/labels.txt"; wc -l "$dir/labels.txt"
-      - name: Commit it
+          sha256sum "$RUNNER_TEMP"/photos/*
+      - name: TensorFlow Lite's answers (the model's own framing, with Pillow)
         run: |
-          git config user.name "Declan Plenty"
-          git config user.email "support@plentysoftware.org"
-          git add app/src/main/assets/iris
-          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
-          git commit -m "Plant identifier model (Iris 9, CC BY 4.0) in the app's assets"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          "$RUNNER_TEMP/venv/bin/pip" -q install pillow==12.0.0
+          "$RUNNER_TEMP/venv/bin/python" tools/iris-check.py prepare "$RUNNER_TEMP/iris" "$RUNNER_TEMP/photos" "$RUNNER_TEMP/work"
+      - name: plenty-ml's answers (rten, Rust)
+        run: |
+          rustup toolchain install stable --profile minimal
+          run() { cargo run -q --release --manifest-path plenty-core/Cargo.toml -p plenty-ml --example classify -- \
+                  "$RUNNER_TEMP/iris/iris9.onnx" "$RUNNER_TEMP/iris/labels.txt" "$@"; }
+          run "$RUNNER_TEMP"/work/*.f32 > "$RUNNER_TEMP/rust-f32.json"
+          run "$RUNNER_TEMP"/work/*.png > "$RUNNER_TEMP/rust-png.json"
+          run "$RUNNER_TEMP"/photos/* > "$RUNNER_TEMP/rust-photo.json"
+          grep load_ms "$RUNNER_TEMP/rust-f32.json"
+      - name: Compare
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/iris-check.py compare "$RUNNER_TEMP/work" "$RUNNER_TEMP/rust-f32.json" \
+            "$RUNNER_TEMP/rust-png.json" "$RUNNER_TEMP/rust-photo.json" "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iris-check
+          path: |
+            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/rust-*.json
+            ${{ runner.temp }}/work/tflite.json
+            ${{ runner.temp }}/iris/iris9.onnx
+            ${{ runner.temp }}/iris/convert.log
