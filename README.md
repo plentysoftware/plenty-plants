@@ -346,28 +346,37 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-plants/iss
 
 ## Build
 
+From 0.21.0 Plenty Plants is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with Slint for its screens (branch `rust` until it's released). The Build workflow (`.github/workflows/build.yml`) is the recipe:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-plants
 cd plenty-plants
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+sh tools/iris-model.sh android/app/src/main/assets/iris
+cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release && cd ../..
+./gradlew -p android assembleDebug
 ```
+
+The plant identifier (Iris 9) is fetched by `iris-model.sh` from its pinned revision on Hugging Face, turned into ONNX by our own converter (`tools/iris-onnx.py`), and checked against its pinned SHA-256; it's never kept in the repo.
 
 ## Credits
 
-Built on [Fossify Commons](https://github.com/FossifyOrg/Commons), with the [Iris plant identifier](https://huggingface.co/brunopaiva15/iris) by Bruno Paiva. Thank you to everyone who made them.
+Built in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0), modelled on PictureThis, with the [Iris plant identifier](https://huggingface.co/brunopaiva15/iris) by Bruno Paiva (CC BY 4.0), which identifies plants on the phone. Thank you to everyone who made them.
 
 | Also uses | Licence |
 |---|---|
 | [Iris plant identifier](https://huggingface.co/brunopaiva15/iris) (Bruno Paiva) | CC BY 4.0 |
-| [TensorFlow Lite](https://github.com/tensorflow/tensorflow) | Apache-2.0 |
+| [rten](https://github.com/robertknight/rten) by Robert Knight, which runs it | MIT or Apache-2.0 |
 | [Open-Meteo](https://open-meteo.com) weather | CC BY 4.0 |
 | [Pl@ntNet](https://my.plantnet.org) (with your own key) | Their terms |
 | [Wikipedia](https://www.wikipedia.org) summaries | CC BY-SA 4.0 |
 | [GBIF](https://www.gbif.org) species names | CC BY 4.0 |
 
-The care library, pest guide, weed list and veggie calendar were written for this app. Pet safety follows the [ASPCA plant list](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants); weeds follow [Biosecurity Queensland](https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/land-management/health-pests-weeds-diseases/weeds-diseases/invasive-plants/restricted).
+With thanks to [Slint](https://slint.dev/) (GPL-3.0), [jiff](https://github.com/BurntSushi/jiff) (MIT or Unlicense), serde_json, zip, flate2, sha2, base64, image, pdf-writer, qrcode, ureq and rustls (each MIT or Apache-2.0).
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+The care library, pest guide, weed list and veggie calendar were written for this app. Pet safety follows the [ASPCA plant list](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants); weeds follow [Biosecurity Queensland](https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/land-management/health-pests-weeds-diseases/weeds-diseases/invasive-plants/restricted); the community link is [iNaturalist](https://www.inaturalist.org).
+
+And the libraries in every Plenty app: [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
