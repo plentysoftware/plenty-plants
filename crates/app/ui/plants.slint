@@ -1087,7 +1087,7 @@ export component PlantsWindow inherits PlentyWindow {
                 title: root.p-title;
                 back: true;
                 go-back => { root.p-back(); }
-                if root.p-can-edit: IconButton { icon: @image-url("icons/pl-edit.svg"); label: root.w-edit; clicked => { root.p-edit(); } }
+                if root.p-can-edit: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/edit.svg"); label: root.w-edit; clicked => { root.p-edit(); } }
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); label: root.w-share; clicked => { root.p-share(); } }
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.p-more(); } }
             }

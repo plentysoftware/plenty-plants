@@ -64,7 +64,6 @@ pub(crate) fn app_icon(name: &str) -> Option<&'static [u8]> {
         "pl-calendar" => include_bytes!("../ui/icons/pl-calendar.svg"),
         "pl-cutting" => include_bytes!("../ui/icons/pl-cutting.svg"),
         "pl-diagnose" => include_bytes!("../ui/icons/pl-diagnose.svg"),
-        "pl-edit" => include_bytes!("../ui/icons/pl-edit.svg"),
         "pl-family" => include_bytes!("../ui/icons/pl-family.svg"),
         "pl-feed" => include_bytes!("../ui/icons/pl-feed.svg"),
         "pl-heart-leaf" => include_bytes!("../ui/icons/pl-heart-leaf.svg"),

@@ -141,6 +141,8 @@ pub fn run(phone: &dyn Phone, kept: &mut Kept) -> Result<Report, Problem> {
             plants::settings::PREFS,
             plants::settings::SOURCES,
             plants::settings::KEYS,
+            plants::settings::SENSORS,
+            plants::settings::WEATHER,
         ],
     );
     r.skipped += left.unreadable.len();
@@ -155,6 +157,41 @@ pub fn run(phone: &dyn Phone, kept: &mut Kept) -> Result<Report, Problem> {
         r.settings += 1;
     }
     kept.state.home = home;
+    // the shared settings (look, region, screenshots, the bin) and App lock, as Plenty Core reads them for every app
+    if let Some(main) = left.prefs.get(MAIN_PREFS).filter(|m| !m.is_empty()) {
+        let plain: serde_json::Map<String, Value> =
+            main.iter().map(|(k, v)| (k.clone(), v.plain())).collect();
+        kept.state.shared = plenty_ui::shared::Shared::from_prefs(&plain);
+        kept.state.lock = plenty_ui::lock::Lock::from_prefs(&plain);
+    }
+    // the weather and sensor caches (both can be fetched again)
+    if let Some(wx) = left.prefs.get(plants::settings::WEATHER) {
+        for (home, v) in wx {
+            if let Some(text) = v
+                .plain()
+                .as_str()
+                .filter(|t| plants::weather::parse(t).is_some())
+            {
+                kept.state.weather.insert(home.clone(), text.to_string());
+            }
+        }
+    }
+    if let Some(sensors) = left.prefs.get(plants::settings::SENSORS) {
+        if let Some(last) = sensors
+            .get("last")
+            .and_then(|v| v.plain().as_str().map(str::to_string))
+        {
+            let at = sensors
+                .get("at")
+                .and_then(|v| v.plain().as_i64())
+                .unwrap_or(0);
+            if let Some(mut o) = plants::json::object(&last) {
+                o.insert("_at".into(), Value::from(at));
+                kept.state.sensors = Value::Object(o).to_string();
+            }
+        }
+    }
+    kept.state.welcomed = had_data;
     let mut seal = |name: &str, value: &str| {
         if !value.is_empty() {
             phone.keep_secret(name, value);
@@ -270,6 +307,11 @@ mod tests {
             r#"<map><boolean name="on_weather-openmeteo" value="true" /></map>"#,
         )
         .unwrap();
+        fs::write(
+            prefs.join("plenty_plants_sensors.xml"),
+            r#"<map><string name="last">{&quot;sensors&quot;:[{&quot;entity&quot;:&quot;sensor.fern&quot;,&quot;name&quot;:&quot;Fern&quot;,&quot;value&quot;:31}]}</string><long name="at" value="5" /></map>"#,
+        )
+        .unwrap();
         fs::write(prefs.join("plenty_plants_keys.xml"), r#"<map><boolean name="moved" value="true" /><boolean name="set_020" value="true" /><string name="plantnet_key">2b10secret</string></map>"#).unwrap();
     }
 
@@ -296,6 +338,8 @@ mod tests {
         assert!(!k.care_settings().seasons);
         assert_eq!(k.care_settings().hot_day, 35);
         assert_eq!(k.setting("on_weather-openmeteo"), Some(json!(true)));
+        assert!(k.state.welcomed);
+        assert_eq!(crate::outside::sensors(&k)[0].value, 31);
         // nothing personal in the log
         let log = f.logged.borrow().join(" ");
         assert!(!log.contains("Monstera") && !log.contains("2b10"));

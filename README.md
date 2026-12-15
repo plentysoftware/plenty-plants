@@ -54,14 +54,17 @@ with the household through your own Plenty Connect server, so whoever waters a p
 - **Today**: What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering when it rains and get it early on hot days; watering slows in the cool or dry season. Snooze, skip, or tick it off.
 - **More than one home**: Your place, a family member's, a holiday house or your desk, each with its own town, weather and climate, and spots inside (Lounge, Back patio) with their light.
 - **Plant pages**: Care schedule, its spot and whether the light suits it, pet safety, a photo journal and timeline, care notes from the built-in library and Wikipedia, and a family tree for cuttings.
+- **Progress** (new in 0.21.0): add a progress update with photos and measurements (height, spread, leaves, flowers or fruit) and how it's doing. Each plant shows the change, a chart of each measurement, its photos over time and **Compare** (two dates side by side), and can remind you to add an update every so often. Make a **Progress report** PDF to keep, print or send.
+- **Widget, shortcuts and tile** (new): a Today's care widget with a done button on each task, Identify, Diagnose and Today's care on the icon's shortcuts, and an Identify a plant Quick Settings tile.
+- **Reminder buttons** (new): **All done** and **Snooze till tomorrow** right on the daily reminder.
 - **Tools**: A light meter (with a graph, saved to a spot), water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode with a plant-sitter note, QR pot labels, propagation, a veggie calendar for your climate, supplies and care guides.
 - **Your sources**: The ones on your phone are on to start with; every online source (Pl@ntNet, Open-Meteo weather, Wikipedia, GBIF and the rest) stays off until you switch it on. Switch them on, off or reorder them area by area (Identify, Diagnose, Plant info and care, Safety, Weather). Add your own to any area: a Pl@ntNet or Plant.id key, your own server, or a web page to look plants up on.
 - **AI, if you want it**: Off to start with. Bring your own: an API key (OpenAI-style or Anthropic), a model on your own computer (Ollama, LM Studio), or your Plenty Connect server. Plenty Plants works fully without it.
 - **Household sharing**: Homes and plants on your household server: everyone sees what needs doing and who did it.
 - **Share with someone**: a plant, or a home with its plants: on Plenty Connect with the household or some people (each able to change it or only see it), to a phone nearby with a QR code (with its journal and photos, straight from phone to phone), or as words through any app.
-- **Sync with your other phone**: no server needed. Pair two phones once with a QR code and your homes, spots, plants, care journals and photos stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync).
+- **Sync with another device**: no server needed. Pair two phones once with a QR code and your homes, spots, plants, care journals, progress and photos stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Other ways to sync).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Your data**: back up to a folder you pick every day or week, transfer everything to another device by QR code over Wi-Fi, export your plants or the care journal as CSV for a spreadsheet (new), and a recycle bin for plants, homes and progress updates.
 - **Make it yours**, **Accessibility** and **Format**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, light, dark or true black, text size, contrast and more; dates, 12- or 24-hour time, °C or °F, millimetres or inches of rain, lux or foot-candles.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
 - **For tinkerers**: save your settings as a readable JSON file (Settings › Your data), bring them into another phone, and see exactly what the app stores.
@@ -119,7 +122,7 @@ Every online source starts switched off, so nothing leaves your phone until you 
 <details>
 <summary><b>How do I keep my plants in step on two phones?</b></summary>
 
-With Plenty Connect, join on both phones: they keep in step through your server. Without one: **Settings › Plenty Connect › Other ways to sync › Sync with your other phone** on both phones, scan the code once, and your homes, spots, plants, journals and photos sync over your Wi-Fi, encrypted. A phone that keeps plants on a Plenty Connect server uses the server for them instead.
+With Plenty Connect, join on both phones: they keep in step through your server. Without one: **Settings › Other ways to sync › Sync with another device** on both phones, scan the code once, and your homes, spots, plants, journals and photos sync over your Wi-Fi, encrypted. A phone that keeps plants on a Plenty Connect server uses the server for them instead.
 
 </details>
 
@@ -141,6 +144,34 @@ Yes: join Plenty Connect (0.20.0 or newer). Homes and plants are shared with the
 <summary><b>Does it work with Home Assistant soil sensors?</b></summary>
 
 Yes, through your Plenty Connect server (it already talks to Home Assistant for Plenty To Do). Pick a sensor for a plant and it's watered when the soil gets dry instead of on a schedule. An admin has to give you Home Assistant on the server.
+
+</details>
+
+<details>
+<summary><b>How do I track how a plant is growing?</b></summary>
+
+On the plant's page, under **Progress**, tap **Add a progress update**: take a photo or two (try the same spot and angle each time, so they line up), add any measurements you like (height, spread, leaves, flowers or fruit; leave any blank) and how it's doing. Each update goes in the journal too. With two updates or more, the chart shows each measurement over time, **Compare** puts two photos side by side, and **Progress report** makes a PDF for the time you pick (a month, 6 months, everything, or your own dates). To be reminded, open its **Care schedule › Progress update** and set how often (off to start with). Hold an update in the journal to change or delete it.
+
+</details>
+
+<details>
+<summary><b>How do I add the widget, the tile or the shortcuts?</b></summary>
+
+**Settings › Make it yours › Widgets** has Add the Today's care widget and Add the Quick Settings tile. Or touch and hold the home screen, then **Widgets › Plants**. The widget follows the home you have on Today; tap a task's tick to do it, or the plant to open it. Touch and hold the Plants icon for Identify, Diagnose and Today's care.
+
+</details>
+
+<details>
+<summary><b>What do All done and Snooze till tomorrow do?</b></summary>
+
+They're on the daily reminder. **All done** logs every task in it as done by you and moves each schedule on. **Snooze till tomorrow** puts those tasks off a day. Tap the reminder itself to open Today. Set its time, or turn it off, in **Settings › Notifications**.
+
+</details>
+
+<details>
+<summary><b>Can I get my plants into a spreadsheet?</b></summary>
+
+Yes: **Settings › Your data › Plants as CSV** (one row a plant) or **Care journal as CSV** (one row an entry, with measurements). The .zip (**Everything as a .zip**) is the one to bring back in.
 
 </details>
 
@@ -220,7 +251,7 @@ Open **Settings › Your data**. **Choose what to export** saves one file with a
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Transfer between devices › Send to a phone nearby**. On the new phone, open the same app, then **Transfer between devices › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -352,7 +383,8 @@ From 0.21.0 Plenty Plants is written in Rust on [Plenty Core](https://github.com
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-plants
 cd plenty-plants
 cargo test --workspace
-sh tools/iris-model.sh android/app/src/main/assets/iris
+sh tools/iris-model.sh /tmp/iris && mkdir -p android/app/src/main/assets
+cp /tmp/iris/iris9.onnx /tmp/iris/labels.txt /tmp/iris/model.json android/app/src/main/assets/
 cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release && cd ../..
 ./gradlew -p android assembleDebug
 ```

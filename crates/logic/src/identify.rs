@@ -90,6 +90,37 @@ pub struct Found {
     pub problems: Vec<String>,
 }
 
+/// What a scan needs from what's kept, taken in a moment (so the slow part runs without holding it): the sources on
+/// in its area, Format's units, the plant's home's recent weather and the AI set-up.
+#[derive(Debug, Clone)]
+pub struct Asked {
+    /// The sources on, in order.
+    pub sources: Vec<Source>,
+    /// Format's units.
+    pub shown: diagnose::Shown,
+    /// The plant's home's recent weather.
+    pub recent: Option<plants::weather::Recent>,
+    /// The AI set-up.
+    pub ai: sources::Ai,
+}
+
+/// Takes what a scan in `area` needs.
+pub fn asked(k: &Kept, phone: &dyn Phone, area: &str, plant: Option<&Plant>) -> Asked {
+    let u = views::units(k, phone);
+    Asked {
+        sources: sources::active(k, phone, area),
+        shown: diagnose::Shown {
+            metric: u.metric,
+            fahrenheit: u.fahrenheit,
+        },
+        recent: plant
+            .and_then(|p| k.state.weather.get(&p.home_id))
+            .and_then(|s| plants::weather::parse(s))
+            .map(|r| r.recent(crate::phone::today(phone))),
+        ai: sources::ai(k, phone),
+    }
+}
+
 /// Identifies the photos (with each one's part, `auto` when not sure) with every Identify source that's on.
 pub fn identify(
     k: &Kept,
@@ -99,10 +130,29 @@ pub fn identify(
     photos: &[Vec<u8>],
     organs: &[String],
 ) -> Found {
+    identify_with(
+        &asked(k, phone, "identify", None),
+        phone,
+        server,
+        lib,
+        photos,
+        organs,
+    )
+}
+
+/// Identify with what was taken already.
+pub fn identify_with(
+    a: &Asked,
+    phone: &dyn Phone,
+    server: Option<&dyn Server>,
+    lib: &Library,
+    photos: &[Vec<u8>],
+    organs: &[String],
+) -> Found {
     let photos: Vec<&Vec<u8>> = photos.iter().take(rules::MAX_PHOTOS).collect();
     let mut m = Merge::default();
-    for s in sources::active(k, phone, "identify") {
-        let r = ask_identify(k, phone, server, &s, &photos, organs, &mut m);
+    for s in a.sources.clone() {
+        let r = ask_identify(phone, server, &s, &photos, organs, &mut m);
         if let Err(e) = r {
             m.problems.push(format!("{}: {e}", s.name));
         }
@@ -118,7 +168,6 @@ pub fn identify(
 
 #[allow(clippy::too_many_arguments)]
 fn ask_identify(
-    _k: &Kept,
     phone: &dyn Phone,
     server: Option<&dyn Server>,
     s: &Source,
@@ -256,11 +305,22 @@ pub fn diagnose(
     answers: &Answers,
     close_ups: &[Vec<u8>],
 ) -> (Report, Option<String>) {
-    let u = views::units(k, phone);
-    let shown = diagnose::Shown {
-        metric: u.metric,
-        fahrenheit: u.fahrenheit,
-    };
+    let a = asked(k, phone, "diagnose", plant);
+    diagnose_with(&a, phone, server, lib, plant, answers, close_ups)
+}
+
+/// Diagnose with what was taken already.
+#[allow(clippy::too_many_arguments)]
+pub fn diagnose_with(
+    a: &Asked,
+    phone: &dyn Phone,
+    server: Option<&dyn Server>,
+    lib: &Library,
+    plant: Option<&Plant>,
+    answers: &Answers,
+    close_ups: &[Vec<u8>],
+) -> (Report, Option<String>) {
+    let shown = a.shown;
     let entry = plant.and_then(|p| {
         if p.care_key.is_empty() {
             lib.find(&p.scientific, &p.name)
@@ -268,14 +328,11 @@ pub fn diagnose(
             lib.get(&p.care_key)
         }
     });
-    let recent = plant
-        .and_then(|p| k.state.weather.get(&p.home_id))
-        .and_then(|s| plants::weather::parse(s))
-        .map(|r| r.recent(crate::phone::today(phone)));
+    let recent = a.recent;
     let mut causes = Vec::new();
     let mut used = Vec::new();
     let mut problems = Vec::new();
-    for s in sources::active(k, phone, "diagnose") {
+    for s in a.sources.clone() {
         use plants::settings::source as ids;
         let r: Result<bool, String> = match (s.id.as_str(), s.kind.as_str()) {
             (ids::DX_CHECKER, _) => {
@@ -354,7 +411,7 @@ pub fn diagnose(
         }
     }
     let report = diagnose::report(causes, used, problems);
-    let ai = sources::ai(k, phone);
+    let ai = a.ai.clone();
     let write_up = if ai.ready() {
         let prompt = diagnose::ai_prompt(plant, &report, answers);
         ask_ai(

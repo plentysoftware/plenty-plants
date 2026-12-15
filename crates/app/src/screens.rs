@@ -545,11 +545,14 @@ pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) 
             .collect::<Vec<_>>(),
     )));
     st.care = rows.iter().map(|r| r.0).collect();
-    let cool = st.t().care_settings().seasons
-        && !plants::care::is_warm_season(
-            st.t().home(&p.home_id),
-            plants::dates::month(phone.now(), &plants_logic::phone::tz(phone)),
-        );
+    let cool = {
+        let t = st.t();
+        t.care_settings().seasons
+            && !plants::care::is_warm_season(
+                t.home(&p.home_id),
+                plants::dates::month(phone.now(), &plants_logic::phone::tz(phone)),
+            )
+    };
     win.set_p_care_note(
         if cool {
             "It's the cool season here: watering is stretched out and feeding has stopped."

@@ -90,6 +90,30 @@ pub fn next_at(k: &Kept, phone: &dyn Phone) -> i64 {
     }
 }
 
+/// The phone as it will be at a later moment (what's due when the reminder shows).
+struct At<'a> {
+    phone: &'a dyn Phone,
+    at: i64,
+}
+
+impl Phone for At<'_> {
+    fn now(&self) -> i64 {
+        self.at
+    }
+    fn zone(&self) -> String {
+        self.phone.zone()
+    }
+    fn seed(&self) -> Vec<u8> {
+        self.phone.seed()
+    }
+    fn app_dir(&self) -> Option<std::path::PathBuf> {
+        self.phone.app_dir()
+    }
+    fn country(&self) -> String {
+        self.phone.country()
+    }
+}
+
 /// Plans the reminder again (or none when it's off). Its words are tomorrow's as known now; planned again as things
 /// change.
 pub fn plan(k: &Kept, phone: &dyn Phone, lib: &Library) {
@@ -98,7 +122,8 @@ pub fn plan(k: &Kept, phone: &dyn Phone, lib: &Library) {
         return;
     }
     let at = next_at(k, phone);
-    let (title, text) = words(k, phone, lib).unwrap_or_default();
+    // what will be due when it shows
+    let (title, text) = words(k, &At { phone, at }, lib).unwrap_or_default();
     if title.is_empty() {
         phone.plan_reminders(&[]);
         return;
