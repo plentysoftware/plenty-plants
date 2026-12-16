@@ -1,16 +1,15 @@
 # household: success
 
-- commit: 0867077afa18435dcbc86e0ef60b3a6f163ac531
+- commit: f0d842a4cb93ee165c02ffcf4818e572a28d6103
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49550899743
-- time: 2026-12-15T14:19:49Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49731999617
+- time: 2026-12-16T07:57:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
 - Settings > Backups > About Backup folder: opened a dialog
@@ -111,6 +110,7 @@
 - Settings > Notifications > Time, 7:00 AM: opened a dialog
 - Settings > Notifications > Away mode, Off: opened a new screen
 - Settings > Notifications > Away mode, Off > 3 days: opened a new screen
+- Settings > Notifications > Away mode, Off > Recycle bin: opened a new screen
 - Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
 - Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
 - Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "on", null]], "records": {"planthomes": {"dev_41oja-Gs.": 1, "dev_VhNUvGoI.": 1}, "plants": {"dev_41oja-Gs.": 1, "dev_VhNUvGoI.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "removed", "dev_leIa4rnnLGHN"], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_leIa4rnn.", "on", null]], "records": {"planthomes": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}, "plants": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}}}
-- left and joined again: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "removed", "dev_leIa4rnnLGHN"], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_leIa4rnn.", "on", null]], "records": {"planthomes": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}, "plants": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "on", null]], "records": {"planthomes": {"dev_GL0xjRN9.": 1, "dev_q0B_slDy.": 1}, "plants": {"dev_GL0xjRN9.": 1, "dev_q0B_slDy.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "removed", "dev_syaYq-TdbV7H"], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_syaYq-Td.", "on", null]], "records": {"planthomes": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}, "plants": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}}}
+- left and joined again: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "removed", "dev_syaYq-TdbV7H"], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_syaYq-Td.", "on", null]], "records": {"planthomes": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}, "plants": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}}}
 0 problems
 ```

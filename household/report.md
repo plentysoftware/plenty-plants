@@ -256,578 +256,586 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/056-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
 
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/056-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/057-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/057-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/058-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/058-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/059-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/059-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/060-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Backups](shots/060-settings-backups.png)  
+![Settings > Backups](shots/061-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
 
-![Settings > Backups > About Backup folder](shots/061-settings-backups-about-backup-folder.png)  
+![Settings > Backups > About Backup folder](shots/062-settings-backups-about-backup-folder.png)  
 Settings > Backups > About Backup folder
 
 - Settings > Backups > About Backup folder: opened a dialog
 
-![Settings > Backups > Back up, Off](shots/062-settings-backups-back-up-off.png)  
+![Settings > Backups > Back up, Off](shots/063-settings-backups-back-up-off.png)  
 Settings > Backups > Back up, Off
 
 - Settings > Backups > Back up, Off: opened a dialog
 
-![Settings > Backups > About Back up](shots/063-settings-backups-about-back-up.png)  
+![Settings > Backups > About Back up](shots/064-settings-backups-about-back-up.png)  
 Settings > Backups > About Back up
 
 - Settings > Backups > About Back up: opened a dialog
 
-![Settings > Backups > Password for backups](shots/064-settings-backups-password-for-backups.png)  
+![Settings > Backups > Password for backups](shots/065-settings-backups-password-for-backups.png)  
 Settings > Backups > Password for backups
 
 - Settings > Backups > Password for backups: opened a dialog
 
-![Settings > Backups > About Password for backups](shots/065-settings-backups-about-password-for-backups.png)  
+![Settings > Backups > About Password for backups](shots/066-settings-backups-about-password-for-backups.png)  
 Settings > Backups > About Password for backups
 
 - Settings > Backups > About Password for backups: opened a dialog
 
 - Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
 
-![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/066-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
+![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/067-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
 Settings > Backups > Also keep a copy on Plenty Connect (changed)
 
-![Settings > Backups > About Also keep a copy on Plenty Connect](shots/067-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
+![Settings > Backups > About Also keep a copy on Plenty Connect](shots/068-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
 Settings > Backups > About Also keep a copy on Plenty Connect
 
 - Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
 
 - Settings > Backups > Back up now, Never: changed something on the page
 
-![Settings > Backups > Back up now, Never (changed)](shots/068-settings-backups-back-up-now-never-changed.png)  
+![Settings > Backups > Back up now, Never (changed)](shots/069-settings-backups-back-up-now-never-changed.png)  
 Settings > Backups > Back up now, Never (changed)
 
-![Settings > Backups > About Back up now](shots/069-settings-backups-about-back-up-now.png)  
+![Settings > Backups > About Back up now](shots/070-settings-backups-about-back-up-now.png)  
 Settings > Backups > About Back up now
 
 - Settings > Backups > About Back up now: opened a dialog
 
-![Settings > Recycle bin](shots/070-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/071-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Homes and spots](shots/071-settings-homes-and-spots.png)  
+![Settings > Homes and spots](shots/072-settings-homes-and-spots.png)  
 Settings > Homes and spots
 
 - Settings > Homes and spots: opened a new screen
 
-![Settings > Homes and spots > Edit From your old phone (home)](shots/072-settings-homes-and-spots-edit-from-your-old-phone-home.png)  
+![Settings > Homes and spots > Edit From your old phone (home)](shots/073-settings-homes-and-spots-edit-from-your-old-phone-home.png)  
 Settings > Homes and spots > Edit From your old phone (home)
 
 - Settings > Homes and spots > Edit From your old phone (home): opened a dialog
 
-![Settings > Homes and spots > Lounge · Medium light](shots/073-settings-homes-and-spots-lounge-medium-light.png)  
+![Settings > Homes and spots > Lounge · Medium light](shots/074-settings-homes-and-spots-lounge-medium-light.png)  
 Settings > Homes and spots > Lounge · Medium light
 
 - Settings > Homes and spots > Lounge · Medium light: opened a dialog
 
-![Settings > Homes and spots > + Add a spot](shots/074-settings-homes-and-spots-add-a-spot.png)  
+![Settings > Homes and spots > + Add a spot](shots/075-settings-homes-and-spots-add-a-spot.png)  
 Settings > Homes and spots > + Add a spot
 
 - Settings > Homes and spots > + Add a spot: opened a dialog
 
 - Settings > Homes and spots > Show this home on Today: changed something on the page
 
-![Settings > Homes and spots > Show this home on Today (changed)](shots/075-settings-homes-and-spots-show-this-home-on-today-changed.png)  
+![Settings > Homes and spots > Show this home on Today (changed)](shots/076-settings-homes-and-spots-show-this-home-on-today-changed.png)  
 Settings > Homes and spots > Show this home on Today (changed)
 
-![Settings > Homes and spots > Edit From your other phone (home)](shots/076-settings-homes-and-spots-edit-from-your-other-phone-home.png)  
+![Settings > Homes and spots > Edit From your other phone (home)](shots/077-settings-homes-and-spots-edit-from-your-other-phone-home.png)  
 Settings > Homes and spots > Edit From your other phone (home)
 
 - Settings > Homes and spots > Edit From your other phone (home): opened a dialog
 
-![Settings > Homes and spots > Add a home](shots/077-settings-homes-and-spots-add-a-home.png)  
+![Settings > Homes and spots > Add a home](shots/078-settings-homes-and-spots-add-a-home.png)  
 Settings > Homes and spots > Add a home
 
 - Settings > Homes and spots > Add a home: opened a dialog
 
-![Settings > Plants and care](shots/078-settings-plants-and-care.png)  
+![Settings > Plants and care](shots/079-settings-plants-and-care.png)  
 Settings > Plants and care
 
 - Settings > Plants and care: opened a new screen
 
 - Settings > Plants and care > Follow the seasons: changed something on the page
 
-![Settings > Plants and care > Follow the seasons (changed)](shots/079-settings-plants-and-care-follow-the-seasons-changed.png)  
+![Settings > Plants and care > Follow the seasons (changed)](shots/080-settings-plants-and-care-follow-the-seasons-changed.png)  
 Settings > Plants and care > Follow the seasons (changed)
 
-![Settings > Plants and care > About Follow the seasons](shots/080-settings-plants-and-care-about-follow-the-seasons.png)  
+![Settings > Plants and care > About Follow the seasons](shots/081-settings-plants-and-care-about-follow-the-seasons.png)  
 Settings > Plants and care > About Follow the seasons
 
 - Settings > Plants and care > About Follow the seasons: opened a dialog
 
 - Settings > Plants and care > Follow the weather: changed something on the page
 
-![Settings > Plants and care > Follow the weather (changed)](shots/081-settings-plants-and-care-follow-the-weather-changed.png)  
+![Settings > Plants and care > Follow the weather (changed)](shots/082-settings-plants-and-care-follow-the-weather-changed.png)  
 Settings > Plants and care > Follow the weather (changed)
 
-![Settings > Plants and care > About Follow the weather](shots/082-settings-plants-and-care-about-follow-the-weather.png)  
+![Settings > Plants and care > About Follow the weather](shots/083-settings-plants-and-care-about-follow-the-weather.png)  
 Settings > Plants and care > About Follow the weather
 
 - Settings > Plants and care > About Follow the weather: opened a dialog
 
-![Settings > Plants and care > Rain that counts as a watering, 0.2 in](shots/083-settings-plants-and-care-rain-that-counts-as-a-watering-0-2-.png)  
+![Settings > Plants and care > Rain that counts as a watering, 0.2 in](shots/084-settings-plants-and-care-rain-that-counts-as-a-watering-0-2-.png)  
 Settings > Plants and care > Rain that counts as a watering, 0.2 in
 
 - Settings > Plants and care > Rain that counts as a watering, 0.2 in: opened a dialog
 
-![Settings > Plants and care > About Rain that counts as a watering](shots/084-settings-plants-and-care-about-rain-that-counts-as-a-waterin.png)  
+![Settings > Plants and care > About Rain that counts as a watering](shots/085-settings-plants-and-care-about-rain-that-counts-as-a-waterin.png)  
 Settings > Plants and care > About Rain that counts as a watering
 
 - Settings > Plants and care > About Rain that counts as a watering: opened a dialog
 
-![Settings > Plants and care > A hot day, 91°](shots/085-settings-plants-and-care-a-hot-day-91.png)  
+![Settings > Plants and care > A hot day, 91°](shots/086-settings-plants-and-care-a-hot-day-91.png)  
 Settings > Plants and care > A hot day, 91°
 
 - Settings > Plants and care > A hot day, 91°: opened a dialog
 
-![Settings > Plants and care > About A hot day](shots/086-settings-plants-and-care-about-a-hot-day.png)  
+![Settings > Plants and care > About A hot day](shots/087-settings-plants-and-care-about-a-hot-day.png)  
 Settings > Plants and care > About A hot day
 
 - Settings > Plants and care > About A hot day: opened a dialog
 
 - Settings > Plants and care > Dogs: changed something on the page
 
-![Settings > Plants and care > Dogs (changed)](shots/087-settings-plants-and-care-dogs-changed.png)  
+![Settings > Plants and care > Dogs (changed)](shots/088-settings-plants-and-care-dogs-changed.png)  
 Settings > Plants and care > Dogs (changed)
 
 - Settings > Plants and care > Cats: changed something on the page
 
-![Settings > Plants and care > Cats (changed)](shots/088-settings-plants-and-care-cats-changed.png)  
+![Settings > Plants and care > Cats (changed)](shots/089-settings-plants-and-care-cats-changed.png)  
 Settings > Plants and care > Cats (changed)
 
 - Settings > Plants and care > Young kids: changed something on the page
 
-![Settings > Plants and care > Young kids (changed)](shots/089-settings-plants-and-care-young-kids-changed.png)  
+![Settings > Plants and care > Young kids (changed)](shots/090-settings-plants-and-care-young-kids-changed.png)  
 Settings > Plants and care > Young kids (changed)
 
-![Settings > Plants and care > Who sees new plants, The household](shots/090-settings-plants-and-care-who-sees-new-plants-the-household.png)  
+![Settings > Plants and care > Who sees new plants, The household](shots/091-settings-plants-and-care-who-sees-new-plants-the-household.png)  
 Settings > Plants and care > Who sees new plants, The household
 
 - Settings > Plants and care > Who sees new plants, The household: opened a dialog
 
-![Settings > Plants and care > About Who sees new plants](shots/091-settings-plants-and-care-about-who-sees-new-plants.png)  
+![Settings > Plants and care > About Who sees new plants](shots/092-settings-plants-and-care-about-who-sees-new-plants.png)  
 Settings > Plants and care > About Who sees new plants
 
 - Settings > Plants and care > About Who sees new plants: opened a dialog
 
-![Settings > Plants and care > Your name in the journal, Declan](shots/092-settings-plants-and-care-your-name-in-the-journal-declan.png)  
+![Settings > Plants and care > Your name in the journal, Declan](shots/093-settings-plants-and-care-your-name-in-the-journal-declan.png)  
 Settings > Plants and care > Your name in the journal, Declan
 
 - Settings > Plants and care > Your name in the journal, Declan: opened a dialog
 
-![Settings > Plants and care > About Your name in the journal](shots/093-settings-plants-and-care-about-your-name-in-the-journal.png)  
+![Settings > Plants and care > About Your name in the journal](shots/094-settings-plants-and-care-about-your-name-in-the-journal.png)  
 Settings > Plants and care > About Your name in the journal
 
 - Settings > Plants and care > About Your name in the journal: opened a dialog
 
-![Settings > Plants and care > Sort plants by, Needs care first](shots/094-settings-plants-and-care-sort-plants-by-needs-care-first.png)  
+![Settings > Plants and care > Sort plants by, Needs care first](shots/095-settings-plants-and-care-sort-plants-by-needs-care-first.png)  
 Settings > Plants and care > Sort plants by, Needs care first
 
 - Settings > Plants and care > Sort plants by, Needs care first: opened a dialog
 
-![Settings > Sources and AI](shots/095-settings-sources-and-ai.png)  
+![Settings > Sources and AI](shots/096-settings-sources-and-ai.png)  
 Settings > Sources and AI
 
 - Settings > Sources and AI: opened a new screen
 
-![Settings > Sources and AI > Identify, 1 on](shots/096-settings-sources-and-ai-identify-1-on.png)  
+![Settings > Sources and AI > Identify, 1 on](shots/097-settings-sources-and-ai-identify-1-on.png)  
 Settings > Sources and AI > Identify, 1 on
 
 - Settings > Sources and AI > Identify, 1 on: opened a new screen
 
 - Settings > Sources and AI > Identify, 1 on > On this phone: changed something on the page
 
-![Settings > Sources and AI > Identify, 1 on > On this phone (changed)](shots/097-settings-sources-and-ai-identify-1-on-on-this-phone-changed.png)  
+![Settings > Sources and AI > Identify, 1 on > On this phone (changed)](shots/098-settings-sources-and-ai-identify-1-on-on-this-phone-changed.png)  
 Settings > Sources and AI > Identify, 1 on > On this phone (changed)
 
-![Settings > Sources and AI > Identify, 1 on > About On this phone](shots/098-settings-sources-and-ai-identify-1-on-about-on-this-phone.png)  
+![Settings > Sources and AI > Identify, 1 on > About On this phone](shots/099-settings-sources-and-ai-identify-1-on-about-on-this-phone.png)  
 Settings > Sources and AI > Identify, 1 on > About On this phone
 
 - Settings > Sources and AI > Identify, 1 on > About On this phone: opened a dialog
 
 - Settings > Sources and AI > Identify, 1 on > Your Plenty Connect server: changed something on the page
 
-![Settings > Sources and AI > Identify, 1 on > Your Plenty Connect server (changed)](shots/099-settings-sources-and-ai-identify-1-on-your-plenty-connect-se.png)  
+![Settings > Sources and AI > Identify, 1 on > Your Plenty Connect server (changed)](shots/100-settings-sources-and-ai-identify-1-on-your-plenty-connect-se.png)  
 Settings > Sources and AI > Identify, 1 on > Your Plenty Connect server (changed)
 
-![Settings > Sources and AI > Identify, 1 on > About Your Plenty Connect server](shots/100-settings-sources-and-ai-identify-1-on-about-your-plenty-conn.png)  
+![Settings > Sources and AI > Identify, 1 on > About Your Plenty Connect server](shots/101-settings-sources-and-ai-identify-1-on-about-your-plenty-conn.png)  
 Settings > Sources and AI > Identify, 1 on > About Your Plenty Connect server
 
 - Settings > Sources and AI > Identify, 1 on > About Your Plenty Connect server: opened a dialog
 
 - Settings > Sources and AI > Identify, 1 on > Pl@ntNet: changed something on the page
 
-![Settings > Sources and AI > Identify, 1 on > Pl@ntNet (changed)](shots/101-settings-sources-and-ai-identify-1-on-pl-ntnet-changed.png)  
+![Settings > Sources and AI > Identify, 1 on > Pl@ntNet (changed)](shots/102-settings-sources-and-ai-identify-1-on-pl-ntnet-changed.png)  
 Settings > Sources and AI > Identify, 1 on > Pl@ntNet (changed)
 
-![Settings > Sources and AI > Identify, 1 on > About Pl@ntNet](shots/102-settings-sources-and-ai-identify-1-on-about-pl-ntnet.png)  
+![Settings > Sources and AI > Identify, 1 on > About Pl@ntNet](shots/103-settings-sources-and-ai-identify-1-on-about-pl-ntnet.png)  
 Settings > Sources and AI > Identify, 1 on > About Pl@ntNet
 
 - Settings > Sources and AI > Identify, 1 on > About Pl@ntNet: opened a dialog
 
 - Settings > Sources and AI > Identify, 1 on > iNaturalist: changed something on the page
 
-![Settings > Sources and AI > Identify, 1 on > iNaturalist (changed)](shots/103-settings-sources-and-ai-identify-1-on-inaturalist-changed.png)  
+![Settings > Sources and AI > Identify, 1 on > iNaturalist (changed)](shots/104-settings-sources-and-ai-identify-1-on-inaturalist-changed.png)  
 Settings > Sources and AI > Identify, 1 on > iNaturalist (changed)
 
-![Settings > Sources and AI > Identify, 1 on > About iNaturalist](shots/104-settings-sources-and-ai-identify-1-on-about-inaturalist.png)  
+![Settings > Sources and AI > Identify, 1 on > About iNaturalist](shots/105-settings-sources-and-ai-identify-1-on-about-inaturalist.png)  
 Settings > Sources and AI > Identify, 1 on > About iNaturalist
 
 - Settings > Sources and AI > Identify, 1 on > About iNaturalist: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > Add a source](shots/105-settings-sources-and-ai-identify-1-on-add-a-source.png)  
+![Settings > Sources and AI > Identify, 1 on > Add a source](shots/106-settings-sources-and-ai-identify-1-on-add-a-source.png)  
 Settings > Sources and AI > Identify, 1 on > Add a source
 
 - Settings > Sources and AI > Identify, 1 on > Add a source: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > About Add a source](shots/106-settings-sources-and-ai-identify-1-on-about-add-a-source.png)  
+![Settings > Sources and AI > Identify, 1 on > About Add a source](shots/107-settings-sources-and-ai-identify-1-on-about-add-a-source.png)  
 Settings > Sources and AI > Identify, 1 on > About Add a source
 
 - Settings > Sources and AI > Identify, 1 on > About Add a source: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > Change the order](shots/107-settings-sources-and-ai-identify-1-on-change-the-order.png)  
+![Settings > Sources and AI > Identify, 1 on > Change the order](shots/108-settings-sources-and-ai-identify-1-on-change-the-order.png)  
 Settings > Sources and AI > Identify, 1 on > Change the order
 
 - Settings > Sources and AI > Identify, 1 on > Change the order: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > About Change the order](shots/108-settings-sources-and-ai-identify-1-on-about-change-the-order.png)  
+![Settings > Sources and AI > Identify, 1 on > About Change the order](shots/109-settings-sources-and-ai-identify-1-on-about-change-the-order.png)  
 Settings > Sources and AI > Identify, 1 on > About Change the order
 
 - Settings > Sources and AI > Identify, 1 on > About Change the order: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > Pl@ntNet key, Not set](shots/109-settings-sources-and-ai-identify-1-on-pl-ntnet-key-not-set.png)  
+![Settings > Sources and AI > Identify, 1 on > Pl@ntNet key, Not set](shots/110-settings-sources-and-ai-identify-1-on-pl-ntnet-key-not-set.png)  
 Settings > Sources and AI > Identify, 1 on > Pl@ntNet key, Not set
 
 - Settings > Sources and AI > Identify, 1 on > Pl@ntNet key, Not set: opened a dialog
 
-![Settings > Sources and AI > Identify, 1 on > About Pl@ntNet key](shots/110-settings-sources-and-ai-identify-1-on-about-pl-ntnet-key.png)  
+![Settings > Sources and AI > Identify, 1 on > About Pl@ntNet key](shots/111-settings-sources-and-ai-identify-1-on-about-pl-ntnet-key.png)  
 Settings > Sources and AI > Identify, 1 on > About Pl@ntNet key
 
 - Settings > Sources and AI > Identify, 1 on > About Pl@ntNet key: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on](shots/111-settings-sources-and-ai-diagnose-1-on.png)  
+![Settings > Sources and AI > Diagnose, 1 on](shots/112-settings-sources-and-ai-diagnose-1-on.png)  
 Settings > Sources and AI > Diagnose, 1 on
 
 - Settings > Sources and AI > Diagnose, 1 on: opened a new screen
 
 - Settings > Sources and AI > Diagnose, 1 on > Plant checker: changed something on the page
 
-![Settings > Sources and AI > Diagnose, 1 on > Plant checker (changed)](shots/112-settings-sources-and-ai-diagnose-1-on-plant-checker-changed.png)  
+![Settings > Sources and AI > Diagnose, 1 on > Plant checker (changed)](shots/113-settings-sources-and-ai-diagnose-1-on-plant-checker-changed.png)  
 Settings > Sources and AI > Diagnose, 1 on > Plant checker (changed)
 
-![Settings > Sources and AI > Diagnose, 1 on > About Plant checker](shots/113-settings-sources-and-ai-diagnose-1-on-about-plant-checker.png)  
+![Settings > Sources and AI > Diagnose, 1 on > About Plant checker](shots/114-settings-sources-and-ai-diagnose-1-on-about-plant-checker.png)  
 Settings > Sources and AI > Diagnose, 1 on > About Plant checker
 
 - Settings > Sources and AI > Diagnose, 1 on > About Plant checker: opened a dialog
 
 - Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet diseases: changed something on the page
 
-![Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet diseases (changed)](shots/114-settings-sources-and-ai-diagnose-1-on-pl-ntnet-diseases-chan.png)  
+![Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet diseases (changed)](shots/115-settings-sources-and-ai-diagnose-1-on-pl-ntnet-diseases-chan.png)  
 Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet diseases (changed)
 
-![Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet diseases](shots/115-settings-sources-and-ai-diagnose-1-on-about-pl-ntnet-disease.png)  
+![Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet diseases](shots/116-settings-sources-and-ai-diagnose-1-on-about-pl-ntnet-disease.png)  
 Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet diseases
 
 - Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet diseases: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > Add a source](shots/116-settings-sources-and-ai-diagnose-1-on-add-a-source.png)  
+![Settings > Sources and AI > Diagnose, 1 on > Add a source](shots/117-settings-sources-and-ai-diagnose-1-on-add-a-source.png)  
 Settings > Sources and AI > Diagnose, 1 on > Add a source
 
 - Settings > Sources and AI > Diagnose, 1 on > Add a source: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > About Add a source](shots/117-settings-sources-and-ai-diagnose-1-on-about-add-a-source.png)  
+![Settings > Sources and AI > Diagnose, 1 on > About Add a source](shots/118-settings-sources-and-ai-diagnose-1-on-about-add-a-source.png)  
 Settings > Sources and AI > Diagnose, 1 on > About Add a source
 
 - Settings > Sources and AI > Diagnose, 1 on > About Add a source: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > Change the order](shots/118-settings-sources-and-ai-diagnose-1-on-change-the-order.png)  
+![Settings > Sources and AI > Diagnose, 1 on > Change the order](shots/119-settings-sources-and-ai-diagnose-1-on-change-the-order.png)  
 Settings > Sources and AI > Diagnose, 1 on > Change the order
 
 - Settings > Sources and AI > Diagnose, 1 on > Change the order: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > About Change the order](shots/119-settings-sources-and-ai-diagnose-1-on-about-change-the-order.png)  
+![Settings > Sources and AI > Diagnose, 1 on > About Change the order](shots/120-settings-sources-and-ai-diagnose-1-on-about-change-the-order.png)  
 Settings > Sources and AI > Diagnose, 1 on > About Change the order
 
 - Settings > Sources and AI > Diagnose, 1 on > About Change the order: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet key, Not set](shots/120-settings-sources-and-ai-diagnose-1-on-pl-ntnet-key-not-set.png)  
+![Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet key, Not set](shots/121-settings-sources-and-ai-diagnose-1-on-pl-ntnet-key-not-set.png)  
 Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet key, Not set
 
 - Settings > Sources and AI > Diagnose, 1 on > Pl@ntNet key, Not set: opened a dialog
 
-![Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet key](shots/121-settings-sources-and-ai-diagnose-1-on-about-pl-ntnet-key.png)  
+![Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet key](shots/122-settings-sources-and-ai-diagnose-1-on-about-pl-ntnet-key.png)  
 Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet key
 
 - Settings > Sources and AI > Diagnose, 1 on > About Pl@ntNet key: opened a dialog
 
-![Settings > Sources and AI > Plant info and care, 1 on](shots/122-settings-sources-and-ai-plant-info-and-care-1-on.png)  
+![Settings > Sources and AI > Plant info and care, 1 on](shots/123-settings-sources-and-ai-plant-info-and-care-1-on.png)  
 Settings > Sources and AI > Plant info and care, 1 on
 
 - Settings > Sources and AI > Plant info and care, 1 on: opened a new screen
 
 - Settings > Sources and AI > Plant info and care, 1 on > Care library: changed something on the page
 
-![Settings > Sources and AI > Plant info and care, 1 on > Care library (changed)](shots/123-settings-sources-and-ai-plant-info-and-care-1-on-care-librar.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > Care library (changed)](shots/124-settings-sources-and-ai-plant-info-and-care-1-on-care-librar.png)  
 Settings > Sources and AI > Plant info and care, 1 on > Care library (changed)
 
-![Settings > Sources and AI > Plant info and care, 1 on > About Care library](shots/124-settings-sources-and-ai-plant-info-and-care-1-on-about-care-.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > About Care library](shots/125-settings-sources-and-ai-plant-info-and-care-1-on-about-care-.png)  
 Settings > Sources and AI > Plant info and care, 1 on > About Care library
 
 - Settings > Sources and AI > Plant info and care, 1 on > About Care library: opened a dialog
 
 - Settings > Sources and AI > Plant info and care, 1 on > Wikipedia: changed something on the page
 
-![Settings > Sources and AI > Plant info and care, 1 on > Wikipedia (changed)](shots/125-settings-sources-and-ai-plant-info-and-care-1-on-wikipedia-c.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > Wikipedia (changed)](shots/126-settings-sources-and-ai-plant-info-and-care-1-on-wikipedia-c.png)  
 Settings > Sources and AI > Plant info and care, 1 on > Wikipedia (changed)
 
-![Settings > Sources and AI > Plant info and care, 1 on > About Wikipedia](shots/126-settings-sources-and-ai-plant-info-and-care-1-on-about-wikip.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > About Wikipedia](shots/127-settings-sources-and-ai-plant-info-and-care-1-on-about-wikip.png)  
 Settings > Sources and AI > Plant info and care, 1 on > About Wikipedia
 
 - Settings > Sources and AI > Plant info and care, 1 on > About Wikipedia: opened a dialog
 
 - Settings > Sources and AI > Plant info and care, 1 on > GBIF: changed something on the page
 
-![Settings > Sources and AI > Plant info and care, 1 on > GBIF (changed)](shots/127-settings-sources-and-ai-plant-info-and-care-1-on-gbif-change.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > GBIF (changed)](shots/128-settings-sources-and-ai-plant-info-and-care-1-on-gbif-change.png)  
 Settings > Sources and AI > Plant info and care, 1 on > GBIF (changed)
 
-![Settings > Sources and AI > Plant info and care, 1 on > About GBIF](shots/128-settings-sources-and-ai-plant-info-and-care-1-on-about-gbif.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > About GBIF](shots/129-settings-sources-and-ai-plant-info-and-care-1-on-about-gbif.png)  
 Settings > Sources and AI > Plant info and care, 1 on > About GBIF
 
 - Settings > Sources and AI > Plant info and care, 1 on > About GBIF: opened a dialog
 
-![Settings > Sources and AI > Plant info and care, 1 on > Add a source](shots/129-settings-sources-and-ai-plant-info-and-care-1-on-add-a-sourc.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > Add a source](shots/130-settings-sources-and-ai-plant-info-and-care-1-on-add-a-sourc.png)  
 Settings > Sources and AI > Plant info and care, 1 on > Add a source
 
 - Settings > Sources and AI > Plant info and care, 1 on > Add a source: opened a dialog
 
-![Settings > Sources and AI > Plant info and care, 1 on > About Add a source](shots/130-settings-sources-and-ai-plant-info-and-care-1-on-about-add-a.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > About Add a source](shots/131-settings-sources-and-ai-plant-info-and-care-1-on-about-add-a.png)  
 Settings > Sources and AI > Plant info and care, 1 on > About Add a source
 
 - Settings > Sources and AI > Plant info and care, 1 on > About Add a source: opened a dialog
 
-![Settings > Sources and AI > Plant info and care, 1 on > Change the order](shots/131-settings-sources-and-ai-plant-info-and-care-1-on-change-the-.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > Change the order](shots/132-settings-sources-and-ai-plant-info-and-care-1-on-change-the-.png)  
 Settings > Sources and AI > Plant info and care, 1 on > Change the order
 
 - Settings > Sources and AI > Plant info and care, 1 on > Change the order: opened a dialog
 
-![Settings > Sources and AI > Plant info and care, 1 on > About Change the order](shots/132-settings-sources-and-ai-plant-info-and-care-1-on-about-chang.png)  
+![Settings > Sources and AI > Plant info and care, 1 on > About Change the order](shots/133-settings-sources-and-ai-plant-info-and-care-1-on-about-chang.png)  
 Settings > Sources and AI > Plant info and care, 1 on > About Change the order
 
 - Settings > Sources and AI > Plant info and care, 1 on > About Change the order: opened a dialog
 
-![Settings > Sources and AI > Safety, 2 on](shots/133-settings-sources-and-ai-safety-2-on.png)  
+![Settings > Sources and AI > Safety, 2 on](shots/134-settings-sources-and-ai-safety-2-on.png)  
 Settings > Sources and AI > Safety, 2 on
 
 - Settings > Sources and AI > Safety, 2 on: opened a new screen
 
 - Settings > Sources and AI > Safety, 2 on > Care library safety: changed something on the page
 
-![Settings > Sources and AI > Safety, 2 on > Care library safety (changed)](shots/134-settings-sources-and-ai-safety-2-on-care-library-safety-chan.png)  
+![Settings > Sources and AI > Safety, 2 on > Care library safety (changed)](shots/135-settings-sources-and-ai-safety-2-on-care-library-safety-chan.png)  
 Settings > Sources and AI > Safety, 2 on > Care library safety (changed)
 
-![Settings > Sources and AI > Safety, 2 on > About Care library safety](shots/135-settings-sources-and-ai-safety-2-on-about-care-library-safet.png)  
+![Settings > Sources and AI > Safety, 2 on > About Care library safety](shots/136-settings-sources-and-ai-safety-2-on-about-care-library-safet.png)  
 Settings > Sources and AI > Safety, 2 on > About Care library safety
 
 - Settings > Sources and AI > Safety, 2 on > About Care library safety: opened a dialog
 
 - Settings > Sources and AI > Safety, 2 on > ASPCA plant list: changed something on the page
 
-![Settings > Sources and AI > Safety, 2 on > ASPCA plant list (changed)](shots/136-settings-sources-and-ai-safety-2-on-aspca-plant-list-changed.png)  
+![Settings > Sources and AI > Safety, 2 on > ASPCA plant list (changed)](shots/137-settings-sources-and-ai-safety-2-on-aspca-plant-list-changed.png)  
 Settings > Sources and AI > Safety, 2 on > ASPCA plant list (changed)
 
-![Settings > Sources and AI > Safety, 2 on > About ASPCA plant list](shots/137-settings-sources-and-ai-safety-2-on-about-aspca-plant-list.png)  
+![Settings > Sources and AI > Safety, 2 on > About ASPCA plant list](shots/138-settings-sources-and-ai-safety-2-on-about-aspca-plant-list.png)  
 Settings > Sources and AI > Safety, 2 on > About ASPCA plant list
 
 - Settings > Sources and AI > Safety, 2 on > About ASPCA plant list: opened a dialog
 
 - Settings > Sources and AI > Safety, 2 on > Queensland weeds: changed something on the page
 
-![Settings > Sources and AI > Safety, 2 on > Queensland weeds (changed)](shots/138-settings-sources-and-ai-safety-2-on-queensland-weeds-changed.png)  
+![Settings > Sources and AI > Safety, 2 on > Queensland weeds (changed)](shots/139-settings-sources-and-ai-safety-2-on-queensland-weeds-changed.png)  
 Settings > Sources and AI > Safety, 2 on > Queensland weeds (changed)
 
-![Settings > Sources and AI > Safety, 2 on > About Queensland weeds](shots/139-settings-sources-and-ai-safety-2-on-about-queensland-weeds.png)  
+![Settings > Sources and AI > Safety, 2 on > About Queensland weeds](shots/140-settings-sources-and-ai-safety-2-on-about-queensland-weeds.png)  
 Settings > Sources and AI > Safety, 2 on > About Queensland weeds
 
 - Settings > Sources and AI > Safety, 2 on > About Queensland weeds: opened a dialog
 
-![Settings > Sources and AI > Safety, 2 on > Add a source](shots/140-settings-sources-and-ai-safety-2-on-add-a-source.png)  
+![Settings > Sources and AI > Safety, 2 on > Add a source](shots/141-settings-sources-and-ai-safety-2-on-add-a-source.png)  
 Settings > Sources and AI > Safety, 2 on > Add a source
 
 - Settings > Sources and AI > Safety, 2 on > Add a source: opened a dialog
 
-![Settings > Sources and AI > Safety, 2 on > About Add a source](shots/141-settings-sources-and-ai-safety-2-on-about-add-a-source.png)  
+![Settings > Sources and AI > Safety, 2 on > About Add a source](shots/142-settings-sources-and-ai-safety-2-on-about-add-a-source.png)  
 Settings > Sources and AI > Safety, 2 on > About Add a source
 
 - Settings > Sources and AI > Safety, 2 on > About Add a source: opened a dialog
 
-![Settings > Sources and AI > Safety, 2 on > Change the order](shots/142-settings-sources-and-ai-safety-2-on-change-the-order.png)  
+![Settings > Sources and AI > Safety, 2 on > Change the order](shots/143-settings-sources-and-ai-safety-2-on-change-the-order.png)  
 Settings > Sources and AI > Safety, 2 on > Change the order
 
 - Settings > Sources and AI > Safety, 2 on > Change the order: opened a dialog
 
-![Settings > Sources and AI > Safety, 2 on > About Change the order](shots/143-settings-sources-and-ai-safety-2-on-about-change-the-order.png)  
+![Settings > Sources and AI > Safety, 2 on > About Change the order](shots/144-settings-sources-and-ai-safety-2-on-about-change-the-order.png)  
 Settings > Sources and AI > Safety, 2 on > About Change the order
 
 - Settings > Sources and AI > Safety, 2 on > About Change the order: opened a dialog
 
-![Settings > Sources and AI > Weather, 0 on](shots/144-settings-sources-and-ai-weather-0-on.png)  
+![Settings > Sources and AI > Weather, 0 on](shots/145-settings-sources-and-ai-weather-0-on.png)  
 Settings > Sources and AI > Weather, 0 on
 
 - Settings > Sources and AI > Weather, 0 on: opened a new screen
 
 - Settings > Sources and AI > Weather, 0 on > Open-Meteo: changed something on the page
 
-![Settings > Sources and AI > Weather, 0 on > Open-Meteo (changed)](shots/145-settings-sources-and-ai-weather-0-on-open-meteo-changed.png)  
+![Settings > Sources and AI > Weather, 0 on > Open-Meteo (changed)](shots/146-settings-sources-and-ai-weather-0-on-open-meteo-changed.png)  
 Settings > Sources and AI > Weather, 0 on > Open-Meteo (changed)
 
-![Settings > Sources and AI > Weather, 0 on > About Open-Meteo](shots/146-settings-sources-and-ai-weather-0-on-about-open-meteo.png)  
+![Settings > Sources and AI > Weather, 0 on > About Open-Meteo](shots/147-settings-sources-and-ai-weather-0-on-about-open-meteo.png)  
 Settings > Sources and AI > Weather, 0 on > About Open-Meteo
 
 - Settings > Sources and AI > Weather, 0 on > About Open-Meteo: opened a dialog
 
-![Settings > Sources and AI > Weather, 0 on > Add a source](shots/147-settings-sources-and-ai-weather-0-on-add-a-source.png)  
+![Settings > Sources and AI > Weather, 0 on > Add a source](shots/148-settings-sources-and-ai-weather-0-on-add-a-source.png)  
 Settings > Sources and AI > Weather, 0 on > Add a source
 
 - Settings > Sources and AI > Weather, 0 on > Add a source: opened a dialog
 
-![Settings > Sources and AI > Weather, 0 on > About Add a source](shots/148-settings-sources-and-ai-weather-0-on-about-add-a-source.png)  
+![Settings > Sources and AI > Weather, 0 on > About Add a source](shots/149-settings-sources-and-ai-weather-0-on-about-add-a-source.png)  
 Settings > Sources and AI > Weather, 0 on > About Add a source
 
 - Settings > Sources and AI > Weather, 0 on > About Add a source: opened a dialog
 
-![Settings > Sources and AI > AI write-ups, Off](shots/149-settings-sources-and-ai-ai-write-ups-off.png)  
+![Settings > Sources and AI > AI write-ups, Off](shots/150-settings-sources-and-ai-ai-write-ups-off.png)  
 Settings > Sources and AI > AI write-ups, Off
 
 - Settings > Sources and AI > AI write-ups, Off: opened a new screen
 
-![Settings > Sources and AI > AI write-ups, Off > AI write-ups](shots/150-settings-sources-and-ai-ai-write-ups-off-ai-write-ups.png)  
+![Settings > Sources and AI > AI write-ups, Off > AI write-ups](shots/151-settings-sources-and-ai-ai-write-ups-off-ai-write-ups.png)  
 Settings > Sources and AI > AI write-ups, Off > AI write-ups
 
 - Settings > Sources and AI > AI write-ups, Off > AI write-ups: opened a dialog
 
-![Settings > Sources and AI > AI write-ups, Off > About AI write-ups](shots/151-settings-sources-and-ai-ai-write-ups-off-about-ai-write-ups.png)  
+![Settings > Sources and AI > AI write-ups, Off > About AI write-ups](shots/152-settings-sources-and-ai-ai-write-ups-off-about-ai-write-ups.png)  
 Settings > Sources and AI > AI write-ups, Off > About AI write-ups
 
 - Settings > Sources and AI > AI write-ups, Off > About AI write-ups: opened a dialog
 
-![Settings > Sources and AI > AI write-ups, Off > Which AI, Not set](shots/152-settings-sources-and-ai-ai-write-ups-off-which-ai-not-set.png)  
+![Settings > Sources and AI > AI write-ups, Off > Which AI, Not set](shots/153-settings-sources-and-ai-ai-write-ups-off-which-ai-not-set.png)  
 Settings > Sources and AI > AI write-ups, Off > Which AI, Not set
 
 - Settings > Sources and AI > AI write-ups, Off > Which AI, Not set: opened a dialog
 
-![Settings > Notifications](shots/153-settings-notifications.png)  
+![Settings > Notifications](shots/154-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
 - Settings > Notifications > Daily reminder: changed something on the page
 
-![Settings > Notifications > Daily reminder (changed)](shots/154-settings-notifications-daily-reminder-changed.png)  
+![Settings > Notifications > Daily reminder (changed)](shots/155-settings-notifications-daily-reminder-changed.png)  
 Settings > Notifications > Daily reminder (changed)
 
-![Settings > Notifications > About Daily reminder](shots/155-settings-notifications-about-daily-reminder.png)  
+![Settings > Notifications > About Daily reminder](shots/156-settings-notifications-about-daily-reminder.png)  
 Settings > Notifications > About Daily reminder
 
 - Settings > Notifications > About Daily reminder: opened a dialog
 
-![Settings > Notifications > Time, 7:00 AM](shots/156-settings-notifications-time-7-00-am.png)  
+![Settings > Notifications > Time, 7:00 AM](shots/157-settings-notifications-time-7-00-am.png)  
 Settings > Notifications > Time, 7:00 AM
 
 - Settings > Notifications > Time, 7:00 AM: opened a dialog
 
-![Settings > Notifications > Away mode, Off](shots/157-settings-notifications-away-mode-off.png)  
+![Settings > Notifications > Away mode, Off](shots/158-settings-notifications-away-mode-off.png)  
 Settings > Notifications > Away mode, Off
 
 - Settings > Notifications > Away mode, Off: opened a new screen
 
-![Settings > Notifications > Away mode, Off > 3 days](shots/158-settings-notifications-away-mode-off-3-days.png)  
+![Settings > Notifications > Away mode, Off > 3 days](shots/159-settings-notifications-away-mode-off-3-days.png)  
 Settings > Notifications > Away mode, Off > 3 days
 
 - Settings > Notifications > Away mode, Off > 3 days: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Homes and spots](shots/159-settings-notifications-away-mode-off-homes-and-spots.png)  
+![Settings > Notifications > Away mode, Off > Recycle bin](shots/160-settings-notifications-away-mode-off-recycle-bin.png)  
+Settings > Notifications > Away mode, Off > Recycle bin
+
+- Settings > Notifications > Away mode, Off > Recycle bin: opened a new screen
+
+![Settings > Notifications > Away mode, Off > Homes and spots](shots/161-settings-notifications-away-mode-off-homes-and-spots.png)  
 Settings > Notifications > Away mode, Off > Homes and spots
 
 - Settings > Notifications > Away mode, Off > Homes and spots: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Plants and care](shots/160-settings-notifications-away-mode-off-plants-and-care.png)  
+![Settings > Notifications > Away mode, Off > Plants and care](shots/162-settings-notifications-away-mode-off-plants-and-care.png)  
 Settings > Notifications > Away mode, Off > Plants and care
 
 - Settings > Notifications > Away mode, Off > Plants and care: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Sources and AI](shots/161-settings-notifications-away-mode-off-sources-and-ai.png)  
+![Settings > Notifications > Away mode, Off > Sources and AI](shots/163-settings-notifications-away-mode-off-sources-and-ai.png)  
 Settings > Notifications > Away mode, Off > Sources and AI
 
 - Settings > Notifications > Away mode, Off > Sources and AI: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Notifications](shots/162-settings-notifications-away-mode-off-notifications.png)  
+![Settings > Notifications > Away mode, Off > Notifications](shots/164-settings-notifications-away-mode-off-notifications.png)  
 Settings > Notifications > Away mode, Off > Notifications
 
 - Settings > Notifications > Away mode, Off > Notifications: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Permissions](shots/163-settings-notifications-away-mode-off-permissions.png)  
+![Settings > Notifications > Away mode, Off > Permissions](shots/165-settings-notifications-away-mode-off-permissions.png)  
 Settings > Notifications > Away mode, Off > Permissions
 
 - Settings > Notifications > Away mode, Off > Permissions: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Make it yours](shots/164-settings-notifications-away-mode-off-make-it-yours.png)  
+![Settings > Notifications > Away mode, Off > Make it yours](shots/166-settings-notifications-away-mode-off-make-it-yours.png)  
 Settings > Notifications > Away mode, Off > Make it yours
 
 - Settings > Notifications > Away mode, Off > Make it yours: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Accessibility](shots/165-settings-notifications-away-mode-off-accessibility.png)  
+![Settings > Notifications > Away mode, Off > Accessibility](shots/167-settings-notifications-away-mode-off-accessibility.png)  
 Settings > Notifications > Away mode, Off > Accessibility
 
 - Settings > Notifications > Away mode, Off > Accessibility: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Language and region](shots/166-settings-notifications-away-mode-off-language-and-region.png)  
+![Settings > Notifications > Away mode, Off > Language and region](shots/168-settings-notifications-away-mode-off-language-and-region.png)  
 Settings > Notifications > Away mode, Off > Language and region
 
 - Settings > Notifications > Away mode, Off > Language and region: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Format](shots/167-settings-notifications-away-mode-off-format.png)  
+![Settings > Notifications > Away mode, Off > Format](shots/169-settings-notifications-away-mode-off-format.png)  
 Settings > Notifications > Away mode, Off > Format
 
 - Settings > Notifications > Away mode, Off > Format: opened a new screen
 
-![Settings > Notifications > Away mode, Off > Privacy and security](shots/168-settings-notifications-away-mode-off-privacy-and-security.png)  
+![Settings > Notifications > Away mode, Off > Privacy and security](shots/170-settings-notifications-away-mode-off-privacy-and-security.png)  
 Settings > Notifications > Away mode, Off > Privacy and security
 
 - Settings > Notifications > Away mode, Off > Privacy and security: opened a new screen
 
 - Settings > Notifications > Away mode, Off > Help: opened another app (com.android.chrome)
 
-![Settings > Notifications > Away mode, Off > About](shots/169-settings-notifications-away-mode-off-about.png)  
+![Settings > Notifications > Away mode, Off > About](shots/171-settings-notifications-away-mode-off-about.png)  
 Settings > Notifications > Away mode, Off > About
 
 - Settings > Notifications > Away mode, Off > About: opened a new screen
@@ -836,35 +844,35 @@ Settings > Notifications > Away mode, Off > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "on", null]], "records": {"planthomes": {"dev_41oja-Gs.": 1, "dev_VhNUvGoI.": 1}, "plants": {"dev_41oja-Gs.": 1, "dev_VhNUvGoI.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "on", null]], "records": {"planthomes": {"dev_GL0xjRN9.": 1, "dev_q0B_slDy.": 1}, "plants": {"dev_GL0xjRN9.": 1, "dev_q0B_slDy.": 1}}}
 
-![reinstalled: first open 1](shots/170-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/172-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/171-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/173-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/172-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/174-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/173-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/175-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "removed", "dev_leIa4rnnLGHN"], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_leIa4rnn.", "on", null]], "records": {"planthomes": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}, "plants": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "removed", "dev_syaYq-TdbV7H"], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_syaYq-Td.", "on", null]], "records": {"planthomes": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}, "plants": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}}}
 
-![reinstalled: main screen](shots/174-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/176-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/175-plenty-connect-page.png)  
+![Plenty Connect page](shots/177-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/176-left-plenty-connect.png)  
+![left Plenty Connect](shots/178-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/177-join-screen.png)  
+![join screen](shots/179-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:xP_QAVBXxGg31Ll_LjVHGnRIPOtE72Q-XCi4gKJGYmKM1-gx3A", "dev_-N_MhkaL.", "removed", null], ["s1:-YrYbsUm2iihiYz9sFHgOLqesy-aBzKv-ubLygl_PoKqo2yPnns", "dev_VhNUvGoI.", "on", null], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_41oja-Gs.", "removed", "dev_leIa4rnnLGHN"], ["s1:xbuGCYzNwwz7F44AfRQ2DUG3KyOlowgEu9SFoQJx3Eue7VyjC6EY3Xl4R9EZVs6FSQzZMD3X", "dev_leIa4rnn.", "on", null]], "records": {"planthomes": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}, "plants": {"dev_VhNUvGoI.": 1, "dev_leIa4rnn.": 1}}}
+- left and joined again: {"devices": [["s1:b2W0zleOaUIkxeXVHJOEOmgK9gXzoWlq8jI26pd15OMS_-s34Q", "dev_m3R_IAGm.", "removed", null], ["s1:dL51JcoRo6xGXwFVx1_OtZMyGT_0TXM4ybV607B6T9I3j8ezZAk", "dev_q0B_slDy.", "on", null], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_GL0xjRN9.", "removed", "dev_syaYq-TdbV7H"], ["s1:a4b4GajNkEzgwhWR9WIImJU3RWFC8dYZzuAuwtngN0MVhWyy_sl32h-kzWv1jVLNowi6p0EK", "dev_syaYq-Td.", "on", null]], "records": {"planthomes": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}, "plants": {"dev_q0B_slDy.": 1, "dev_syaYq-Td.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -882,5 +890,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-MiE35T
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-Xgp0x0
 ```
