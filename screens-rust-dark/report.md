@@ -1,0 +1,103 @@
+# Screens check: org.plentysoftware.plants.debug
+
+## Problems
+
+None.
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: first open 3
+- `004.png` dark: first open 4
+- `005.png` dark: main screen
+- `006.png` dark: Settings
+- `007.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `008.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `009.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `010.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `011.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `012.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `013.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `014.png` dark: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `015.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `016.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `017.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `018.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: did nothing on screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
+  - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
+  - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
+  - Care journal as CSV. One row an entry, for a spreadsheet: opened another app or Android's own screen
+- `019.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` dark: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `022.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` dark: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` dark: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` dark: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `026.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` dark: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` dark: Settings › Homes and spots
+  - Homes and spots: opened Homes and spots
+- `030.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
+  - Home. Bohle Plains, Queensland · 6 plants · 3 spots: opened Home
+- `031.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+  - Edit this home. Name, town, climate: opened Edit a home
+- `032.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 297 fc
+  - Lounge. Bright, indirect · 297 fc: opened Edit a spot
+- `033.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+  - Bedroom. Medium light: opened Edit a spot
+- `034.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+  - Back patio. Full sun · Outdoors: opened Edit a spot
+- `035.png` dark: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+  - Add a spot: opened Add a spot
+- `036.png` dark: Settings › Homes and spots › Add a home
+  - Add a home: opened Add a home
+- `037.png` dark: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
+  - Town, Skip for now: opened a dialog
+- `038.png` dark: Settings › Homes and spots › Add a home › Tropical (switched)
+  - Tropical: switched on, then back
+- `039.png` dark: Settings › Homes and spots › Add a home › Subtropical (switched)
+  - Subtropical: switched on, then back
+- `040.png` dark: Settings › Homes and spots › Add a home › Temperate (switched)
+  - Temperate: switched on, then back
+- `041.png` dark: Settings › Homes and spots › Add a home › Arid (switched)
+  - Arid: switched on, then back
+- `042.png` dark: Settings › Homes and spots › Add a home › Cool (switched)
+  - Cool: switched on, then back
+- `043.png` dark: Settings › Homes and spots › Add a home › Show this home on Today (switched)
+  - Show this home on Today: switched on, then back
+- `044.png` dark: Settings › Homes and spots › Add a home › Add (over the page)
+  - Add: changed the page
+  - (came back to Add a home, not Homes and spots)
+  - (came back to Add a home, not Settings)
