@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 0867077afa18435dcbc86e0ef60b3a6f163ac531
+- commit: f0d842a4cb93ee165c02ffcf4818e572a28d6103
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49550899743
-- time: 2026-12-15T14:22:05Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49731999617
+- time: 2026-12-16T08:15:44Z
 
 ## Errors
 ```
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:B80KuCI88g7nCbWwk8cigPzWOFo4qoX8tWvEp2Ogtnw1W1xLhQ", "dev_-YagsH3P.", "removed", null], ["s1:KNMOKuiBvpbzTJC5C3abJmmbieUAHTCmvgl-DCMEDTvslH5xmDU", "dev_iFVbnzhy.", "on", null], ["s1:lojp8Um97xQ5e4GBtHI3Zygha3f-gvDMLjPPy75ZhXV0Q1x_caz4r69n-w-prYPOPSuNVoDi", "dev_ZwvvkYaA.", "on", null]], "records": {"planthomes": {"dev_ZwvvkYaA.": 1, "dev_iFVbnzhy.": 1}, "plants": {"dev_ZwvvkYaA.": 1, "dev_iFVbnzhy.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:B80KuCI88g7nCbWwk8cigPzWOFo4qoX8tWvEp2Ogtnw1W1xLhQ", "dev_-YagsH3P.", "removed", null], ["s1:KNMOKuiBvpbzTJC5C3abJmmbieUAHTCmvgl-DCMEDTvslH5xmDU", "dev_iFVbnzhy.", "on", null], ["s1:lojp8Um97xQ5e4GBtHI3Zygha3f-gvDMLjPPy75ZhXV0Q1x_caz4r69n-w-prYPOPSuNVoDi", "dev_ZwvvkYaA.", "removed", "dev_KGMTiTQsM6BD"], ["s1:lojp8Um97xQ5e4GBtHI3Zygha3f-gvDMLjPPy75ZhXV0Q1x_caz4r69n-w-prYPOPSuNVoDi", "dev_KGMTiTQs.", "on", null]], "records": {"planthomes": {"dev_KGMTiTQs.": 1, "dev_iFVbnzhy.": 1}, "plants": {"dev_KGMTiTQs.": 1, "dev_iFVbnzhy.": 1}}}
-- left and joined again: {"devices": [["s1:B80KuCI88g7nCbWwk8cigPzWOFo4qoX8tWvEp2Ogtnw1W1xLhQ", "dev_-YagsH3P.", "removed", null], ["s1:KNMOKuiBvpbzTJC5C3abJmmbieUAHTCmvgl-DCMEDTvslH5xmDU", "dev_iFVbnzhy.", "on", null], ["s1:lojp8Um97xQ5e4GBtHI3Zygha3f-gvDMLjPPy75ZhXV0Q1x_caz4r69n-w-prYPOPSuNVoDi", "dev_ZwvvkYaA.", "removed", "dev_KGMTiTQsM6BD"], ["s1:lojp8Um97xQ5e4GBtHI3Zygha3f-gvDMLjPPy75ZhXV0Q1x_caz4r69n-w-prYPOPSuNVoDi", "dev_KGMTiTQs.", "on", null]], "records": {"planthomes": {"dev_KGMTiTQs.": 1, "dev_iFVbnzhy.": 1}, "plants": {"dev_KGMTiTQs.": 1, "dev_iFVbnzhy.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:YFFHONm8Mx2Evw6XW2K5H_MUhkzNS1Us5MCar3YaYKOnwdXlfg", "dev_jshFXhTG.", "removed", null], ["s1:SlgNMc4R2V8Q_DWEQWUNaIDJLjPk22u9KJx8oUulHN95nSH69vM", "dev_aDjh8uJo.", "on", null], ["s1:1ebmwCTXNvOPd1vTNbCpn9_Sidtw5ULvYQDIGW2vdaR-QXOvmV1EJNBi6LqLwC85BHk3B1ss", "dev_nB615lIC.", "on", null]], "records": {"planthomes": {"dev_aDjh8uJo.": 1, "dev_nB615lIC.": 1}, "plants": {"dev_aDjh8uJo.": 1, "dev_nB615lIC.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:YFFHONm8Mx2Evw6XW2K5H_MUhkzNS1Us5MCar3YaYKOnwdXlfg", "dev_jshFXhTG.", "removed", null], ["s1:SlgNMc4R2V8Q_DWEQWUNaIDJLjPk22u9KJx8oUulHN95nSH69vM", "dev_aDjh8uJo.", "on", null], ["s1:1ebmwCTXNvOPd1vTNbCpn9_Sidtw5ULvYQDIGW2vdaR-QXOvmV1EJNBi6LqLwC85BHk3B1ss", "dev_nB615lIC.", "removed", "dev_r1ZHTKQlj5Tr"], ["s1:1ebmwCTXNvOPd1vTNbCpn9_Sidtw5ULvYQDIGW2vdaR-QXOvmV1EJNBi6LqLwC85BHk3B1ss", "dev_r1ZHTKQl.", "on", null]], "records": {"planthomes": {"dev_aDjh8uJo.": 1, "dev_r1ZHTKQl.": 1}, "plants": {"dev_aDjh8uJo.": 1, "dev_r1ZHTKQl.": 1}}}
+- left and joined again: {"devices": [["s1:YFFHONm8Mx2Evw6XW2K5H_MUhkzNS1Us5MCar3YaYKOnwdXlfg", "dev_jshFXhTG.", "removed", null], ["s1:SlgNMc4R2V8Q_DWEQWUNaIDJLjPk22u9KJx8oUulHN95nSH69vM", "dev_aDjh8uJo.", "on", null], ["s1:1ebmwCTXNvOPd1vTNbCpn9_Sidtw5ULvYQDIGW2vdaR-QXOvmV1EJNBi6LqLwC85BHk3B1ss", "dev_nB615lIC.", "removed", "dev_r1ZHTKQlj5Tr"], ["s1:1ebmwCTXNvOPd1vTNbCpn9_Sidtw5ULvYQDIGW2vdaR-QXOvmV1EJNBi6LqLwC85BHk3B1ss", "dev_r1ZHTKQl.", "on", null]], "records": {"planthomes": {"dev_aDjh8uJo.": 1, "dev_r1ZHTKQl.": 1}, "plants": {"dev_aDjh8uJo.": 1, "dev_r1ZHTKQl.": 1}}}
 0 problems
 ```
