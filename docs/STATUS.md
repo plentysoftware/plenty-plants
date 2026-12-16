@@ -2,14 +2,14 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077`), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline, the engine (`crates/plants`), Plenty Core's pieces on `plants-core` (`plenty-ml`, `chart::over_time`/`LineChart`, Switch to with homes, `plenty_pdf::sheet`, the light sensor), the identifier's model check, `crates/logic` begun.
 - **Part 2 (15 Dec, done):** Diagnose's rules and the weather in the engine (88 tests); `crates/logic` finished (24 tests: changes, views, sources and keys, Identify and Diagnose, weather and sensors, the reminder with All done and Snooze till tomorrow, Plenty Connect's round with photos, other-device and folder sync, Your data, Backups, the settings file, pot labels and the Progress report, Settings pages, the widget, shortcuts and tile); `crates/app` (every screen of handover §5, §6 and §7); `android/` (0.20.4's app id, signing, `MainActivity`, `SettingsEntry`, `ReminderReceiver`, channel `plants_care`, `CareWidget`, `IdentifyTile`, shortcuts `identify`, `diagnose`, `today`); Build with Iris 9 in the APK's assets, Release.
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's arm64 debug APK on the Pixel with made-up data and eight Wikimedia Commons photos; fixed on `rust` in three batches (2e5f28d, 5d705c8, 944823f) and on Plenty Core's `plants-core` (2351949, Check green; then 0.19.1 merged in at 215c4b8). Screenshots: `/srv/plenty-inbox/4-Apps/Plants/20261215 Plants 0.21.0 Pixel screenshots/`.
-- **Next:** Declan's click-test; Plenty Core released with Plants' pieces and the submodule moved to it; then 0.21.0.
+- **Done:** Declan's click-test; `plants-core` merged and released as Plenty Core 0.20.0, the submodule moved to it, then 0.21.0 released.
 
 ## Checked on the Pixel 9a (15 Dec, part 3)
 
@@ -50,7 +50,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rus
 
 ## For the Plenty Core chat
 
-- `plants-core` (0.19.1 merged in at 215c4b8; the sample's Plants pieces on screens 25 and 26; not released; part 3: `LineChart`'s line stretches to the plot, 2351949): `plenty-ml`, `chart::over_time` and `LineChart`, `PickerTile.detail` and `ModePicker`'s footer row, `plenty_pdf::sheet`, the shell's `sensor`. Release with Plants' pieces (after 0.19.1). Asked for: a way to ask Android to add a Quick Settings tile; redirects followed (checked) in the network piece.
+- `plants-core` (0.19.1 merged in at 215c4b8; the sample's Plants pieces on screens 25 and 26; merged and released as Plenty Core 0.20.0; part 3: `LineChart`'s line stretches to the plot, 2351949): `plenty-ml`, `chart::over_time` and `LineChart`, `PickerTile.detail` and `ModePicker`'s footer row, `plenty_pdf::sheet`, the shell's `sensor`. Released with Plants' pieces as Plenty Core 0.20.0. Asked for: a way to ask Android to add a Quick Settings tile; redirects followed (checked) in the network piece.
 
 ## For the Plenty Connect chat
 
