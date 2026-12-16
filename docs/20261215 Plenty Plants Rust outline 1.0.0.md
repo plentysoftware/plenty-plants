@@ -2,7 +2,7 @@
 
 # Plenty Plants in Rust: the outline
 
-**For:** Declan. **From:** Claude Code, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Plants design handover 1.0.0.md` and its 17 pictures, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.4, `main` f193247), and the released Rust apps (Plenty Budget 0.21.0 is the closest shape; Plenty Notes and Plenty Recipes are the newest). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. What truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
+**For:** Declan. **From:** the build session, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Plants design handover 1.0.0.md` and its 17 pictures, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.4, `main` f193247), and the released Rust apps (Plenty Budget 0.21.0 is the closest shape; Plenty Notes and Plenty Recipes are the newest). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. What truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
 
 ## What gets built
 

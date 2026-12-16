@@ -2,7 +2,7 @@
 
 # Plenty Plants: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Plants again in Rust on Plenty Core. **From:** the Plenty Plants design chat, 14 December 2026, after reading the repo (`main` at 0.20.4, `4d44644`, and the screenshots and tour on `ci-results`), the shared code (`plenty-apps` 3c7eaa8), Plenty Core (`main`, 0.10.3, and its real screens in Plenty Calculator 0.21.x), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Calculator design handover 1.0.0, Plenty Core look changes 1.2.0, the app's card and its logo. **Replaces:** `20261212 Plenty Plants rewrite handover 1.2.0.md`; move that one to `9-Old/`.
+**For:** the build session, building Plenty Plants again in Rust on Plenty Core. **From:** the Plenty Plants design chat, 14 December 2026, after reading the repo (`main` at 0.20.4, `4d44644`, and the screenshots and tour on `ci-results`), the shared code (`plenty-apps` 3c7eaa8), Plenty Core (`main`, 0.10.3, and its real screens in Plenty Calculator 0.21.x), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Calculator design handover 1.0.0, Plenty Core look changes 1.2.0, the app's card and its logo. **Replaces:** `20261212 Plenty Plants rewrite handover 1.2.0.md`; move that one to `9-Old/`.
 
 Plants is turn 6 of 14. Calculator set the pattern; where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Plants is turn 6 of 14. Calculator set the pattern; where this handover and `ple
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline (Standard §17 rule 7): what you'll build, in what order, the crates, how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it or any other project's code. The care library, pest guide, weeds, veggie calendar and care guides (`app/src/main/assets/*.json`) are our own data, not code: carry them across as they are. The Iris model files are kept (§2).
 - **Android first.** No iPhone work, designs or documents.
@@ -412,4 +412,4 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 | `20261214 Plenty Plants Progress report.png` | Choosing what goes in the report (§6.5) |
 | `20261214 Plenty Plants Progress report PDF.png` | Page 1 of the report (§6.5) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty Plants design").
+The live design canvas these came from is Declan's ("Plenty Plants design").
