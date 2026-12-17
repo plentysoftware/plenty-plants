@@ -9,11 +9,13 @@ use std::collections::BTreeMap;
 use std::io::Cursor;
 
 use plants::export;
+use plants::json::Obj;
+use plants::model::{Home, Plant, Progress, Remote};
 use plenty_backup::schedule::{self, Every};
 use plenty_backup::settings::{self as rules_of, Setting, Value as SValue};
 use serde_json::{json, Map, Value};
 
-use crate::keep::{Kept, Problem};
+use crate::keep::{coll, Kept, Problem, INSIDE};
 use crate::phone::{tz, Ids, Phone};
 use crate::views;
 
@@ -101,7 +103,134 @@ pub fn take_settings(k: &mut Kept, v: &Value) -> usize {
     n
 }
 
-/// Everything as Plants' own zip: (name, bytes).
+/// How long the bin keeps things (30 days, ms).
+const BIN_KEEP_MS: i64 = 30 * 86_400_000;
+
+/// The recycle bin for a backup (17 Dec, Declan: every backup carries the bin): each of your plants, homes and
+/// progress updates waiting there, `{"collection", "id", "at", "data"}`, and the photos they name.
+fn bin_for_backup(k: &Kept, now: i64) -> (Vec<Value>, Vec<String>) {
+    let mut out = Vec::new();
+    let mut photos: Vec<String> = Vec::new();
+    let mut no_id = String::new;
+    for c in [coll::PLANT, coll::HOME, coll::PROGRESS] {
+        for s in k.store.bin(c).unwrap_or_default() {
+            let Some(o) = s.data.as_object() else {
+                continue;
+            };
+            let names = match c {
+                coll::PLANT => {
+                    let p = Plant::from_json(o, now, &mut no_id);
+                    if !p.remote.is_mine() || p.view_only {
+                        continue;
+                    }
+                    p.all_photos()
+                }
+                coll::HOME => {
+                    if !Home::from_json(o, now, &mut no_id).remote.is_mine() {
+                        continue;
+                    }
+                    Vec::new()
+                }
+                _ => o
+                    .get("update")
+                    .and_then(Value::as_object)
+                    .map(|u| Progress::from_json(u, &mut no_id).photos)
+                    .unwrap_or_default(),
+            };
+            for n in names {
+                if !n.is_empty() && !photos.contains(&n) {
+                    photos.push(n);
+                }
+            }
+            out.push(json!({"collection": c, "id": s.id, "at": s.deleted_at.unwrap_or(0), "data": s.data}));
+        }
+    }
+    (out, photos)
+}
+
+/// Puts what a backup's bin held back into the bin, each with the time it went in: never live, never over anything
+/// here with its id (live or binned), nothing that has waited 30 days; photos renamed as the live ones' are, and
+/// each made this phone's own. Returns how many went in.
+fn bin_back(
+    k: &Kept,
+    bin: &[Value],
+    renamed: &dyn Fn(&str) -> Option<String>,
+    now: i64,
+    new_id: &mut dyn FnMut() -> String,
+) -> usize {
+    let mut n = 0;
+    for e in bin {
+        let c = match e.get("collection").and_then(Value::as_str) {
+            Some(coll::PLANT) => coll::PLANT,
+            Some(coll::HOME) => coll::HOME,
+            Some(coll::PROGRESS) => coll::PROGRESS,
+            _ => continue,
+        };
+        let id = e.get("id").and_then(Value::as_str).unwrap_or("");
+        let at = e.get("at").and_then(Value::as_i64).unwrap_or(0);
+        let Some(o) = e.get("data").and_then(Value::as_object) else {
+            continue;
+        };
+        if id.is_empty() || at <= 0 || now.saturating_sub(at) >= BIN_KEEP_MS {
+            continue;
+        }
+        if !matches!(k.store.get(c, id), Ok(None)) {
+            continue;
+        }
+        let data: Obj = match c {
+            coll::PLANT => {
+                let mut p = Plant::from_json(o, now, new_id);
+                if p.id != id {
+                    continue;
+                }
+                p.photos = p.photos.iter().filter_map(|x| renamed(x)).collect();
+                for l in p.log.iter_mut().filter(|l| !l.photo.is_empty()) {
+                    l.photo = renamed(&l.photo).unwrap_or_default();
+                }
+                for u in &mut p.progress {
+                    u.photos = u.photos.iter().filter_map(|x| renamed(x)).collect();
+                }
+                p.remote = Remote::default();
+                p.view_only = false;
+                p.to_json()
+            }
+            coll::HOME => {
+                let mut h = Home::from_json(o, now, new_id);
+                if h.id != id {
+                    continue;
+                }
+                h.remote = Remote::default();
+                let mut d = h.to_json();
+                if let Some(inside) = o.get(INSIDE) {
+                    d.insert(INSIDE.into(), inside.clone());
+                }
+                d
+            }
+            _ => {
+                let mut d = o.clone();
+                if let Some(u) = o.get("update").and_then(Value::as_object) {
+                    let mut u = Progress::from_json(u, new_id);
+                    u.photos = u.photos.iter().filter_map(|x| renamed(x)).collect();
+                    d.insert("update".into(), Value::Object(u.to_json()));
+                }
+                d
+            }
+        };
+        if k.store.put(c, id, Value::Object(data), now).is_err() {
+            continue;
+        }
+        if k.store.delete(c, id, at).is_ok() {
+            n += 1;
+        } else {
+            // never left live
+            let _ = k.store.forget(c, id);
+        }
+    }
+    n
+}
+
+/// Everything as Plants' own zip: (name, bytes). It carries the recycle bin too, under `bin` in `plants.json`
+/// (0.20.4 and the first Rust builds leave it), with the photos it names.
 pub fn export_zip(k: &mut Kept, phone: &dyn Phone) -> Result<(String, Vec<u8>), String> {
     let own_homes: Vec<_> = k
         .homes
@@ -115,8 +244,17 @@ pub fn export_zip(k: &mut Kept, phone: &dyn Phone) -> Result<(String, Vec<u8>), 
         .filter(|p| p.remote.is_mine())
         .cloned()
         .collect();
-    let json = export::plants_json(&own_homes, &own_plants, &k.supplies);
-    let photos = export::photos_of(&own_plants);
+    let mut json = export::plants_json(&own_homes, &own_plants, &k.supplies);
+    let mut photos = export::photos_of(&own_plants);
+    let (bin, bin_photos) = bin_for_backup(k, phone.now());
+    if !bin.is_empty() {
+        json.insert("bin".into(), Value::Array(bin));
+    }
+    for n in bin_photos {
+        if !photos.contains(&n) {
+            photos.push(n);
+        }
+    }
     let kept = &*k;
     let out = export::write_zip(Cursor::new(Vec::new()), &json, true, &photos, &mut |n| {
         kept.photo_bytes(n)
@@ -138,8 +276,27 @@ pub fn bring_in(k: &mut Kept, phone: &dyn Phone, bytes: &[u8]) -> Result<String,
             renamed.insert(old.clone(), n);
         }
     }
-    let homes: Vec<String> = k.homes.iter().map(|h| h.id.clone()).collect();
-    let plants: Vec<String> = k.plants.iter().map(|p| p.id.clone()).collect();
+    // what's in this phone's bin stays there: not brought back to life by a backup
+    let binned = |c: &str| -> Vec<String> {
+        k.store
+            .bin(c)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|s| s.id)
+            .collect()
+    };
+    let homes: Vec<String> = k
+        .homes
+        .iter()
+        .map(|h| h.id.clone())
+        .chain(binned(coll::HOME))
+        .collect();
+    let plants: Vec<String> = k
+        .plants
+        .iter()
+        .map(|p| p.id.clone())
+        .chain(binned(coll::PLANT))
+        .collect();
     let supplies: Vec<String> = k.supplies.iter().map(|s| s.id.clone()).collect();
     let now = phone.now();
     let added = export::import(
@@ -159,6 +316,15 @@ pub fn bring_in(k: &mut Kept, phone: &dyn Phone, bytes: &[u8]) -> Result<String,
     }
     for s in &added.supplies {
         k.save_supply(s.clone(), now).map_err(|p| p.0)?;
+    }
+    if let Some(Value::Array(bin)) = opened.json.get("bin") {
+        bin_back(
+            k,
+            bin,
+            &|old| renamed.get(old).cloned(),
+            now,
+            &mut ids.maker(),
+        );
     }
     let _ = k.save_state();
     crate::act::changed(phone);
@@ -382,5 +548,73 @@ mod tests {
         let (cn, csv) = plants_csv(&k, &f);
         assert_eq!(cn, "plenty-plants.csv");
         assert!(String::from_utf8(csv).unwrap().contains("Basil"));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let t = tempfile::tempdir().unwrap();
+        let f = Fake::new(t.path().to_path_buf());
+        let mut k = Kept::open(&f).unwrap();
+        let lib = Library::built_in();
+        let h = act::add_home(&mut k, &f, "Home").unwrap();
+        let mut ids = Vec::new();
+        for name in ["Basil", "Mint"] {
+            let id = act::add_plant(
+                &mut k,
+                &f,
+                &lib,
+                act::NewPlant {
+                    name: name.into(),
+                    home: h.clone(),
+                    ..Default::default()
+                },
+                "",
+            )
+            .unwrap();
+            ids.push(id);
+        }
+        let mint = ids[1].clone();
+        let (_, before) = export_zip(&mut k, &f).unwrap();
+        k.delete_plant(&mint, f.now()).unwrap();
+        let at = k.store.get(coll::PLANT, &mint).unwrap().unwrap().deleted_at;
+        assert!(at.is_some());
+        // a backup from before it was binned leaves it in this phone's bin
+        assert_eq!(
+            bring_in(&mut k, &f, &before).unwrap(),
+            "Added 0 plants and 0 homes"
+        );
+        assert!(k.store.get(coll::PLANT, &mint).unwrap().unwrap().deleted);
+        assert_eq!(k.plants.len(), 1);
+
+        let (_, zip) = export_zip(&mut k, &f).unwrap();
+        let t2 = tempfile::tempdir().unwrap();
+        let f2 = Fake::new(t2.path().to_path_buf());
+        let mut k2 = Kept::open(&f2).unwrap();
+        assert_eq!(
+            bring_in(&mut k2, &f2, &zip).unwrap(),
+            "Added 1 plant and 1 home"
+        );
+        assert_eq!(k2.plants.len(), 1);
+        assert_eq!(k2.plants[0].name, "Basil");
+        let binned = k2.store.get(coll::PLANT, &mint).unwrap().unwrap();
+        assert!(binned.deleted);
+        assert_eq!(binned.deleted_at, at);
+        assert_eq!(k2.bin_rows().len(), 1);
+
+        // again: nothing more, nothing live
+        assert_eq!(
+            bring_in(&mut k2, &f2, &zip).unwrap(),
+            "Added 0 plants and 0 homes"
+        );
+        assert_eq!(k2.bin_rows().len(), 1);
+        assert_eq!(k2.plants.len(), 1);
+        assert_eq!(
+            k2.store
+                .get(coll::PLANT, &mint)
+                .unwrap()
+                .unwrap()
+                .deleted_at,
+            at
+        );
     }
 }

@@ -40,7 +40,7 @@ pub mod coll {
 }
 
 /// Where a binned home keeps which plants were in it.
-const INSIDE: &str = "_inside";
+pub(crate) const INSIDE: &str = "_inside";
 
 /// Something that stopped keeping, in plain words.
 #[derive(Debug, Clone, PartialEq, Eq)]
