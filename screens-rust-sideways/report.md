@@ -4,30 +4,36 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
 - `001.png` sideways: first open 1
 - `002.png` sideways: first open 2
-- `003.png` sideways: first open 3
-- `004.png` sideways: first open 4
-- `005.png` sideways: main screen
-- `006.png` sideways: Settings
-- `007.png` sideways: Settings › Plenty Connect
+- `003.png` sideways: main screen
+- `004.png` sideways: the Plants tab
+  - Plants tab: pictured
+- `005.png` sideways: the Scan tab
+  - Scan tab: pictured
+- `006.png` sideways: the Tools tab
+  - Tools tab: pictured
+- `007.png` sideways: Settings
+- `008.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `008.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `009.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `009.png` sideways: Settings › Other ways to sync
+- `010.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `013.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
+  - Lock the sync files, With the backup password: did nothing on screen
 - `014.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
@@ -41,7 +47,7 @@ None.
 - `018.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: did nothing on screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
   - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
   - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
   - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
@@ -53,51 +59,259 @@ None.
   - Backup folder, Not chosen: opened another app or Android's own screen
 - `021.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
+- `022.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
 - `023.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
 - `024.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` sideways: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
-- `026.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `027.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `028.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `029.png` sideways: Settings › Homes and spots
+  - Back up now, Never: did nothing on screen
+  - Recycle bin: did nothing on screen
+- `025.png` sideways: Settings › Homes and spots
   - Homes and spots: opened Homes and spots
-- `030.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
+- `026.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
   - Home. Bohle Plains, Queensland · 6 plants · 3 spots: opened Home
-- `031.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+- `027.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
   - Edit this home. Name, town, climate: opened Edit a home
-- `032.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 297 fc
-  - Lounge. Bright, indirect · 297 fc: opened Edit a spot
-- `033.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+- `028.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+  - Lounge. Bright, indirect · 3,200 lux: opened Edit a spot
+- `029.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
   - Bedroom. Medium light: opened Edit a spot
-- `034.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+- `030.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
   - Back patio. Full sun · Outdoors: opened Edit a spot
-- `035.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+- `031.png` sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
   - Add a spot: opened Add a spot
-- `036.png` sideways: Settings › Homes and spots › Add a home
+- `032.png` sideways: Settings › Homes and spots › Add a home
   - Add a home: opened Add a home
-- `037.png` sideways: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
+- `033.png` sideways: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
   - Town, Skip for now: opened a dialog
-- `038.png` sideways: Settings › Homes and spots › Add a home › Tropical (switched)
+- `034.png` sideways: Settings › Homes and spots › Add a home › Tropical (switched)
   - Tropical: switched on, then back
-- `039.png` sideways: Settings › Homes and spots › Add a home › Subtropical (switched)
+- `035.png` sideways: Settings › Homes and spots › Add a home › Subtropical (switched)
   - Subtropical: switched on, then back
-- `040.png` sideways: Settings › Homes and spots › Add a home › Temperate (switched)
-  - Temperate: switched on, then back
-- `041.png` sideways: Settings › Homes and spots › Add a home › Arid (switched)
-  - Arid: switched on, then back
-- `042.png` sideways: Settings › Homes and spots › Add a home › Cool (switched)
-  - Cool: switched on, then back
-- `043.png` sideways: Settings › Homes and spots › Add a home › Show this home on Today (switched)
-  - Show this home on Today: switched on, then back
-- `044.png` sideways: Settings › Homes and spots › Add a home › Add (over the page)
+- `036.png` sideways: Settings › Homes and spots › Add a home › Temperate (switched)
+  - Temperate: switched (no change shown), then back
+- `037.png` sideways: Settings › Homes and spots › Add a home › Add (over the page)
   - Add: changed the page
-  - (came back to Add a home, not Homes and spots)
-  - (came back to Add a home, not Settings)
+- `038.png` sideways: Settings › Homes and spots › Add a home › Arid (switched)
+  - Arid: switched on, then back
+- `039.png` sideways: Settings › Homes and spots › Add a home › Cool (switched)
+  - Cool: switched on, then back
+- `040.png` sideways: Settings › Homes and spots › Add a home › Show this home on Today (switched)
+  - Show this home on Today: switched (no change shown), then back
+- `041.png` sideways: Settings › Plants and care
+  - Plants and care: opened Plants and care
+- `042.png` sideways: Settings › Plants and care › Follow the seasons (switched)
+  - Follow the seasons: switched on, then back
+- `043.png` sideways: Settings › Plants and care › Follow the weather (switched)
+  - Follow the weather: switched (no change shown), then back
+- `044.png` sideways: Settings › Plants and care › Rain that counts as a watering, 6 mm (over the page)
+  - Rain that counts as a watering, 6 mm: opened a dialog
+- `045.png` sideways: Settings › Plants and care › A hot day, 33° (over the page)
+  - A hot day, 33°: opened a dialog
+- `046.png` sideways: Settings › Plants and care › Dogs (switched)
+  - Dogs: switched on, then back
+- `047.png` sideways: Settings › Plants and care › Cats (switched)
+  - Cats: switched on, then back
+- `048.png` sideways: Settings › Plants and care › Young kids. Used for pet and kid safety warnings (switched)
+  - Young kids. Used for pet and kid safety warnings: switched on, then back
+- `049.png` sideways: Settings › Plants and care › Young kids (switched)
+  - Young kids: switched on, then back
+- `050.png` sideways: Settings › Plants and care › Who sees new plants, The household (over the page)
+  - Who sees new plants, The household: opened a dialog
+- `051.png` sideways: Settings › Plants and care › Your name in the journal, Not set (over the page)
+  - Your name in the journal, Not set: opened a dialog
+- `052.png` sideways: Settings › Plants and care › Sort plants by, Needs care first (over the page)
+  - Sort plants by, Needs care first: opened a dialog
+- `053.png` sideways: Settings › Sources and AI
+  - Sources and AI: opened Sources and AI
+- `054.png` sideways: Settings › Sources and AI › Identify. 4 on
+  - Identify. 4 on: opened Identify
+- `055.png` sideways: Settings › Sources and AI › Identify. 4 on › On this phone (switched)
+  - On this phone: switched on, then back
+- `056.png` sideways: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched (no change shown), then back
+- `057.png` sideways: Settings › Sources and AI › Identify. 4 on › Pl@ntNet (switched)
+  - Pl@ntNet: switched on, then back
+- `058.png` sideways: Settings › Sources and AI › Identify. 4 on › iNaturalist (switched)
+  - iNaturalist: switched on, then back
+- `059.png` sideways: Settings › Sources and AI › Identify. 4 on › Add a source
+  - Add a source: opened Add a source
+- `060.png` sideways: Settings › Sources and AI › Identify. 4 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `061.png` sideways: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set (over the page)
+  - Pl@ntNet key, Not set: opened a dialog
+  - Get a free key: opened another app or Android's own screen
+  - Diagnose. 2 on: did nothing on screen
+- `062.png` sideways: Settings › Sources and AI › Plant info and care. 3 on
+  - Plant info and care. 3 on: opened Plant info and care
+- `063.png` sideways: Settings › Sources and AI › Plant info and care. 3 on › Care library (switched)
+  - Care library: switched on, then back
+- `064.png` sideways: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia (switched)
+  - Wikipedia: switched (no change shown), then back
+- `065.png` sideways: Settings › Sources and AI › Plant info and care. 3 on › GBIF (switched)
+  - GBIF: switched on, then back
+- `066.png` sideways: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+  - Add a source: opened Add a source
+- `067.png` sideways: Settings › Sources and AI › Plant info and care. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `068.png` sideways: Settings › Sources and AI › Safety. 3 on
+  - Safety. 3 on: opened Safety
+- `069.png` sideways: Settings › Sources and AI › Safety. 3 on › Care library safety (switched)
+  - Care library safety: switched on, then back
+- `070.png` sideways: Settings › Sources and AI › Safety. 3 on › ASPCA plant list (switched)
+  - ASPCA plant list: switched (no change shown), then back
+- `071.png` sideways: Settings › Sources and AI › Safety. 3 on › Queensland weeds (switched)
+  - Queensland weeds: switched on, then back
+- `072.png` sideways: Settings › Sources and AI › Safety. 3 on › Add a source
+  - Add a source: opened Add a source
+- `073.png` sideways: Settings › Sources and AI › Safety. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+  - Weather. 1 on: did nothing on screen
+- `074.png` sideways: Settings › Sources and AI › AI write-ups. Off
+  - AI write-ups. Off: opened AI write-ups
+- `075.png` sideways: Settings › Sources and AI › AI write-ups. Off › AI write-ups (switched)
+  - AI write-ups: switched on, then back
+- `076.png` sideways: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up (over the page)
+  - Which AI, Not set up: opened a dialog
+- `077.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `078.png` sideways: Settings › Notifications › Daily reminder. What needs watering and care today (switched)
+  - Daily reminder. What needs watering and care today: switched on, then back
+- `079.png` sideways: Settings › Notifications › Daily reminder (switched)
+  - Daily reminder: switched on, then back
+  - Time, 7 am: did nothing on screen
+- `080.png` sideways: Settings › Notifications › Away mode, Off
+  - Away mode, Off: opened Away mode
+- `081.png` sideways: Settings › Notifications › Away mode, Off › Away until…, Pick a date (over the page)
+  - Away until…, Pick a date: opened a dialog
+  - Share a note for your plant sitter: opened another app or Android's own screen
+  - (came back to Settings, not Notifications)
+- `082.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For the daily care reminder.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.: did nothing on screen
+  - App permissions: did nothing on screen
+- `083.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today's care widget: opened another app or Android's own screen
+- `084.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `085.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+  - Theme, Follow phone: did nothing on screen
+- `086.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `087.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `088.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched (no change shown), then back
+- `089.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+  - Style, Plenty: did nothing on screen
+- `090.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `091.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `092.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `093.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `094.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `095.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `096.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `097.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `098.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `099.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `100.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `101.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `102.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `103.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `104.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `105.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `106.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `107.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `108.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `109.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `110.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `111.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `112.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `113.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `114.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `115.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `116.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `117.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `118.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `119.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `120.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `121.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `122.png` sideways: Settings › Privacy and security › Identify. 3 online
+  - Identify. 3 online: opened Identify
+- `123.png` sideways: Settings › Privacy and security › Diagnose. 1 online
+  - Diagnose. 1 online: opened Diagnose
+- `124.png` sideways: Settings › Privacy and security › Diagnose. 1 online › Plant checker (switched)
+  - Plant checker: switched on, then back
+- `125.png` sideways: Settings › Privacy and security › Diagnose. 1 online › Pl@ntNet diseases (switched)
+  - Pl@ntNet diseases: switched on, then back
+- `126.png` sideways: Settings › Privacy and security › Diagnose. 1 online › Add a source
+  - Add a source: opened Add a source
+  - Change the order: did nothing on screen
+- `127.png` sideways: Settings › Privacy and security › Diagnose. 1 online › Pl@ntNet key, Not set (over the page)
+  - Pl@ntNet key, Not set: opened a dialog
+  - Get a free key: did nothing on screen
+- `128.png` sideways: Settings › Privacy and security › Plant info and care. 2 online
+  - Plant info and care. 2 online: opened Plant info and care
+- `129.png` sideways: Settings › Privacy and security › Safety. 1 online
+  - Safety. 1 online: opened Safety
+- `130.png` sideways: Settings › Privacy and security › Weather. 1 online
+  - Weather. 1 online: opened Weather
+- `131.png` sideways: Settings › Privacy and security › Weather. 1 online › Open-Meteo (switched)
+  - Open-Meteo: switched on, then back
+- `132.png` sideways: Settings › Privacy and security › Weather. 1 online › Add a source
+  - Add a source: opened Add a source
+- `133.png` sideways: Settings › Privacy and security › Weather. 1 online › Change the order (over the page)
+  - Change the order: opened a dialog
+- `134.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched (no change shown), then back
+- `135.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `136.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `137.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `138.png` sideways: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+  - Help: opened another app or Android's own screen
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
