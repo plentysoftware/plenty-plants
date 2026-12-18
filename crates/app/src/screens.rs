@@ -428,6 +428,46 @@ fn wiki_summary(
     None
 }
 
+thread_local! {
+    /// The plants GBIF was asked about, this open of the app (once each).
+    static GBIF_ASKED: RefCell<std::collections::HashSet<String>> = RefCell::new(std::collections::HashSet::new());
+}
+
+/// Asks GBIF for a plant's family away from the screen, and keeps it on the plant when it comes (0.20.4's).
+fn gbif_family(phone: &dyn AppPhone, id: &str, scientific: &str) {
+    if !GBIF_ASKED.with(|g| g.borrow_mut().insert(id.to_string())) {
+        return;
+    }
+    let ph = crate::Outside {
+        zone: phone.zone(),
+        http: phone.http(),
+    };
+    let (id, name) = (id.to_string(), scientific.trim().to_string());
+    std::thread::spawn(move || {
+        let Some((family, _)) = plants_logic::outside::gbif(&ph, &name) else {
+            return;
+        };
+        if family.is_empty() {
+            return;
+        }
+        let _ = slint::invoke_from_event_loop(move || {
+            crate::with_app(move |win, st, phone| {
+                let plant = st.t().plant(&id).cloned();
+                if let Some(mut p) = plant.filter(|p| p.family.trim().is_empty()) {
+                    p.family = family;
+                    let saved = {
+                        let mut t = st.t();
+                        plants_logic::act::save_plant(&mut t, phone, p)
+                    };
+                    if saved.is_ok() {
+                        win.invoke_tick();
+                    }
+                }
+            });
+        });
+    });
+}
+
 /// Fills a plant's screen.
 pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(p) = st.t().plant(&st.plant).cloned() else {
@@ -660,6 +700,16 @@ pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) 
     // Wikipedia's summary under About this plant, when Wikipedia is on (0.20.4's "About this plant"; fetched once
     // per open of the app, away from the screen)
     let wiki_on = plants_logic::sources::is_on(&st.t(), plants::settings::source::INFO_WIKIPEDIA);
+    // GBIF fills an empty family once, on your own plant (0.20.4's), when GBIF is on
+    let gbif_on = plants_logic::sources::is_on(&st.t(), plants::settings::source::INFO_GBIF);
+    if gbif_on
+        && p.family.trim().is_empty()
+        && !p.scientific.trim().is_empty()
+        && p.remote.is_mine()
+        && !p.view_only
+    {
+        gbif_family(phone, &p.id, &p.scientific);
+    }
     let about = match wiki_summary(win, phone, wiki_on, &p.scientific) {
         Some(w) if about.is_empty() => w,
         Some(w) => format!("{about}\n\n{w}"),
