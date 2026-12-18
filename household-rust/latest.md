@@ -1,23 +1,15 @@
 # household-rust: success
 
-- commit: 02555cff381e2c1b164f6affb1ed3d51858329f6
+- commit: de63239849801ddb7734daeb1395347e0e9fed2d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50255183505
-- time: 2026-12-18T08:56:10Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50394656450
+- time: 2026-12-18T22:17:20Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
@@ -82,7 +74,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797583171679.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631208319.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -92,7 +84,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 27s
+BUILD SUCCESSFUL in 2m 33s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
@@ -105,29 +97,37 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Plants: opened From your old phone (plant), Lounge, Water in 4 days
 - light: tab Scan: opened Diagnose a plant. Work out what's wrong and how to fix it
 - light: tab Tools: opened Pet and kid safety
 - Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Homes and spots: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: **nothing happened**
+- Settings > Your data > Choose what to import: **nothing happened**
+- Settings > Your data > Transfer between devices: opened a new screen
+- Settings > Your data > Transfer between devices > Save to a folder: changed something on the page
+- Settings > Your data > Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app (com.google.android.documentsui)
+- Settings > Your data > Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app (com.google.android.documentsui)
+- Settings > Your data > Plants as CSV. One row a plant, for a spreadsheet: opened another app (com.google.android.documentsui)
+- Settings > Your data > Care journal as CSV. One row an entry, for a spreadsheet: opened another app (com.google.android.documentsui)
+- Settings > Your data > What's stored: changed something on the page
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > How often, Off: changed something on the page
+- Settings > Backups > Keep, The newest 7: opened a new screen
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
-- screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "removed", "dev_SOtnq-Q3NLZj"], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_SOtnq-Q3.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
-- left and joined again: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "removed", "dev_SOtnq-Q3NLZj"], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_SOtnq-Q3.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_cNCNoPlD.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:8a0YUjk7TvNCmn0hEQRltbvlxE2LzIhYGlbBZt8Xu5YZMt9o8A", "dev_k1CUai2y.", "removed", null], ["s1:_JgV9zHcnKKddyRYeGNPGcKY0tgkf5mKh6YdpoOiPc1rpYVm7pc", "dev_1VSt2OuF.", "on", null]], "records": {"planthomes": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}, "plants": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}}}
 3 problems
 ```

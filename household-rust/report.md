@@ -2,9 +2,9 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Fresh install: 2 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
-- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- Nothing happened after tapping **Settings > Your data > Choose what to export**
+- Nothing happened after tapping **Settings > Your data > Choose what to import**
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -24,168 +24,166 @@ Plenty Connect app: joined
 ## light
 
 
-![light: main screen](shots/002-light-main-screen.png)  
+![light: first open 1](shots/002-light-first-open-1.png)  
+light: first open 1
+
+![light: main screen](shots/003-light-main-screen.png)  
 light: main screen
 
-![light: tab Today](shots/003-light-tab-today.png)  
+![light: tab Today](shots/004-light-tab-today.png)  
 light: tab Today
 
-![light: tab Plants](shots/004-light-tab-plants.png)  
+![light: tab Plants](shots/005-light-tab-plants.png)  
 light: tab Plants
 
-![light: tab Plants: From your old phone (plant), Lounge, Water in 4 days](shots/005-light-tab-plants-from-your-old-phone-plant-lounge-water-in-4.png)  
-light: tab Plants: From your old phone (plant), Lounge, Water in 4 days
-
-- light: tab Plants: opened From your old phone (plant), Lounge, Water in 4 days
-
-![light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Edit (changed)](shots/006-light-tab-plants-from-your-old-phone-plant-lounge-water-in-4.png)  
-light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Edit (changed)
-
-![light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Share with someone (changed)](shots/007-light-tab-plants-from-your-old-phone-plant-lounge-water-in-4.png)  
-light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Share with someone (changed)
-
-![light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > More options (changed)](shots/008-light-tab-plants-from-your-old-phone-plant-lounge-water-in-4.png)  
-light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > More options (changed)
-
-![light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Add a photo (changed)](shots/009-light-tab-plants-from-your-old-phone-plant-lounge-water-in-4.png)  
-light: tab Plants: From your old phone (plant), Lounge, Water in 4 days > Add a photo (changed)
-
-![light: tab Scan](shots/010-light-tab-scan.png)  
+![light: tab Scan](shots/006-light-tab-scan.png)  
 light: tab Scan
 
-![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it](shots/011-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
+![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it](shots/007-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
 light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it
 
 - light: tab Scan: opened Diagnose a plant. Work out what's wrong and how to fix it
 
-![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Which plant?, A plant that isn't in my list (changed)](shots/012-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
+![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Which plant?, A plant that isn't in my list (changed)](shots/008-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
 light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Which plant?, A plant that isn't in my list (changed)
 
-![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Add a photo (changed)](shots/013-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
+![light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Add a photo (changed)](shots/009-light-tab-scan-diagnose-a-plant-work-out-what-s-wrong-and-ho.png)  
 light: tab Scan: Diagnose a plant. Work out what's wrong and how to fix it > Add a photo (changed)
 
-![light: tab Tools](shots/014-light-tab-tools.png)  
+![light: tab Tools](shots/010-light-tab-tools.png)  
 light: tab Tools
 
-![light: tab Tools: Pet and kid safety](shots/015-light-tab-tools-pet-and-kid-safety.png)  
+![light: tab Tools: Pet and kid safety](shots/011-light-tab-tools-pet-and-kid-safety.png)  
 light: tab Tools: Pet and kid safety
 
 - light: tab Tools: opened Pet and kid safety
 
-![light: tab Tools: Pet and kid safety > Who lives here. Set who lives here to get warnings when you add a toxic plant. (changed)](shots/016-light-tab-tools-pet-and-kid-safety-who-lives-here-set-who-li.png)  
+![light: tab Tools: Pet and kid safety > Who lives here. Set who lives here to get warnings when you add a toxic plant. (changed)](shots/012-light-tab-tools-pet-and-kid-safety-who-lives-here-set-who-li.png)  
 light: tab Tools: Pet and kid safety > Who lives here. Set who lives here to get warnings when you add a toxic plant. (changed)
 
-![light: top bar Light meter](shots/017-light-top-bar-light-meter.png)  
+![light: top bar Light meter](shots/013-light-top-bar-light-meter.png)  
 light: top bar Light meter
 
-![light: top bar Water calculator](shots/018-light-top-bar-water-calculator.png)  
+![light: top bar Water calculator](shots/014-light-top-bar-water-calculator.png)  
 light: top bar Water calculator
 
-![light: top bar Repot checker](shots/019-light-top-bar-repot-checker.png)  
+![light: top bar Repot checker](shots/015-light-top-bar-repot-checker.png)  
 light: top bar Repot checker
 
-![light: settings](shots/020-light-settings.png)  
+![light: settings](shots/016-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/021-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/017-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-- Settings > Plenty Connect > Sync now: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect](shots/018-settings-plenty-connect-join-plenty-connect.png)  
+Settings > Plenty Connect > Join Plenty Connect
 
-![Settings > Plenty Connect > Sync now (changed)](shots/022-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
+![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/019-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/020-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/021-settings-plenty-connect-join-plenty-connect-join-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Join (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
+![Settings > Other ways to sync](shots/022-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off](shots/023-settings-other-ways-to-sync-sync-with-another-device-off.png)  
+Settings > Other ways to sync > Sync with another device, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/024-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
+Settings > Other ways to sync > Sync with another device, Off > Pair a device
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+![Settings > Other ways to sync > Sync through a folder, Off](shots/025-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/029-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/030-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)](shots/026-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+![Settings > Your data](shots/027-settings-your-data.png)  
+Settings > Your data
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/031-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
+- Settings > Your data: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+- Settings > Your data > Choose what to export: **nothing happened**
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/032-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
+- Settings > Your data > Choose what to import: **nothing happened**
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Homes and spots](shots/033-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Homes and spots
+![Settings > Your data > Transfer between devices](shots/028-settings-your-data-transfer-between-devices.png)  
+Settings > Your data > Transfer between devices
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Homes and spots: opened a new screen
+- Settings > Your data > Transfer between devices: opened a new screen
+
+- Settings > Your data > Transfer between devices > Save to a folder: changed something on the page
+
+![Settings > Your data > Transfer between devices > Save to a folder (changed)](shots/029-settings-your-data-transfer-between-devices-save-to-a-folder.png)  
+Settings > Your data > Transfer between devices > Save to a folder (changed)
+
+- Settings > Your data > Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Plants as CSV. One row a plant, for a spreadsheet: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Care journal as CSV. One row an entry, for a spreadsheet: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > What's stored: changed something on the page
+
+![Settings > Your data > What's stored (changed)](shots/030-settings-your-data-what-s-stored-changed.png)  
+Settings > Your data > What's stored (changed)
+
+![Settings > Backups](shots/031-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+- Settings > Backups > How often, Off: changed something on the page
+
+![Settings > Backups > How often, Off (changed)](shots/032-settings-backups-how-often-off-changed.png)  
+Settings > Backups > How often, Off (changed)
+
+![Settings > Backups > Keep, The newest 7](shots/033-settings-backups-keep-the-newest-7.png)  
+Settings > Backups > Keep, The newest 7
+
+- Settings > Backups > Keep, The newest 7: opened a new screen
+
+![Settings > Backups > Keep, The newest 7 > The newest 2](shots/034-settings-backups-keep-the-newest-7-the-newest-2.png)  
+Settings > Backups > Keep, The newest 7 > The newest 2
+
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
-
-- screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
-
-![reinstalled: first open 1](shots/034-reinstalled-first-open-1.png)  
-reinstalled: first open 1
-
-![reinstalled: after Use Plenty Connect](shots/035-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
-
-![reinstalled: first open 2](shots/036-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-- uninstalled and installed again: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "removed", "dev_SOtnq-Q3NLZj"], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_SOtnq-Q3.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
-
-![reinstalled: main screen](shots/037-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/038-plenty-connect-page.png)  
-Plenty Connect page
-
-![left Plenty Connect](shots/039-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/040-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:QcvaxmkHi5FgZJiqX92VcZuxLXsW0IxIfsyMn-7pdFfz2Tu4sg", "dev_LL-rNdIq.", "removed", null], ["s1:wkfaK2AVxmWFOioSgRHf2WbNx3DAW60DNwzws1fsdwcvfqxYl3Y", "dev_E4cdgHih.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_Wa7TrXdf.", "removed", "dev_SOtnq-Q3NLZj"], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_SOtnq-Q3.", "on", null], ["s1:KHBmTVRHla_HaVXbnWjBroKtgcXzsB9Hww-3jl-x8x6_yNF_Zu0XZB8DtcDzV6y7LnUApOIQ", "dev_cNCNoPlD.", "on", null]], "records": {"planthomes": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}, "plants": {"dev_E4cdgHih.": 1, "dev_LL-rNdIq.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:8a0YUjk7TvNCmn0hEQRltbvlxE2LzIhYGlbBZt8Xu5YZMt9o8A", "dev_k1CUai2y.", "removed", null], ["s1:_JgV9zHcnKKddyRYeGNPGcKY0tgkf5mKh6YdpoOiPc1rpYVm7pc", "dev_1VSt2OuF.", "on", null]], "records": {"planthomes": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}, "plants": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -203,5 +201,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-FpiRPP
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-nIvrVx
 ```
