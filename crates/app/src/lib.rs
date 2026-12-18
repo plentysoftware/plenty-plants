@@ -383,6 +383,8 @@ pub(crate) struct Ui {
     pub(crate) first_day: std::cell::Cell<Option<i32>>,
     /// Is this app genuine? (About), asked once at the start.
     pub(crate) genuine: Option<bool>,
+    /// The plant page's own web pages ("Read on …"), their addresses.
+    pub(crate) links: Vec<String>,
     pub(crate) thumbs: HashMap<String, slint::Image>,
     /// Identify's and Diagnose's last answers (for the results' buttons).
     pub(crate) found: Option<plants_logic::identify::Found>,
@@ -1504,6 +1506,7 @@ pub fn run(win: &PlantsWindow, phone: Rc<dyn AppPhone>, opened_at: Option<String
         welcome: None,
         first_day: std::cell::Cell::new(None),
         genuine: phone.genuine(),
+        links: Vec::new(),
         thumbs: HashMap::new(),
         found: None,
         found_photos: Vec::new(),

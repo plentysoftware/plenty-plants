@@ -381,6 +381,54 @@ pub(crate) fn open_plant_here(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPh
 }
 
 /// Fills a plant's screen.
+thread_local! {
+    /// Wikipedia's summaries by scientific name, this open of the app (None: asked, or nothing there).
+    static WIKI: RefCell<std::collections::HashMap<String, Option<String>>> = RefCell::new(std::collections::HashMap::new());
+}
+
+/// Wikipedia's summary for a plant (at most 700 letters, as 0.20.4 showed), or None; the first time it's asked for
+/// it's fetched away from the screen, and the page is drawn again when it comes.
+fn wiki_summary(
+    win: &PlantsWindow,
+    phone: &dyn AppPhone,
+    on: bool,
+    scientific: &str,
+) -> Option<String> {
+    let name = scientific.trim().to_string();
+    if !on || name.is_empty() {
+        return None;
+    }
+    if let Some(got) = WIKI.with(|w| w.borrow().get(&name).cloned()) {
+        return got;
+    }
+    WIKI.with(|w| w.borrow_mut().insert(name.clone(), None));
+    let ph = crate::Outside {
+        zone: phone.zone(),
+        http: phone.http(),
+    };
+    let weak = win.as_weak();
+    std::thread::spawn(move || {
+        let got = plants_logic::outside::wikipedia(&ph, &name).map(|(text, _)| {
+            if text.chars().count() > 700 {
+                let mut t: String = text.chars().take(700).collect();
+                t.push('…');
+                t
+            } else {
+                text
+            }
+        });
+        if got.is_some() {
+            let _ = slint::invoke_from_event_loop(move || {
+                WIKI.with(|w| w.borrow_mut().insert(name, got));
+                if let Some(win) = weak.upgrade() {
+                    win.invoke_tick();
+                }
+            });
+        }
+    });
+    None
+}
+
 pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(p) = st.t().plant(&st.plant).cloned() else {
         return;
@@ -609,6 +657,14 @@ pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) 
             s
         })
         .unwrap_or_default();
+    // Wikipedia's summary under About this plant, when Wikipedia is on (0.20.4's "About this plant"; fetched once
+    // per open of the app, away from the screen)
+    let wiki_on = plants_logic::sources::is_on(&st.t(), plants::settings::source::INFO_WIKIPEDIA);
+    let about = match wiki_summary(win, phone, wiki_on, &p.scientific) {
+        Some(w) if about.is_empty() => w,
+        Some(w) => format!("{about}\n\n{w}"),
+        None => about,
+    };
     let notes = if p.notes.is_empty() {
         about
     } else if about.is_empty() {
@@ -617,7 +673,23 @@ pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) 
         format!("{}\n\n{about}", p.notes)
     };
     win.set_p_about(notes.into());
-    let wiki_on = plants_logic::sources::is_on(&st.t(), plants::settings::source::INFO_WIKIPEDIA);
+    // your own web pages about a plant, with its names filled in
+    let links: Vec<(String, String)> = {
+        let t = st.t();
+        plants_logic::sources::active(&t, phone, "info")
+            .into_iter()
+            .filter(|x| x.kind == plants_logic::sources::KIND_LINK && !x.url.is_empty())
+            .map(|x| {
+                let url = x
+                    .url
+                    .replace("{name}", &plants::labels::uri_encode(&p.name))
+                    .replace("{scientific}", &plants::labels::uri_encode(&p.scientific));
+                (format!("Read on {}", x.name), url)
+            })
+            .collect()
+    };
+    win.set_p_links(strings(links.iter().map(|l| l.0.clone()).collect()));
+    st.links = links.into_iter().map(|l| l.1).collect();
     win.set_p_wiki(
         if wiki_on && !p.scientific.is_empty() {
             "Read on Wikipedia"
@@ -1313,6 +1385,12 @@ fn wire_plant(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
             "Add",
             false,
         );
+    });
+    on!(win, st, phone, on_p_link_tapped, |i| {
+        let Ok(s) = st.try_borrow() else { return };
+        if let Some(url) = s.links.get(usize::try_from(i).unwrap_or(usize::MAX)) {
+            phone.open_link(url);
+        }
     });
     on!(win, st, phone, on_p_wiki_tapped, || {
         let Ok(s) = st.try_borrow() else { return };

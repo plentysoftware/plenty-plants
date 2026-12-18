@@ -606,6 +606,8 @@ export component PlantsWindow inherits PlentyWindow {
     callback p-entry-held(int);
     callback p-add-note-tapped();
     callback p-wiki-tapped();
+    in property <[string]> p-links;
+    callback p-link-tapped(int);
     callback p-family-tapped(int);
 
     // ---------------------------------------------------------------- Switch to
@@ -1300,13 +1302,15 @@ export component PlantsWindow inherits PlentyWindow {
                         }
                     }
                     // About this plant
-                    if root.p-about != "": SectionTitle { text: root.p-about-label; }
-                    if root.p-about != "": Card {
+                    if root.p-about != "" || root.p-links.length > 0: SectionTitle { text: root.p-about-label; }
+                    if root.p-about != "" || root.p-links.length > 0: Card {
                         VerticalLayout {
                             padding: 14px;
                             spacing: 8px;
                             Text { text: root.p-about; color: PlentyTheme.text; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                             if root.p-wiki != "": Button { label: root.p-wiki; horizontal-stretch: 1; clicked => { root.p-wiki-tapped(); } }
+                            // your own web pages (Settings › Sources and AI › About a plant): "Read on …" (0.20.4)
+                            for l[i] in root.p-links: Button { label: l; horizontal-stretch: 1; clicked => { root.p-link-tapped(i); } }
                         }
                     }
                     // Family tree
