@@ -1,16 +1,17 @@
-# screens-rust-small-phone: success
+# screens-rust-small-phone: cancelled
 
-- commit: 12eace260912f2f7eb270c7919edd504c8ba55a9
+- commit: d9a0cefd5259a0b5231ebb41e351ef5671007bf5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/49952173433
-- time: 2026-12-17T02:09:07Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50247175778
+- time: 2026-12-18T07:46:19Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 58s
+warning: `plenty-plants` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2m 15s
      Copying libraries to /home/runner/work/plenty-plants/plenty-plants/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -25,24 +26,24 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :shell:parseDebugLocalResources
 > Task :app:javaPreCompileDebug
 > Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
 > Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
 > Task :shell:generateDebugRFile
 > Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
-> Task :app:compressDebugAssets
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell:bundleLibCompileToJarDebug
+> Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
@@ -52,23 +53,19 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
+> Task :shell:writeDebugAarMetadata
 > Task :app:compileDebugNavigationResources
+> Task :app:checkDebugAarMetadata
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugResources
 
 > Task :shell:processDebugManifest
-/home/runner/work/plenty-plants/plenty-plants/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
+/home/runner/work/plenty-plants/plenty-plants/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-plants/plenty-plants/android/app/src/main/AndroidManifest.xml:26:37-70 Warning:
@@ -80,29 +77,33 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugNativeLibs
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_plants.so, librten.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
 > Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
-> Task :app:mergeProjectDexDebug
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
@@ -111,12 +112,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_p
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
 There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797471737545.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797578670702.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/android/build/reports/problems/problems-report.html
 
@@ -126,8 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 14s
+BUILD SUCCESSFUL in 55s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-44 screenshots, 0 problems: out/report.md
 ```
