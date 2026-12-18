@@ -4,100 +4,328 @@
 
 None.
 
+The app's language: en-AU.
+
 ## normal
 
 - `001.png` normal: first open 1
 - `002.png` normal: first open 2
 - `003.png` normal: first open 3
 - `004.png` normal: first open 4
-- `005.png` normal: main screen
-- `006.png` normal: Settings
-- `007.png` normal: Settings › Plenty Connect
+- `005.png` normal: first open 5
+- `006.png` normal: main screen
+- `007.png` normal: the Plants tab
+  - Plants tab: pictured
+- `008.png` normal: the Scan tab
+  - Scan tab: pictured
+- `009.png` normal: the Tools tab
+  - Tools tab: pictured
+- `010.png` normal: Settings
+- `011.png` normal: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `008.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
+- `012.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `009.png` normal: Settings › Other ways to sync
+- `013.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` normal: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` normal: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+- `016.png` normal: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `013.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `017.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `014.png` normal: Settings › Your data
+- `018.png` normal: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `015.png` normal: Settings › Your data › Transfer between devices
+- `019.png` normal: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `016.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `017.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Save to a folder: did nothing on screen
+- `020.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `018.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `021.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: did nothing on screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
   - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
   - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
   - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
   - Care journal as CSV. One row an entry, for a spreadsheet: opened another app or Android's own screen
-- `019.png` normal: Settings › Your data › What's stored (over the page)
+- `022.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `020.png` normal: Settings › Backups
+- `023.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` normal: Settings › Backups › How often, Off (over the page)
+- `024.png` normal: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `025.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `023.png` normal: Settings › Backups › Password for backups (switched)
+- `026.png` normal: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` normal: Settings › Backups › Cancel (over the page)
+- `027.png` normal: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` normal: Settings › Backups › Back up now, Never (over the page)
+- `028.png` normal: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `026.png` normal: Settings › Recycle bin
+- `029.png` normal: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `027.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+- `030.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `028.png` normal: Settings › Recycle bin › Cancel (over the page)
+- `031.png` normal: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` normal: Settings › Homes and spots
+- `032.png` normal: Settings › Homes and spots
   - Homes and spots: opened Homes and spots
-- `030.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
+- `033.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
   - Home. Bohle Plains, Queensland · 6 plants · 3 spots: opened Home
-- `031.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+- `034.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
   - Edit this home. Name, town, climate: opened Edit a home
-- `032.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 297 fc
-  - Lounge. Bright, indirect · 297 fc: opened Edit a spot
-- `033.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+- `035.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+  - Lounge. Bright, indirect · 3,200 lux: opened Edit a spot
+- `036.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
   - Bedroom. Medium light: opened Edit a spot
-- `034.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+- `037.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
   - Back patio. Full sun · Outdoors: opened Edit a spot
-- `035.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+- `038.png` normal: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
   - Add a spot: opened Add a spot
-- `036.png` normal: Settings › Homes and spots › Add a home
+- `039.png` normal: Settings › Homes and spots › Add a home
   - Add a home: opened Add a home
-- `037.png` normal: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
+- `040.png` normal: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
   - Town, Skip for now: opened a dialog
-- `038.png` normal: Settings › Homes and spots › Add a home › Tropical (switched)
+- `041.png` normal: Settings › Homes and spots › Add a home › Tropical (switched)
   - Tropical: switched on, then back
-- `039.png` normal: Settings › Homes and spots › Add a home › Subtropical (switched)
+- `042.png` normal: Settings › Homes and spots › Add a home › Subtropical (switched)
   - Subtropical: switched on, then back
-- `040.png` normal: Settings › Homes and spots › Add a home › Temperate (switched)
-  - Temperate: switched on, then back
-- `041.png` normal: Settings › Homes and spots › Add a home › Arid (switched)
+- `043.png` normal: Settings › Homes and spots › Add a home › Temperate (switched)
+  - Temperate: switched (no change shown), then back
+- `044.png` normal: Settings › Homes and spots › Add a home › Arid (switched)
   - Arid: switched on, then back
-- `042.png` normal: Settings › Homes and spots › Add a home › Cool (switched)
+- `045.png` normal: Settings › Homes and spots › Add a home › Cool (switched)
   - Cool: switched on, then back
-- `043.png` normal: Settings › Homes and spots › Add a home › Show this home on Today (switched)
+- `046.png` normal: Settings › Homes and spots › Add a home › Show this home on Today (switched)
   - Show this home on Today: switched on, then back
-- `044.png` normal: Settings › Homes and spots › Add a home › Add (over the page)
+- `047.png` normal: Settings › Homes and spots › Add a home › Add (over the page)
   - Add: changed the page
-  - (came back to Add a home, not Homes and spots)
-  - (came back to Add a home, not Settings)
+- `048.png` normal: Settings › Plants and care
+  - Plants and care: opened Plants and care
+- `049.png` normal: Settings › Plants and care › Follow the seasons (switched)
+  - Follow the seasons: switched on, then back
+- `050.png` normal: Settings › Plants and care › Follow the weather (switched)
+  - Follow the weather: switched on, then back
+- `051.png` normal: Settings › Plants and care › Rain that counts as a watering, 6 mm (over the page)
+  - Rain that counts as a watering, 6 mm: opened a dialog
+- `052.png` normal: Settings › Plants and care › A hot day, 33° (over the page)
+  - A hot day, 33°: opened a dialog
+- `053.png` normal: Settings › Plants and care › Dogs (switched)
+  - Dogs: switched on, then back
+- `054.png` normal: Settings › Plants and care › Cats (switched)
+  - Cats: switched on, then back
+- `055.png` normal: Settings › Plants and care › Young kids. Used for pet and kid safety warnings (switched)
+  - Young kids. Used for pet and kid safety warnings: switched on, then back
+- `056.png` normal: Settings › Plants and care › Young kids (switched)
+  - Young kids: switched on, then back
+  - Who sees new plants, The household: did nothing on screen
+- `057.png` normal: Settings › Plants and care › Your name in the journal, Not set (over the page)
+  - Your name in the journal, Not set: opened a dialog
+- `058.png` normal: Settings › Plants and care › Sort plants by, Needs care first (over the page)
+  - Sort plants by, Needs care first: opened a dialog
+- `059.png` normal: Settings › Sources and AI
+  - Sources and AI: opened Sources and AI
+- `060.png` normal: Settings › Sources and AI › Identify. 4 on
+  - Identify. 4 on: opened Identify
+- `061.png` normal: Settings › Sources and AI › Identify. 4 on › On this phone (switched)
+  - On this phone: switched on, then back
+- `062.png` normal: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `063.png` normal: Settings › Sources and AI › Identify. 4 on › Pl@ntNet (switched)
+  - Pl@ntNet: switched on, then back
+- `064.png` normal: Settings › Sources and AI › Identify. 4 on › iNaturalist (switched)
+  - iNaturalist: switched on, then back
+  - Add a source: did nothing on screen
+- `065.png` normal: Settings › Sources and AI › Identify. 4 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `066.png` normal: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set (over the page)
+  - Pl@ntNet key, Not set: opened a dialog
+  - Get a free key: opened another app or Android's own screen
+- `067.png` normal: Settings › Sources and AI › Diagnose. 2 on
+  - Diagnose. 2 on: opened Diagnose
+- `068.png` normal: Settings › Sources and AI › Diagnose. 2 on › Plant checker (switched)
+  - Plant checker: switched on, then back
+- `069.png` normal: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases (switched)
+  - Pl@ntNet diseases: switched on, then back
+- `070.png` normal: Settings › Sources and AI › Diagnose. 2 on › Add a source
+  - Add a source: opened Add a source
+- `071.png` normal: Settings › Sources and AI › Diagnose. 2 on › Change the order (over the page)
+  - Change the order: opened a dialog
+  - Pl@ntNet key, Not set: did nothing on screen
+  - Get a free key: opened another app or Android's own screen
+- `072.png` normal: Settings › Sources and AI › Plant info and care. 3 on
+  - Plant info and care. 3 on: opened Plant info and care
+- `073.png` normal: Settings › Sources and AI › Plant info and care. 3 on › Care library (switched)
+  - Care library: switched on, then back
+- `074.png` normal: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia (switched)
+  - Wikipedia: switched on, then back
+- `075.png` normal: Settings › Sources and AI › Plant info and care. 3 on › GBIF (switched)
+  - GBIF: switched on, then back
+- `076.png` normal: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+  - Add a source: opened Add a source
+- `077.png` normal: Settings › Sources and AI › Plant info and care. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `078.png` normal: Settings › Sources and AI › Safety. 3 on
+  - Safety. 3 on: opened Safety
+- `079.png` normal: Settings › Sources and AI › Safety. 3 on › Care library safety (switched)
+  - Care library safety: switched on, then back
+- `080.png` normal: Settings › Sources and AI › Safety. 3 on › ASPCA plant list (switched)
+  - ASPCA plant list: switched on, then back
+- `081.png` normal: Settings › Sources and AI › Safety. 3 on › Queensland weeds (switched)
+  - Queensland weeds: switched on, then back
+- `082.png` normal: Settings › Sources and AI › Safety. 3 on › Add a source
+  - Add a source: opened Add a source
+- `083.png` normal: Settings › Sources and AI › Safety. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `084.png` normal: Settings › Sources and AI › Weather. 1 on
+  - Weather. 1 on: opened Weather
+- `085.png` normal: Settings › Sources and AI › Weather. 1 on › Open-Meteo (switched)
+  - Open-Meteo: switched on, then back
+- `086.png` normal: Settings › Sources and AI › Weather. 1 on › Add a source
+  - Add a source: opened Add a source
+- `087.png` normal: Settings › Sources and AI › Weather. 1 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `088.png` normal: Settings › Sources and AI › AI write-ups. Off
+  - AI write-ups. Off: opened AI write-ups
+- `089.png` normal: Settings › Sources and AI › AI write-ups. Off › AI write-ups (switched)
+  - AI write-ups: switched on, then back
+- `090.png` normal: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up (over the page)
+  - Which AI, Not set up: opened a dialog
+- `091.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `092.png` normal: Settings › Notifications › Daily reminder. What needs watering and care today (switched)
+  - Daily reminder. What needs watering and care today: switched on, then back
+- `093.png` normal: Settings › Notifications › Daily reminder (switched)
+  - Daily reminder: switched on, then back
+- `094.png` normal: Settings › Notifications › Time, 7 am (a list of 9)
+  - Time, 7 am: opened a list of 9 choices
+- `095.png` normal: Settings › Notifications › Away mode, Off
+  - Away mode, Off: opened Away mode
+- `096.png` normal: Settings › Notifications › Away mode, Off › Away until…, Pick a date (over the page)
+  - Away until…, Pick a date: opened a dialog
+  - Share a note for your plant sitter: opened another app or Android's own screen
+  - (came back to Settings, not Notifications)
+- `097.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For the daily care reminder.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.: opened another app or Android's own screen
+  - App permissions: did nothing on screen
+- `098.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today's care widget: opened another app or Android's own screen
+- `099.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `100.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `101.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `102.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `103.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `104.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `105.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `106.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `107.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `108.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `109.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `110.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `111.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `112.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `113.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `114.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `115.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `116.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `117.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `118.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `119.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `120.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `121.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `122.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `123.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `124.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+  - Language and region: did nothing on screen
+- `125.png` normal: Settings › Format
+  - Format: opened Format
+- `126.png` normal: Settings › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `127.png` normal: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `128.png` normal: Settings › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `129.png` normal: Settings › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `130.png` normal: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `131.png` normal: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `132.png` normal: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `133.png` normal: Settings › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `134.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `135.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `136.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `137.png` normal: Settings › Privacy and security › Identify. 3 online
+  - Identify. 3 online: opened Identify
+- `138.png` normal: Settings › Privacy and security › Diagnose. 1 online
+  - Diagnose. 1 online: opened Diagnose
+- `139.png` normal: Settings › Privacy and security › Plant info and care. 2 online
+  - Plant info and care. 2 online: opened Plant info and care
+- `140.png` normal: Settings › Privacy and security › Safety. 1 online
+  - Safety. 1 online: opened Safety
+- `141.png` normal: Settings › Privacy and security › Weather. 1 online
+  - Weather. 1 online: opened Weather
+- `142.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched (no change shown), then back
+- `143.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `144.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `145.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `146.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched (no change shown), then back
+  - Help: opened another app or Android's own screen
+- `147.png` normal: Settings › About
+  - About: opened About
+- `148.png` normal: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `149.png` normal: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
