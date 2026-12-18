@@ -1,17 +1,16 @@
-# screens-rust-small-phone: cancelled
+# screens-rust-small-phone: success
 
-- commit: d9a0cefd5259a0b5231ebb41e351ef5671007bf5
+- commit: 02555cff381e2c1b164f6affb1ed3d51858329f6
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50247175778
-- time: 2026-12-18T07:46:19Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50250735419
+- time: 2026-12-18T10:02:45Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: `plenty-plants` (lib) generated 1 warning
-    Finished `release` profile [optimized] target(s) in 2m 15s
+    Finished `release` profile [optimized] target(s) in 2m 42s
      Copying libraries to /home/runner/work/plenty-plants/plenty-plants/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -26,37 +25,37 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:parseDebugLocalResources
-> Task :shell:parseDebugLocalResources
-> Task :app:javaPreCompileDebug
 > Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
+> Task :shell:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
 > Task :app:mergeDebugAssets
+> Task :app:generateDebugRFile
+> Task :shell:generateDebugRFile
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
+> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
+> Task :app:mergeDebugJavaResource
 > Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
@@ -117,7 +116,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797578670702.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797580691126.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/android/build/reports/problems/problems-report.html
 
@@ -127,7 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 55s
+BUILD SUCCESSFUL in 1m 5s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+147 screenshots, 0 problems: out/report.md
 ```
