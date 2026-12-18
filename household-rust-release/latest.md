@@ -1,15 +1,25 @@
 # household-rust-release: success
 
-- commit: 02555cff381e2c1b164f6affb1ed3d51858329f6
+- commit: de63239849801ddb7734daeb1395347e0e9fed2d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50255183505
-- time: 2026-12-18T09:10:21Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50394656450
+- time: 2026-12-18T22:16:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -59,8 +69,8 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -76,13 +86,13 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584009795.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631369738.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -92,7 +102,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 26s
+BUILD SUCCESSFUL in 3m 3s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
@@ -111,23 +121,13 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Homes and spots: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xrrLay8piQZx-OGOyoX0GjvAzirRzEt0da56J-O2U2etUK3ssQ", "dev_Ax3sSsHz.", "removed", null], ["s1:tVqOeb-BOb1496kP_-ouq0sK8ztyTjK866xgwi1XkFv4IkV4tjg", "dev_-R1dST3h.", "on", null], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_Z_vHROGO.", "on", null]], "records": {"planthomes": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}, "plants": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:xrrLay8piQZx-OGOyoX0GjvAzirRzEt0da56J-O2U2etUK3ssQ", "dev_Ax3sSsHz.", "removed", null], ["s1:tVqOeb-BOb1496kP_-ouq0sK8ztyTjK866xgwi1XkFv4IkV4tjg", "dev_-R1dST3h.", "on", null], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_Z_vHROGO.", "removed", "dev_B7qXn09x1oMo"], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_B7qXn09x.", "on", null]], "records": {"planthomes": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}, "plants": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}}}
-- left and joined again: {"devices": [["s1:xrrLay8piQZx-OGOyoX0GjvAzirRzEt0da56J-O2U2etUK3ssQ", "dev_Ax3sSsHz.", "removed", null], ["s1:tVqOeb-BOb1496kP_-ouq0sK8ztyTjK866xgwi1XkFv4IkV4tjg", "dev_-R1dST3h.", "on", null], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_Z_vHROGO.", "removed", "dev_B7qXn09x1oMo"], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_B7qXn09x.", "on", null], ["s1:VsQby6hj_yzYMQSytMJfdQZAF0CL_RcLjEsf_N2PKekchLrlTjlQc-rr_57gM36hxRflzY3N", "dev_P6zdt-aC.", "on", null]], "records": {"planthomes": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}, "plants": {"dev_-R1dST3h.": 1, "dev_Ax3sSsHz.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
 3 problems
 ```
