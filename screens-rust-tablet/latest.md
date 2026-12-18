@@ -1,133 +1,133 @@
 # screens-rust-tablet: success
 
-- commit: 02555cff381e2c1b164f6affb1ed3d51858329f6
+- commit: de63239849801ddb7734daeb1395347e0e9fed2d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50250735419
-- time: 2026-12-18T09:42:09Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50375306767
+- time: 2026-12-18T21:24:45Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 2m 42s
-     Copying libraries to /home/runner/work/plenty-plants/plenty-plants/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-plants/plenty-plants/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/main/AndroidManifest.xml:26:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :app:mergeDebugNativeLibs
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_plants.so, librten.so. Run with --info option to learn more.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797580691126.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 5s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-155 screenshots, 0 problems: out/report.md
+walk: tablet: Settings › Sources and AI › Identify. 4 on
+walk: tablet: Settings › Sources and AI › Identify. 4 on › On this phone
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Pl@ntNet
+walk: tablet: Settings › Sources and AI › Identify. 4 on › iNaturalist
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Add a source
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Change the order
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set
+walk: tablet: Settings › Sources and AI › Identify. 4 on › Get a free key
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Plant checker
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Add a source
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Change the order
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet key, Not set
+walk: tablet: Settings › Sources and AI › Diagnose. 2 on › Get a free key
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on › Care library
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on › GBIF
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+walk: tablet: Settings › Sources and AI › Plant info and care. 3 on › Change the order
+walk: tablet: Settings › Sources and AI › Safety. 3 on
+walk: tablet: Settings › Sources and AI › Safety. 3 on › Care library safety
+walk: tablet: Settings › Sources and AI › Safety. 3 on › ASPCA plant list
+walk: tablet: Settings › Sources and AI › Safety. 3 on › Queensland weeds
+walk: tablet: Settings › Sources and AI › Safety. 3 on › Add a source
+walk: tablet: Settings › Sources and AI › Safety. 3 on › Change the order
+walk: tablet: Settings › Sources and AI › Weather. 1 on
+walk: tablet: Settings › Sources and AI › Weather. 1 on › Open-Meteo
+walk: tablet: Settings › Sources and AI › Weather. 1 on › Add a source
+walk: tablet: Settings › Sources and AI › Weather. 1 on › Change the order
+walk: tablet: Settings › Sources and AI › AI write-ups. Off
+walk: tablet: Settings › Sources and AI › AI write-ups. Off › AI write-ups
+walk: tablet: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up
+walk: tablet: Settings › Notifications
+walk: tablet: Settings › Notifications › Daily reminder. What needs watering and care today
+walk: tablet: Settings › Notifications › Daily reminder
+walk: tablet: Settings › Notifications › Time, 7 am
+walk: tablet: Settings › Notifications › Away mode, Off
+walk: tablet: Settings › Notifications › Away mode, Off › Away until…, Pick a date
+walk: tablet: Settings › Notifications › Away mode, Off › Share a note for your plant sitter
+walk: tablet: Settings › Permissions
+walk: tablet: Settings › Permissions › Notifications, Allowed. For the daily care reminder.
+walk: tablet: Settings › Permissions › Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.
+walk: tablet: Settings › Permissions › App permissions
+walk: tablet: Settings › Make it yours
+walk: tablet: Settings › Make it yours › Add the Today's care widget
+walk: tablet: Settings › Make it yours › Add the Quick Settings tile
+walk: tablet: Settings › Make it yours › Add the Quick Settings tile › Add the Today's care widget
+walk: tablet: Settings › Make it yours › Widget style, Match the app
+walk: tablet: Settings › Make it yours › Theme, Follow phone
+walk: tablet: Settings › Make it yours › App colour
+walk: tablet: Settings › Make it yours › Accent
+walk: tablet: Settings › Make it yours › Same colours in every Plenty app
+walk: tablet: Settings › Make it yours › Home Assistant colour
+walk: tablet: Settings › Make it yours › Style, Plenty
+walk: tablet: Settings › Make it yours › Corners, Round
+walk: tablet: Settings › Make it yours › Spacing, Normal
+walk: tablet: Settings › Make it yours › Names under the tabs, Always
+walk: tablet: Settings › Accessibility
+walk: tablet: Settings › Accessibility › Text size, Normal
+walk: tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: tablet: Settings › Accessibility › Bold text
+walk: tablet: Settings › Accessibility › High contrast
+walk: tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: tablet: Settings › Accessibility › Easier reading spacing
+walk: tablet: Settings › Accessibility › Show ticks on switches
+walk: tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: tablet: Settings › Accessibility › Bigger buttons
+walk: tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: tablet: Settings › Accessibility › No swiping
+walk: tablet: Settings › Accessibility › Less motion
+walk: tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: tablet: Settings › Accessibility › Messages stay longer
+walk: tablet: Settings › Accessibility › Phone's accessibility settings
+walk: tablet: Settings › Language and region
+walk: tablet: Settings › Language and region › Language, English
+walk: tablet: Settings › Language and region › Region, As the phone: Australia
+walk: tablet: Settings › Language and region › Format
+walk: tablet: Settings › Language and region › Format › Units, Region default: Metric
+walk: tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
+walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: tablet: Settings › Format
+walk: tablet: Settings › Privacy and security
+walk: tablet: Settings › Privacy and security › App lock, Off
+walk: tablet: Settings › Privacy and security › Hide from screenshots
+walk: tablet: Settings › Privacy and security › Identify. 3 online
+walk: tablet: Settings › Privacy and security › Diagnose. 1 online
+walk: tablet: Settings › Privacy and security › Plant info and care. 2 online
+walk: tablet: Settings › Privacy and security › Safety. 1 online
+walk: tablet: Settings › Privacy and security › Weather. 1 online
+walk: tablet: Settings › Privacy and security › Offline mode
+walk: tablet: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: tablet: Settings › Privacy and security › What this app sent. Nothing this month
+walk: tablet: Settings › Privacy and security › Share privately
+walk: tablet: Settings › Privacy and security › Plain file names
+walk: tablet: Settings › Help
+walk: tablet: Settings › Help › How does Plants know when to water?
+walk: tablet: Settings › Help › How does Identify a plant work?
+walk: tablet: Settings › Help › Is my plant safe for pets and kids?
+walk: tablet: Settings › Help › Is it really free? What's the catch?
+walk: tablet: Settings › Help › Do I need a server or an account?
+walk: tablet: Settings › Help › How do I keep my things safe?
+walk: tablet: Settings › Help › How do I get updates?
+walk: tablet: Settings › Help › More help on the web
+walk: tablet: Settings › About
+walk: tablet: Settings › About › App version, 0.22.0
+walk: tablet: Settings › About › Core version, 0.33.0
+walk: tablet: Settings › About › Made by, Plenty Software
+walk: tablet: Settings › About › What's new
+walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: tablet: Settings › About › Privacy
+walk: tablet: Settings › Plenty Software
+161 screenshots, 0 problems: out/report.md
 ```
