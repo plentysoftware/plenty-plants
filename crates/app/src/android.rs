@@ -249,6 +249,13 @@ fn write_shared(p: &ShellPhone, name: &str, bytes: &[u8]) -> Result<PathBuf, Str
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
@@ -281,7 +288,8 @@ impl crate::AppPhone for Android<'static> {
     }
     fn share_files(&self, files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         let mut paths = Vec::new();
-        for (name, mime, bytes) in files {
+        // Share privately and plain names (Privacy and security)
+        for (name, mime, bytes) in &crate::going_out(files) {
             paths.push((write_shared(self.0, name, bytes)?, mime.clone()));
         }
         plenty_shell::files::share_files(self.0, &paths, "Plenty Plants")
@@ -303,13 +311,16 @@ impl crate::AppPhone for Android<'static> {
     }
     fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Picked>) + Send>) {
         let p = self.0;
-        let _ = plenty_shell::files::pick(
-            p,
-            &plenty_shell::files::Pick::Open(mime.into()),
-            move |got| {
-                then(got.and_then(|address| read_picked(p, &address)));
-            },
-        );
+        // a photo only through Android's photo picker, never the file picker, whose Recents shows people's own file
+        // names (Plenty Core 0.32.0)
+        let pick = if mime.starts_with("image/") {
+            plenty_shell::files::Pick::Image
+        } else {
+            plenty_shell::files::Pick::Open(mime.into())
+        };
+        let _ = plenty_shell::files::pick(p, &pick, move |got| {
+            then(got.and_then(|address| read_picked(p, &address)));
+        });
     }
     fn take_photo(&self, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Photo, move |got| {
@@ -378,20 +389,16 @@ impl crate::AppPhone for Android<'static> {
     }
     fn take_photos(&self, then: Box<dyn FnOnce(Vec<Vec<u8>>) + Send>) {
         let p = self.0;
-        let _ = plenty_shell::files::pick(
-            p,
-            &plenty_shell::files::Pick::OpenMany("image/*".into()),
-            move |got| {
-                let list = plenty_shell::files::many(got.as_deref());
-                then(
-                    list.iter()
-                        .filter_map(|a| read_picked(p, a))
-                        .map(|x| x.bytes)
-                        .take(5)
-                        .collect(),
-                );
-            },
-        );
+        // through Android's photo picker, never the file picker, whose Recents shows people's own file names (Plenty
+        // Core 0.32.0): the picker gives one photo at a time
+        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
+            then(
+                got.iter()
+                    .filter_map(|a| read_picked(p, a))
+                    .map(|x| x.bytes)
+                    .collect(),
+            );
+        });
     }
     fn new_opening(&self) -> Option<Option<String>> {
         plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
@@ -593,6 +600,8 @@ fn morning(p: &ShellPhone) {
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let phone = Hook(p);
     let k = kept::kept(&phone);
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    let _ = crate::apply_privacy(&kept::lock(&k).state.shared, phone.data_dir().as_deref());
     if job == WIDGETS {
         let _ = plenty_shell::widget::refresh_all(p);
         return true;
