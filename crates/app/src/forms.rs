@@ -413,27 +413,27 @@ pub(crate) const CLIMATES: [(&str, &str, &str); 5] = [
     (
         "tropical",
         "Tropical",
-        "Wet and dry seasons (Townsville, Cairns, Darwin): the dry season is the cool one.",
+        "Wet and dry seasons (Townsville, Cairns, Darwin, Singapore): the dry season is the cool one.",
     ),
     (
         "subtropical",
         "Subtropical",
-        "Hot humid summers, mild winters (Brisbane, the Gold Coast).",
+        "Hot humid summers, mild winters (Brisbane, the Gold Coast, Auckland, Florida).",
     ),
     (
         "temperate",
         "Temperate",
-        "Warm summers, cool winters (Sydney, Melbourne, Adelaide, Perth).",
+        "Warm summers, cool winters (Sydney, Melbourne, Adelaide, Perth, most of Europe).",
     ),
     (
         "arid",
         "Arid",
-        "Hot and dry, cold nights (Alice Springs, the inland).",
+        "Hot and dry, cold nights (Alice Springs, the inland, deserts anywhere).",
     ),
     (
         "cool",
         "Cool",
-        "Cold winters and frosts (Tasmania, the Tablelands, Canberra).",
+        "Cold winters and frosts (Tasmania, the Tablelands, Canberra, the UK).",
     ),
 ];
 
@@ -950,10 +950,9 @@ fn save(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 Ok(id) => {
                     st.form = None;
                     st.places.pop();
-                    // the reminder matters once there's a plant: notifications are asked for then
-                    if !phone.notifications_allowed() && st.t().plants.len() == 1 {
-                        phone.ask("notifications");
-                    }
+                    // the reminder matters once there's a plant: notifications are asked for then, over the plant's
+                    // own page (it came before the page: the phone click-through, 18 Dec 2026)
+                    let ask = !phone.notifications_allowed() && st.t().plants.len() == 1;
                     let toxic = st.t().plant(&id).is_some_and(|p| p.is_toxic());
                     let house = st
                         .t()
@@ -961,6 +960,9 @@ fn save(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                         .and_then(|v| v.as_array().map(|a| !a.is_empty()))
                         .unwrap_or(false);
                     to_plant_after_add(win, st, phone, &id);
+                    if ask {
+                        phone.ask("notifications");
+                    }
                     if toxic && house {
                         say(win, Some("Heads up: this plant is toxic. Keep it out of reach of pets and kids.".into()));
                     } else {

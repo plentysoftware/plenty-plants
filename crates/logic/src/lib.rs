@@ -56,7 +56,7 @@ pub const APP: &str = "plants";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.plants";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 
 /// A word: Plants' own names, else Plenty Core's (`words/core.json`).
 pub fn w(key: &str) -> String {

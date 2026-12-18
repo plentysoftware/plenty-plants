@@ -59,6 +59,25 @@ pub fn app() -> App {
             make::note("Touch and hold the Plants icon for Identify, Diagnose and Today's care."),
         ],
         bottom_bar: true,
+        // Plants' export takes a password; it doesn't carry the Plenty Connect details
+        export: plenty_ui::settings::Export {
+            password: true,
+            connect: false,
+        },
+    }
+}
+
+/// The privacy round's pieces Plants turns on (Plenty Core's docs/PRIVACY-ROUND.md): Share privately and plain file
+/// names for plant photos shared, and, as Plants goes online (the identifier, the weather, care sources), offline
+/// mode, a proxy or Tor, and What this app sent.
+pub fn pieces() -> plenty_ui::privacy::Pieces {
+    plenty_ui::privacy::Pieces {
+        share_privately: true,
+        plain_names: true,
+        offline: true,
+        proxy: true,
+        sent: true,
+        ..Default::default()
     }
 }
 
