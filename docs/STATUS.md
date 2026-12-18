@@ -25,8 +25,8 @@ Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten 
 
 ## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
 
-- **0.22.0 ready:** (runs below).
-- **Paused 18 Dec (the laptop's drive warm), where it is:** all code pushed (02555cf). Build 50250738902 green (the one before stopped on a clippy doc-comment, fixed). Waiting on Screens 50250735419 (queued) and Household 50255183505 (dispatched on rust). Next: read their results, put the run ids here, add the Inbox-log row, remove the worktree. Plenty Core at `main` 43bf3ad (0.32.0 content), VERSION_CODE 8. Not released and not on `main`: the main session releases.
+- **0.22.0 ready (19 Dec):** de63239 on `rust`, Plenty Core v0.33.0 (b75dbcd), VERSION_CODE 8: Build 50375306820, Screens 50375306767 (all six; dark and small-phone re-run after GitHub couldn't be reached), Household 50394656450 (debug and release), all green. Not released: pushing to `main` was refused by this session's permissions, so the release waits for the main session.
+- **Plenty Core v0.33.0 (19 Dec, de63239):** the submodule at v0.33.0 (b75dbcd). Join Plenty Connect through Core's one flow (`join_glue!`, `ShellJoin`, `open_join` from first open and `Tapped::Join`; Plants' own Use Plenty Connect? screen, paste dialog and join scanning deleted, Transfer's scan kept; a link from outside read with `JoinLink::read`); Help (`HelpScreen`) and Send feedback (`FeedbackScreen`); two columns on a tablet or sideways (a plant beside the tabs); the privacy round through `plenty_shell::privacy_round`; Your photos up to five at once (`Pick::Images`); Add the Quick Settings tile asks Android for the Identify tile; `ChoiceDialog`; debug builds signed with the family's debug key in the repo. Back from 0.20.4: Share this home, the light meter's 20-second measure with its warning, GBIF's family, Read on … on Identify's matches.
 - **Plenty Core 0.32.0's list:** `Tapped::Move` and `Tapped::Open`; `sync_restoring`: Plants keeps its own round, which already ran the restore first; `tools/slint.sh`; `GPL-3.0-only`; photos only through `files::Pick::Image` (every image pick, and Your photos, which now takes one photo at a time: the photo picker gives one); `settings::App.export`. The privacy round: Share privately and plain names on every file shared (`going_out`), offline mode, a proxy, What this app sent, Is this app genuine?
 - **Phone click-through fixed:** the first plant's notification question comes over the plant's own page (it came before it); Add a home's climates give examples outside Australia. Left as designed (handover and the Standard): Today asks for a home first (Plants' homes and spots are its shape), Add by name's care-library list, the care schedule a new plant starts with (from the care library; Change it on the plant), the toxicity warning first on a toxic plant (Declan's safety rule); Join waits for Core 0.33.0.
 - **Alignment findings (part 2 §2) fixed:** the walk that stopped at Add a home (Core 0.31.x's walk) and a whole walk's time; 0.20.4's Kotlin `app/` and root Gradle files left `rust`: Household, Tour and Screens (release build) build the Rust app through `android/`'s `:app:checkDebug` / `:app:checkRelease` (`tools/build-rust.sh`).
@@ -42,12 +42,13 @@ Against 0.20.4 (Kotlin, `main` before the rewrite), the design handover and REWR
 - [x] Your data (zip, spreadsheets, backups, Transfer, What's stored, the bin, the takeover); Sources and AI; the weather; shortcuts; App lock
 - [x] Wikipedia's summary under About this plant (0.20.4's; back in 0.22.0, fetched once per open while Wikipedia is on)
 - [x] Your own web pages as "Read on …" on a plant's page (0.20.4's chips; back in 0.22.0)
-- [ ] GBIF's family filling an empty family: the fetch is there (`outside::gbif`), not yet called; round 2
-- [ ] Identify's results with "Read on …": round 2 (the plant's page has them)
-- [ ] Share a home (Plenty Connect for the home and its plants, a phone nearby, as words): round 2; a plant shares alone
-- [ ] Share with some people: the household or only you (STATUS decision of 16 Dec, single people for part 3)
-- [ ] The light meter's 20-second Measure with a countdown, the middle 60% and "doesn't suit here": round 2; it averages the last minute
-- [ ] The Quick Settings tile's add request: Plenty Core has none yet (a Core item)
+- [x] GBIF's family filling an empty family, on your own plant (0.20.4's)
+- [x] Identify's matches with "Read on …" for your own web pages
+- [x] Share this home: the household (the home and your plants in it), a phone nearby, as words (0.20.4's)
+- [ ] Share with some people: needs Declan (decided 16 Dec: the household or only you; single people waited for part 3)
+- [x] The light meter's 20-second measure (the middle 60% averaged) and the spot's plants that the light doesn't suit (0.20.4's)
+- [x] The Quick Settings tile's add request (Core 0.33.0); up to five photos at once (Core 0.33.0)
+- [x] Join Plenty Connect, Help and Send feedback (Core 0.33.0); a plant beside the tabs on a tablet or sideways
 
 ## Decisions made for Declan
 
