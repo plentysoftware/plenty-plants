@@ -380,7 +380,6 @@ pub(crate) fn open_plant_here(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPh
     win.set_screen(12);
 }
 
-/// Fills a plant's screen.
 thread_local! {
     /// Wikipedia's summaries by scientific name, this open of the app (None: asked, or nothing there).
     static WIKI: RefCell<std::collections::HashMap<String, Option<String>>> = RefCell::new(std::collections::HashMap::new());
@@ -429,6 +428,7 @@ fn wiki_summary(
     None
 }
 
+/// Fills a plant's screen.
 pub(crate) fn show_plant(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(p) = st.t().plant(&st.plant).cloned() else {
         return;
