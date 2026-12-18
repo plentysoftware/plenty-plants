@@ -1056,12 +1056,21 @@ fn build(st: &mut Ui, phone: &dyn AppPhone, key: &str, state: &PageState) -> Vie
                 );
                 v.section(
                     None,
-                    vec![line_row(
-                        "Edit this home",
-                        "Name, town, climate",
-                        None,
-                        &format!("home_edit:{id}"),
-                    )],
+                    vec![
+                        line_row(
+                            "Edit this home",
+                            "Name, town, climate",
+                            None,
+                            &format!("home_edit:{id}"),
+                        ),
+                        // 0.20.4's Share with someone on a home: the household, a phone nearby, or as words
+                        line_row(
+                            "Share this home",
+                            "With its plants",
+                            None,
+                            &format!("home_share:{id}"),
+                        ),
+                    ],
                 );
                 let spots: Vec<(Row, String)> = h
                     .spots
@@ -1183,16 +1192,24 @@ fn act_on(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
     }
     if let Some(i) = what.strip_prefix("candidate:") {
         let key = format!("candidate:{i}");
-        menu(
-            win,
-            st,
-            &key,
-            vec![
-                ("Add to my plants".into(), "add".into(), false),
-                ("Add to wishlist".into(), "wish".into(), false),
-                ("Ask the iNaturalist community".into(), "inat".into(), false),
-            ],
-        );
+        let mut items: Vec<(String, String, bool)> = vec![
+            ("Add to my plants".into(), "add".into(), false),
+            ("Add to wishlist".into(), "wish".into(), false),
+            ("Ask the iNaturalist community".into(), "inat".into(), false),
+        ];
+        // your own web pages about a plant (Sources and AI › About a plant): "Read on …" (0.20.4's chips)
+        let links: Vec<(String, String)> = {
+            let t = st.t();
+            plants_logic::sources::active(&t, phone, "info")
+                .into_iter()
+                .filter(|x| x.kind == plants_logic::sources::KIND_LINK && !x.url.is_empty())
+                .map(|x| (format!("Read on {}", x.name), x.id))
+                .collect()
+        };
+        for (label, id) in links {
+            items.push((label, format!("link:{id}"), false));
+        }
+        menu(win, st, &key, items);
         return;
     }
     if let Some(e) = what.strip_prefix("sensor:") {
@@ -1220,6 +1237,27 @@ fn act_on(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
     }
     if let Some(id) = what.strip_prefix("home_edit:") {
         forms::open_home(win, st, phone, Some(id));
+        return;
+    }
+    if let Some(id) = what.strip_prefix("home_share:") {
+        let mine = st.t().home(id).is_some_and(|h| h.remote.is_mine());
+        let mut items: Vec<(String, String, bool)> = Vec::new();
+        if crate::Ui::joined(phone) && mine {
+            items.push((
+                "Everyone in the household can edit".into(),
+                "household".into(),
+                false,
+            ));
+            items.push((
+                "The household can view".into(),
+                "household:view".into(),
+                false,
+            ));
+            items.push(("Only you".into(), "private".into(), false));
+        }
+        items.push(("Send to a phone nearby".into(), "nearby".into(), false));
+        items.push(("Send as words".into(), "words".into(), false));
+        menu(win, st, &format!("home_share:{id}"), items);
         return;
     }
     if let Some(rest) = what.strip_prefix("spot:") {
@@ -1846,6 +1884,80 @@ pub(crate) fn open_light(
     win.set_screen(16);
 }
 
+/// Shares a home with its plants (0.20.4's): with the household (the home and each of your plants in it), to a phone
+/// nearby (every plant, with the home), or as words.
+fn share_home(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, how: &str) {
+    let (home, plants): (Option<plants::model::Home>, Vec<plants::model::Plant>) = {
+        let t = st.t();
+        (
+            t.home(id).cloned(),
+            t.plants
+                .iter()
+                .filter(|p| p.home_id == id)
+                .cloned()
+                .collect(),
+        )
+    };
+    let Some(home) = home else { return };
+    match how {
+        "nearby" => match plants_logic::data::send_once(&st.t(), &plants) {
+            Ok((text, all)) => {
+                crate::send_once(win, phone, "Send to a phone nearby", &text);
+                if !all {
+                    say(
+                        win,
+                        Some("Some photos were left out: only 30 MB of photos go at once.".into()),
+                    );
+                }
+            }
+            Err(e) => say(win, Some(e)),
+        },
+        "words" => {
+            let mut text = home.name.clone();
+            if !home.place.is_empty() {
+                text.push_str(&format!(" ({})", home.place));
+            }
+            for p in &plants {
+                text.push_str(&format!("\n• {}", p.name));
+                if !p.scientific.is_empty() {
+                    text.push_str(&format!(" ({})", p.scientific));
+                }
+            }
+            text.push_str("\n\nFrom Plenty Plants");
+            phone.share_text(&home.name, &text);
+        }
+        share => {
+            {
+                let mut k = st.t();
+                let mut h = home;
+                h.remote.share = share.to_string();
+                let _ = act::save_home(&mut k, phone, h);
+                for mut p in plants.into_iter().filter(|p| p.remote.is_mine()) {
+                    p.remote.share = share.to_string();
+                    let sid_end = format!(".{}", p.id);
+                    k.state.own.sent.retain(|key, _| !key.ends_with(&sid_end));
+                    let _ = act::save_plant(&mut k, phone, p);
+                }
+            }
+            say(win, Some(plenty_ui::share::label(Some(share), |_| None)));
+        }
+    }
+}
+
+/// How long the light meter measures before it saves (0.20.4's Measure).
+const MEASURE_MS: i64 = 20_000;
+
+/// The average of the middle 60% of readings (the lowest and highest fifth left out).
+fn middle_average(mut v: Vec<f32>) -> f32 {
+    if v.is_empty() {
+        return 0.0;
+    }
+    v.sort_by(f32::total_cmp);
+    let cut = v.len() / 5;
+    let mid = v.get(cut..v.len() - cut).unwrap_or(&v);
+    mid.iter().sum::<f32>() / mid.len().max(1) as f32
+}
+
 fn show_light(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let u = views::units(&st.t(), phone);
     let now = phone.now();
@@ -2221,16 +2333,51 @@ pub(crate) fn wire(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     });
     on!(win, st, phone, on_lm_save_tapped, || {
         let mut s = take!(st);
-        let n = s.light.readings.len().max(1) as f32;
-        let avg = s.light.readings.iter().map(|r| r.1).sum::<f32>() / n;
-        if s.light.readings.is_empty() {
-            say(&win, Some("Measuring: hold it there a moment".into()));
+        // 0.20.4's measure: 20 seconds held still, the middle 60% of the readings averaged (a hand or a shadow
+        // passing doesn't count)
+        let now = phone.now();
+        let first = s.light.readings.first().map(|r| r.0);
+        let held = first.map_or(0, |f| now - f);
+        if s.light.readings.is_empty() || held < MEASURE_MS {
+            let left = (MEASURE_MS - held).max(0) / 1000 + 1;
+            say(
+                &win,
+                Some(format!("Measuring: hold it there for {left} more seconds")),
+            );
             return;
         }
+        let avg = middle_average(
+            s.light
+                .readings
+                .iter()
+                .filter(|r| now - r.0 <= MEASURE_MS)
+                .map(|r| r.1)
+                .collect(),
+        );
         match s.light.target.clone() {
             Some((h, sp)) if !sp.is_empty() => {
                 let _ = act::save_light(&mut s.t(), phone.as_ref(), &h, &sp, avg.round() as i32);
-                say(&win, Some("Saved to the spot".into()));
+                // the plants in that spot whose light doesn't suit it (0.20.4 warned)
+                let here = Light::of_lux(avg.max(0.0) as u32);
+                let unhappy: Vec<String> = s
+                    .t()
+                    .plants
+                    .iter()
+                    .filter(|p| p.is_growing() && p.home_id == h && p.spot_id == sp)
+                    .filter(|p| Light::of(&p.light_need).is_some_and(|need| need != here))
+                    .map(|p| p.name.clone())
+                    .collect();
+                say(
+                    &win,
+                    Some(if unhappy.is_empty() {
+                        "Saved to the spot".into()
+                    } else {
+                        format!(
+                            "Saved to the spot. The light here doesn't suit {}",
+                            unhappy.join(", ")
+                        )
+                    }),
+                );
             }
             _ => {
                 LUX.with(|l| *l.borrow_mut() = avg.round() as i32);
@@ -2321,11 +2468,25 @@ pub(crate) fn menu_picked(
     if order_moved(win, st, phone, what, v) {
         return true;
     }
+    if let Some(id) = what.strip_prefix("home_share:") {
+        share_home(win, st, phone, id, v);
+        return true;
+    }
     if let Some(i) = what.strip_prefix("candidate:") {
         let i: usize = i.parse().unwrap_or(0);
         let Some(c) = st.found.as_ref().and_then(|f| f.candidates.get(i)).cloned() else {
             return true;
         };
+        if let Some(id) = v.strip_prefix("link:") {
+            if let Some(src) = plants_logic::sources::get(phone, id) {
+                let url = src
+                    .url
+                    .replace("{name}", &plants::labels::uri_encode(&c.common))
+                    .replace("{scientific}", &plants::labels::uri_encode(&c.scientific));
+                phone.open_link(&url);
+            }
+            return true;
+        }
         match v {
             "inat" => phone.open_link(&plants_logic::identify::inaturalist(&c.scientific)),
             _ => {

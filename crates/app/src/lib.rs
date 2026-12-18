@@ -39,6 +39,8 @@ pub use ui::*;
 plenty_ui::slint_glue!(PlantsWindow, app_icon);
 plenty_ui::colour_glue!(PlantsWindow, 6);
 plenty_ui::lock_glue!(PlantsWindow);
+// Join Plenty Connect, the one join flow (Plenty Core 0.33.0): `join_open`, `join_back`, `join_close`
+plenty_ui::join_glue!(PlantsWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -125,6 +127,24 @@ pub trait AppPhone: Phone {
     /// Is this app genuine? From how it's signed (None: the phone didn't say).
     fn genuine(&self) -> Option<bool> {
         None
+    }
+    /// Join Plenty Connect's phone side (Plenty Core 0.33.0's `ShellJoin`): `join` is the app's own join, given a
+    /// link and whether to join straight away; `syncs` what the app syncs. None off a phone.
+    fn join_host(
+        &self,
+        _syncs: Vec<String>,
+        _join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        None
+    }
+    /// Send feedback's details: the app's version, Android's and the phone's model, as the form shows them.
+    fn feedback_details(&self) -> String {
+        String::new()
+    }
+    /// Asks Android to add the Identify tile: Some(true) added or there, Some(false) not, None can't ask (Android 12
+    /// and older: say how).
+    fn request_tile(&self, then: Box<dyn FnOnce(Option<bool>) + Send>) {
+        then(None)
     }
     /// One of Android's own settings pages (`notifications`, `app`, `accessibility`).
     fn open_system(&self, _page: &str) {}
@@ -446,25 +466,10 @@ impl Ui {
         }
     }
 
-    /// The privacy round's pieces Plants turns on, Is this app genuine? and What this app sent.
-    fn privacy(&self, phone: &dyn AppPhone) -> plenty_ui::privacy::Privacy {
-        let sent = phone
-            .data_dir()
-            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
-            .unwrap_or_default()
-            .into_iter()
-            .map(|x| plenty_ui::privacy::SentLine {
-                host: x.host,
-                times: x.times,
-                last: x.last,
-            })
-            .collect();
-        plenty_ui::privacy::Privacy {
-            pieces: plants_logic::pages::pieces(),
-            genuine: self.genuine,
-            sent,
-            now: (now_ms(), 0),
-        }
+    /// The privacy round's pieces Plants turns on, Is this app genuine? and What this app sent (Plenty Core 0.33.0's
+    /// `privacy_round`).
+    fn privacy(&self, _phone: &dyn AppPhone) -> plenty_ui::privacy::Privacy {
+        privacy_now(self.genuine, now_ms(), 0)
     }
 
     /// A photo as a small picture for a list (kept while the app's open).
@@ -491,64 +496,136 @@ impl Ui {
     }
 }
 
-/// What this app sent's list, in the app's own folder (never synced or sent).
-pub(crate) const SENT_FILE: &str = "privacy-sent.json";
+#[cfg(target_os = "android")]
+fn privacy_now(genuine: Option<bool>, now: i64, offset: i64) -> plenty_ui::privacy::Privacy {
+    plenty_shell::privacy_round::privacy(plants_logic::pages::pieces(), genuine, now, offset)
+}
 
-/// Share privately and plain file names, as the switches say (read where photos are shared).
-pub(crate) static SHARE_PRIVATELY: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(true);
-pub(crate) static PLAIN_NAMES: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(true);
+#[cfg(not(target_os = "android"))]
+fn privacy_now(genuine: Option<bool>, now: i64, offset: i64) -> plenty_ui::privacy::Privacy {
+    plenty_ui::privacy::Privacy {
+        pieces: plants_logic::pages::pieces(),
+        genuine,
+        sent: Vec::new(),
+        now: (now, offset),
+    }
+}
 
-/// The privacy round's switches for the whole app: offline mode and the proxy (the identifier online, the weather,
-/// the care sources), What this app sent's recorder, Share privately and plain names. At the start, when they change,
-/// and before a job run without the app open. A proxy that can't be used is refused and its problem given back.
+/// The privacy round's switches for the whole app (Plenty Core 0.33.0's `privacy_round`): offline mode and the proxy
+/// (the identifier online, the weather, the care sources), What this app sent, Share privately and plain names
+/// (Plenty Core's `share_files` applies them). At the start, when they change, and before a job run without the app
+/// open. A proxy that can't be used is refused and its problem given back.
+#[cfg(target_os = "android")]
 pub(crate) fn apply_privacy(
     shared: &plenty_ui::shared::Shared,
     dir: Option<&std::path::Path>,
 ) -> Option<String> {
-    use std::sync::atomic::Ordering;
-    SHARE_PRIVATELY.store(shared.share_privately, Ordering::Relaxed);
-    PLAIN_NAMES.store(shared.plain_names, Ordering::Relaxed);
-    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
-        .err()
-        .map(|e| e.to_string());
-    let path = dir.map(|f| f.join(SENT_FILE));
-    plenty_sync::outside::set_recorder(path.map(|p| {
-        Box::new(move |address: &str| {
-            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
-        }) as Box<dyn Fn(&str) + Send + Sync>
-    }));
-    problem
+    plenty_shell::privacy_round::start(
+        dir.map(std::path::Path::to_path_buf),
+        plants_logic::pages::pieces(),
+    );
+    plenty_shell::privacy_round::apply(shared)
 }
 
-/// Files as they go out: hidden details (where a photo was taken, the camera) taken out with Share privately, and
-/// plain names (`photo-1.jpg`) with plain names on.
-pub(crate) fn going_out(files: &[(String, String, Vec<u8>)]) -> Vec<(String, String, Vec<u8>)> {
-    use std::sync::atomic::Ordering;
-    let strip = SHARE_PRIVATELY.load(Ordering::Relaxed);
-    let plain = PLAIN_NAMES.load(Ordering::Relaxed);
-    let names: Vec<&str> = files.iter().map(|(n, _, _)| n.as_str()).collect();
-    let plain_names = plenty_privacy::names::plain_names(&names);
-    files
-        .iter()
-        .enumerate()
-        .map(|(i, (name, mime, bytes))| {
-            let bytes = if strip {
-                plenty_privacy::strip::strip_bytes(bytes, name)
-                    .map(|(b, _)| b)
-                    .unwrap_or_else(|_| bytes.clone())
-            } else {
-                bytes.clone()
-            };
-            let name = if plain {
-                plain_names.get(i).cloned().unwrap_or_else(|| name.clone())
-            } else {
-                name.clone()
-            };
-            (name, mime.clone(), bytes)
+#[cfg(not(target_os = "android"))]
+pub(crate) fn apply_privacy(
+    shared: &plenty_ui::shared::Shared,
+    _dir: Option<&std::path::Path>,
+) -> Option<String> {
+    plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string())
+}
+
+/// What this app sent's Clear this list, answered by Plenty Core's privacy round: true when it was that.
+#[cfg(target_os = "android")]
+fn privacy_action(id: &str) -> bool {
+    plenty_shell::privacy_round::action(id)
+}
+
+#[cfg(not(target_os = "android"))]
+fn privacy_action(_id: &str) -> bool {
+    false
+}
+
+/// The app's window, state and phone, for the join flow's answers (they come later, from Plenty Core's page).
+type AppParts = (slint::Weak<PlantsWindow>, Rc<RefCell<Ui>>, Rc<dyn AppPhone>);
+
+thread_local! {
+    static APP: RefCell<Option<AppParts>> = const { RefCell::new(None) };
+}
+
+/// Runs `f` with the window, the state and the phone (when the app is open and the state isn't busy).
+pub(crate) fn with_app(f: impl FnOnce(&PlantsWindow, &mut Ui, &dyn AppPhone) + 'static) {
+    let parts = APP.with(|a| a.borrow().clone());
+    let Some((weak, st, phone)) = parts else {
+        return;
+    };
+    let Some(win) = weak.upgrade() else { return };
+    let Ok(mut s) = st.try_borrow_mut() else {
+        return;
+    };
+    f(&win, &mut s, phone.as_ref());
+}
+
+/// Join Plenty Connect (Plenty Core 0.33.0's one join flow), from first open and Settings › Plenty Connect: "Use
+/// Plenty Connect?" when another Plenty app here is joined, else Scan the QR code and Paste a join link. A scanned or
+/// pasted link comes to Plants' join screen; "Yes, use Plenty Connect" joins straight away.
+pub(crate) fn open_join(win: &PlantsWindow, phone: &dyn AppPhone) {
+    let syncs = vec![
+        "Homes and spots".to_string(),
+        "Plants and their care".into(),
+        "Plants' settings".into(),
+    ];
+    let join_fn: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>> =
+        Box::new(|link, now| {
+            let _ = slint::invoke_from_event_loop(move || {
+                with_app(move |win, st, phone| {
+                    if now {
+                        let first = !st.t().state.welcomed;
+                        st.join_link = Some(link.clone());
+                        join(win, phone, link, None, first);
+                    } else {
+                        start_link(win, st, phone, link);
+                    }
+                });
+            });
+            Ok(())
+        });
+    if let Some(host) = phone.join_host(syncs, join_fn) {
+        join_open(win, host);
+    }
+}
+
+/// Help's screen and Send feedback's (Plenty Core 0.33.0's HelpScreen and FeedbackScreen).
+const HELP_SCREEN: i32 = 19;
+const FEEDBACK_SCREEN: i32 = 20;
+
+/// Help: Plants' questions, then the family's (Plenty Core 0.33.0's HelpScreen).
+fn open_help(win: &PlantsWindow) {
+    let own = vec![
+        (
+            "How does Plants know when to water?".to_string(),
+            "From the plant's care (the care library, or what you set), the season, rain where the home is, a hot day, and a soil sensor if you have one. Done, Skip and Snooze move it on.".to_string(),
+        ),
+        (
+            "How does Identify a plant work?".to_string(),
+            "A picture is checked on the phone first (no internet needed). If you've added Pl@ntNet, Plant.id or your own server in Sources and AI, Plants can ask them too, and says which answered.".to_string(),
+        ),
+        (
+            "Is my plant safe for pets and kids?".to_string(),
+            "A plant's page says if it's toxic, and Tools › Pet and kid safety lists what to watch for, with the Poisons Information Centre's number (13 11 26). In an emergency, call 000.".to_string(),
+        ),
+    ];
+    let items: Vec<HelpItem> = plenty_ui::help::items(&own)
+        .into_iter()
+        .map(|(q, a)| HelpItem {
+            question: q.into(),
+            answer: a.into(),
         })
-        .collect()
+        .collect();
+    win.set_help_items(ModelRc::new(VecModel::from(items)));
+    win.set_screen(HELP_SCREEN);
 }
 
 pub(crate) fn now_ms() -> i64 {
@@ -1276,10 +1353,21 @@ fn show_join(
 
 /// A join link scanned or pasted: the join screen, with the household's name fetched away from the screen.
 fn start_join(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
-    let Some(link) = plenty_sync::link::JoinLink::parse(text.trim()) else {
+    // a pasted message with words round the link reads too (Plenty Core 0.33.0's JoinLink::read)
+    let Some(link) = plenty_sync::link::JoinLink::read(text) else {
         say(win, Some(w("plenty_connect_bad_link")));
         return;
     };
+    start_link(win, st, phone, link);
+}
+
+/// The join screen for a link (scanned, pasted, or opened from outside).
+fn start_link(
+    win: &PlantsWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    link: plenty_sync::link::JoinLink,
+) {
     st.join_link = Some(link.clone());
     show_join(win, &link, None, &plenty_ui::join::State::Checking);
     win.set_screen(7);
@@ -1542,39 +1630,8 @@ pub fn run(win: &PlantsWindow, phone: Rc<dyn AppPhone>, opened_at: Option<String
     }
     welcome_words(win);
     if first {
-        let here = phone.joined_here().filter(|_| !Ui::joined(phone.as_ref()));
-        if let Some((pkg, status)) = here {
-            let jh = plenty_ui::first_open::JoinedHere {
-                app: phone
-                    .app_label(&pkg)
-                    .unwrap_or_else(|| "Plenty Connect".into()),
-                house: status.house.clone().unwrap_or_default(),
-                person: status.person.clone(),
-            };
-            let syncs = vec![
-                "Homes and spots".to_string(),
-                "Plants and their care".into(),
-                "Plants' settings".into(),
-            ];
-            let uc = plenty_ui::first_open::use_connect(&jh, "Plants", &syncs);
-            win.set_fo_title(uc.title.into());
-            win.set_fo_body(
-                format!(
-                    "{} keeps your household's plants in step on every phone.",
-                    status.house.clone().unwrap_or_default()
-                )
-                .into(),
-            );
-            win.set_fo_tagline(SharedString::new());
-            win.set_fo_main(uc.main.into());
-            win.set_fo_second(uc.second.into());
-            win.set_fo_card_title(uc.card_title.into());
-            win.set_fo_card_lines(strings(uc.card_lines));
-            st.borrow_mut().welcome = Some((pkg, status));
-            win.set_screen(8);
-        } else {
-            win.set_screen(2);
-        }
+        // Use Plenty Connect? when another Plenty app here is joined is Plenty Core's join flow (0.33.0)
+        win.set_screen(2);
     } else {
         let mut s = st.borrow_mut();
         {
@@ -1586,6 +1643,7 @@ pub fn run(win: &PlantsWindow, phone: Rc<dyn AppPhone>, opened_at: Option<String
         }
         to_tabs(win, &mut s, phone.as_ref(), 0);
     }
+    APP.with(|a| *a.borrow_mut() = Some((win.as_weak(), st.clone(), phone.clone())));
     wire(win, &st, &phone);
     othersync::set_screen(win, &st, &phone);
     othersync::schedule(phone.as_ref(), st.borrow().t().state.own.sync_minutes);
@@ -2003,11 +2061,6 @@ fn show_date(win: &PlantsWindow, st: &Ui) {
 
 /// A line of words given.
 fn text_done(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, text: &str) {
-    if what == "join" {
-        win.set_dialog(0);
-        start_join(win, st, phone, text);
-        return;
-    }
     if what == "my_name" {
         win.set_dialog(0);
         let name: String = text.trim().chars().take(60).collect();
@@ -2117,6 +2170,13 @@ fn do_action(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_ui
         } => {
             confirm(win, st, &then, &title, &body, &button, &w("cancel"), danger);
         }
+        // Help and Send feedback: Plenty Core 0.33.0's own pages
+        Do::Help => open_help(win),
+        Do::Feedback => {
+            win.set_feedback_details(phone.feedback_details().into());
+            win.set_feedback_from(win.get_screen());
+            win.set_screen(FEEDBACK_SCREEN);
+        }
         Do::ResetSettings => {
             {
                 let mut t = st.t();
@@ -2134,29 +2194,19 @@ fn settings_action(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
         return;
     }
     match id {
-        "scan" | "move_scan" | "connect_scan" => {
+        // Transfer between devices' Scan another device's code (joining is Plenty Core's join flow now)
+        "move_scan" => {
             let w3 = win.as_weak();
-            let scan_move = id == "move_scan";
             with_camera(
                 phone,
                 Box::new(move |phone: &dyn AppPhone| {
                     phone.scan_code(
-                        &w(if scan_move {
-                            "plenty_scan_receive_prompt"
-                        } else {
-                            "plenty_scan_join_prompt"
-                        }),
+                        &w("plenty_scan_receive_prompt"),
                         Box::new(move |code| {
                             let Some(code) = code else { return };
                             let _ = slint::invoke_from_event_loop(move || {
                                 if let Some(win) = w3.upgrade() {
-                                    win.invoke_file_in(
-                                        format!(
-                                            "{}{code}",
-                                            if scan_move { "move:" } else { "join:" }
-                                        )
-                                        .into(),
-                                    );
+                                    win.invoke_file_in(format!("move:{code}").into());
                                 }
                             });
                         }),
@@ -2164,25 +2214,8 @@ fn settings_action(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
                 }),
             );
         }
-        "paste" => ask_text(
-            win,
-            st,
-            "join",
-            &w("plenty_connect_paste"),
-            "",
-            &w("plenty_connect_paste"),
-            "",
-            &w("plenty_sync_offer_use"),
-            false,
-        ),
-        "connect_this" => {
-            if let Some((pkg, _)) = st.welcome.clone() {
-                match phone.code_from(&pkg) {
-                    Ok(link) => join(win, phone, link, None, false),
-                    Err(e) => say(win, Some(e)),
-                }
-            }
-        }
+        // What this app sent's Clear this list (Plenty Core 0.33.0's privacy round)
+        x if privacy_action(x) => {}
         "sync_now" => {
             st.sync_now = SyncNow::Syncing;
             phone.run_job(jobs::SYNC, true);
@@ -2308,13 +2341,27 @@ fn settings_action(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
                 );
             }
         }
-        "add_tile" => say(
-            win,
-            Some(
-                "Pull down Quick Settings, tap the pencil, and drag Identify a plant into place."
-                    .into(),
-            ),
-        ),
+        // asks Android to add the Identify tile (Android 13 and newer); older phones are told how (Plenty Core 0.33.0)
+        "add_tile" => {
+            let w3 = win.as_weak();
+            phone.request_tile(Box::new(move |added| {
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(win) = w3.upgrade() {
+                        match added {
+                            Some(true) => say(&win, Some("The Identify tile is in Quick Settings.".into())),
+                            Some(false) => {}
+                            None => say(
+                                &win,
+                                Some(
+                                    "Pull down Quick Settings, tap the pencil, and drag Identify a plant into place."
+                                        .into(),
+                                ),
+                            ),
+                        }
+                    }
+                });
+            }));
+        }
         "notifications" => {
             if phone.notifications_allowed() {
                 phone.open_system("notifications");
@@ -2338,12 +2385,6 @@ fn settings_action(win: &PlantsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
                 plenty_ui::lock::Purpose::TurnOn
             };
             open_lock(win, purpose, &lock);
-        }
-        // What this app sent's Clear this list
-        plenty_ui::privacy::CLEAR_SENT => {
-            if let Some(f) = phone.data_dir() {
-                let _ = std::fs::remove_file(f.join(SENT_FILE));
-            }
         }
         "bin" => {
             show_bin(win, st, phone);
@@ -2473,6 +2514,8 @@ fn wire_settings(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
             // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0)
             Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
             Tapped::Open(url) => phone.open_link(&url),
+            // Settings › Plenty Connect's Join Plenty Connect: Plenty Core's one join flow (0.33.0)
+            Tapped::Join => open_join(&win, phone.as_ref()),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {
@@ -2569,10 +2612,6 @@ fn wire_settings(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     on!(win, st, phone, on_file_in, |tag| {
         let mut s = take!(st);
         let tag = tag.to_string();
-        if let Some(code) = tag.strip_prefix("join:") {
-            start_join(&win, &mut s, phone.as_ref(), code);
-            return;
-        }
         if let Some(code) = tag.strip_prefix("move:").filter(|c| !c.is_empty()) {
             let r = {
                 let mut t = s.t();
@@ -2611,32 +2650,43 @@ fn wire_start(win: &PlantsWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         );
     });
     on!(win, st, phone, on_fo_join, || {
-        let mut s = take!(st);
-        settings_action(&win, &mut s, phone.as_ref(), "scan");
+        let _ = &st;
+        open_join(&win, phone.as_ref());
     });
-    on!(win, st, phone, on_fo_link_pressed, || {
-        phone.open_link(plenty_ui::first_open::PRIVACY_URL);
-    });
-    on!(win, st, phone, on_uc_yes, || {
-        let mut s = take!(st);
-        let Some((pkg, _)) = s.welcome.clone() else {
-            return;
-        };
-        match phone.code_from(&pkg) {
-            Ok(link) => {
-                s.join_link = Some(link.clone());
-                join(&win, phone.as_ref(), link, None, true);
-            }
-            Err(e) => {
-                say(&win, Some(e));
-                welcome_words(&win);
-                win.set_screen(2);
-            }
+    // Help's More help on the web (the app's page on plentysoftware.org), and Send feedback's Email it and Report
+    // on GitHub (Plenty Core 0.33.0)
+    on!(win, st, phone, on_help_web, || {
+        let app = st.borrow().ctx(phone.as_ref()).app;
+        if let Some(plenty_ui::actions::Do::Open(url)) =
+            plenty_ui::actions::action("help_web", &app, &phone.android())
+        {
+            phone.open_link(&url);
         }
     });
-    on!(win, st, phone, on_uc_no, || {
-        welcome_words(&win);
-        win.set_screen(2);
+    on!(
+        win,
+        st,
+        phone,
+        on_feedback_send,
+        |email, message, details| {
+            let app = st.borrow().ctx(phone.as_ref()).app;
+            let form = plenty_ui::feedback::Form::new(&app, &phone.feedback_details());
+            let link = if email {
+                form.email(message.as_str(), details)
+            } else {
+                form.github(message.as_str(), details)
+            };
+            match link {
+                Some(l) => phone.open_link(&l),
+                None => say(
+                    &win,
+                    Some(plenty_ui::words::word("plenty_core_feedback_empty").to_string()),
+                ),
+            }
+        }
+    );
+    on!(win, st, phone, on_fo_link_pressed, || {
+        phone.open_link(plenty_ui::first_open::PRIVACY_URL);
     });
     on!(win, st, phone, on_join_back, || {
         let mut s = take!(st);

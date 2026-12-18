@@ -250,11 +250,45 @@ fn write_shared(p: &ShellPhone, name: &str, bytes: &[u8]) -> Result<PathBuf, Str
 
 impl crate::AppPhone for Android<'static> {
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
+    }
+    fn join_host(
+        &self,
+        syncs: Vec<String>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        Some(Rc::new(
+            plenty_shell::join::ShellJoin::new(
+                p,
+                "Plenty Plants",
+                move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+                join,
+            )
+            .with_syncs(syncs),
+        ))
+    }
+    fn feedback_details(&self) -> String {
+        let a = plenty_shell::crash::about(self.0);
+        plenty_ui::feedback::details(
+            &a.name,
+            Some(&a.version),
+            None,
+            &a.android,
+            a.api,
+            &a.maker,
+            &a.model,
+        )
+    }
+    fn request_tile(&self, then: Box<dyn FnOnce(Option<bool>) + Send>) {
+        use plenty_shell::widget::TileAnswer;
+        let _ = plenty_shell::widget::request_tile(self.0, "", move |a| {
+            then(match a {
+                TileAnswer::Added | TileAnswer::AlreadyAdded => Some(true),
+                TileAnswer::NotAdded => Some(false),
+                TileAnswer::Unsupported | TileAnswer::Failed => None,
+            })
+        });
     }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
@@ -288,8 +322,8 @@ impl crate::AppPhone for Android<'static> {
     }
     fn share_files(&self, files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         let mut paths = Vec::new();
-        // Share privately and plain names (Privacy and security)
-        for (name, mime, bytes) in &crate::going_out(files) {
+        // Share privately and plain names: Plenty Core's share_files does them (0.33.0's privacy round)
+        for (name, mime, bytes) in files {
             paths.push((write_shared(self.0, name, bytes)?, mime.clone()));
         }
         plenty_shell::files::share_files(self.0, &paths, "Plenty Plants")
@@ -389,13 +423,15 @@ impl crate::AppPhone for Android<'static> {
     }
     fn take_photos(&self, then: Box<dyn FnOnce(Vec<Vec<u8>>) + Send>) {
         let p = self.0;
-        // through Android's photo picker, never the file picker, whose Recents shows people's own file names (Plenty
-        // Core 0.32.0): the picker gives one photo at a time
-        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
+        // up to five at once through Android's photo picker, never the file picker, whose Recents shows people's own
+        // file names (Plenty Core 0.33.0's Pick::Images; 0.20.4 took five)
+        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Images(5), move |got| {
             then(
-                got.iter()
+                plenty_shell::files::many(got.as_deref())
+                    .iter()
                     .filter_map(|a| read_picked(p, a))
                     .map(|x| x.bytes)
+                    .take(5)
                     .collect(),
             );
         });
