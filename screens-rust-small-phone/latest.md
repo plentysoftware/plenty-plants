@@ -1,133 +1,133 @@
 # screens-rust-small-phone: success
 
-- commit: 02555cff381e2c1b164f6affb1ed3d51858329f6
+- commit: de63239849801ddb7734daeb1395347e0e9fed2d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50250735419
-- time: 2026-12-18T10:02:45Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50375306767
+- time: 2026-12-18T23:00:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 2m 42s
-     Copying libraries to /home/runner/work/plenty-plants/plenty-plants/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-plants/plenty-plants/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/main/AndroidManifest.xml:26:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-plants/plenty-plants/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :app:mergeDebugNativeLibs
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_plants.so, librten.so. Run with --info option to learn more.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797580691126.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 5s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-147 screenshots, 0 problems: out/report.md
+walk: small-phone: Settings › Plants and care › A hot day, 33°
+walk: small-phone: Settings › Plants and care › Dogs
+walk: small-phone: Settings › Plants and care › Cats
+walk: small-phone: Settings › Plants and care › Young kids. Used for pet and kid safety warnings
+walk: small-phone: Settings › Plants and care › Young kids
+walk: small-phone: Settings › Plants and care › Who sees new plants, The household
+walk: small-phone: Settings › Plants and care › Your name in the journal, Not set
+walk: small-phone: Settings › Plants and care › Sort plants by, Needs care first
+walk: small-phone: Settings › Sources and AI
+walk: small-phone: Settings › Sources and AI › Identify. 4 on
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › On this phone
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › iNaturalist
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Add a source
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Change the order
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set
+walk: small-phone: Settings › Sources and AI › Identify. 4 on › Get a free key
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Plant checker
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Add a source
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Change the order
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet key, Not set
+walk: small-phone: Settings › Sources and AI › Diagnose. 2 on › Get a free key
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on › Care library
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on › GBIF
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+walk: small-phone: Settings › Sources and AI › Plant info and care. 3 on › Change the order
+walk: small-phone: Settings › Sources and AI › Safety. 3 on
+walk: small-phone: Settings › Sources and AI › Safety. 3 on › Care library safety
+walk: small-phone: Settings › Sources and AI › Safety. 3 on › ASPCA plant list
+walk: small-phone: Settings › Sources and AI › Safety. 3 on › Queensland weeds
+walk: small-phone: Settings › Sources and AI › Safety. 3 on › Add a source
+walk: small-phone: Settings › Sources and AI › Safety. 3 on › Change the order
+walk: small-phone: Settings › Sources and AI › Weather. 1 on
+walk: small-phone: Settings › Sources and AI › Weather. 1 on › Open-Meteo
+walk: small-phone: Settings › Sources and AI › Weather. 1 on › Add a source
+walk: small-phone: Settings › Sources and AI › Weather. 1 on › Change the order
+walk: small-phone: Settings › Sources and AI › AI write-ups. Off
+walk: small-phone: Settings › Sources and AI › AI write-ups. Off › AI write-ups
+walk: small-phone: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up
+walk: small-phone: Settings › Notifications
+walk: small-phone: Settings › Notifications › Daily reminder. What needs watering and care today
+walk: small-phone: Settings › Notifications › Daily reminder
+walk: small-phone: Settings › Notifications › Time, 7 am
+walk: small-phone: Settings › Notifications › Away mode, Off
+walk: small-phone: Settings › Notifications › Away mode, Off › Away until…, Pick a date
+walk: small-phone: Settings › Notifications › Away mode, Off › Share a note for your plant sitter
+walk: small-phone: Settings › Permissions
+walk: small-phone: Settings › Permissions › Notifications, Allowed. For the daily care reminder.
+walk: small-phone: Settings › Permissions › Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.
+walk: small-phone: Settings › Permissions › App permissions
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Make it yours › Add the Today's care widget
+walk: small-phone: Settings › Make it yours › Add the Quick Settings tile
+walk: small-phone: Settings › Make it yours › Widget style, Match the app
+walk: small-phone: Settings › Make it yours › Theme, Follow phone
+walk: small-phone: Settings › Make it yours › App colour
+walk: small-phone: Settings › Make it yours › Accent
+walk: small-phone: Settings › Make it yours › Same colours in every Plenty app
+walk: small-phone: Settings › Make it yours › Home Assistant colour
+walk: small-phone: Settings › Make it yours › Style, Plenty
+walk: small-phone: Settings › Make it yours › Corners, Round
+walk: small-phone: Settings › Make it yours › Spacing, Normal
+walk: small-phone: Settings › Make it yours › Names under the tabs, Always
+walk: small-phone: Settings › Accessibility
+walk: small-phone: Settings › Accessibility › Text size, Normal
+walk: small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: small-phone: Settings › Accessibility › Bold text
+walk: small-phone: Settings › Accessibility › High contrast
+walk: small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: small-phone: Settings › Accessibility › Easier reading spacing
+walk: small-phone: Settings › Accessibility › Show ticks on switches
+walk: small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: small-phone: Settings › Accessibility › Bigger buttons
+walk: small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: small-phone: Settings › Accessibility › No swiping
+walk: small-phone: Settings › Accessibility › Less motion
+walk: small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: small-phone: Settings › Accessibility › Messages stay longer
+walk: small-phone: Settings › Accessibility › Phone's accessibility settings
+walk: small-phone: Settings › Language and region
+walk: small-phone: Settings › Language and region › Language, English
+walk: small-phone: Settings › Language and region › Region, As the phone: Australia
+walk: small-phone: Settings › Language and region › Format
+walk: small-phone: Settings › Language and region › Format › Units, Region default: Metric
+walk: small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
+walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Identify. 3 online
+walk: small-phone: Settings › Privacy and security › Diagnose. 1 online
+walk: small-phone: Settings › Privacy and security › Plant info and care. 2 online
+walk: small-phone: Settings › Privacy and security › Safety. 1 online
+walk: small-phone: Settings › Privacy and security › Weather. 1 online
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Privacy and security › Share privately
+walk: small-phone: Settings › Privacy and security › Plain file names
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+157 screenshots, 0 problems: out/report.md
 ```

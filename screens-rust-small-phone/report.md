@@ -13,315 +13,332 @@ The app's language: en-AU.
 - `003.png` small-phone: first open 3
 - `004.png` small-phone: first open 4
 - `005.png` small-phone: first open 5
-- `006.png` small-phone: main screen
-- `007.png` small-phone: the Plants tab
+- `006.png` small-phone: Join Plenty Connect
+- `007.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `008.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `009.png` small-phone: main screen
+- `010.png` small-phone: the Plants tab
   - Plants tab: pictured
-- `008.png` small-phone: the Scan tab
+- `011.png` small-phone: the Scan tab
   - Scan tab: pictured
-- `009.png` small-phone: the Tools tab
+- `012.png` small-phone: the Tools tab
   - Tools tab: pictured
-- `010.png` small-phone: Settings
-- `011.png` small-phone: Settings › Plenty Connect
+- `013.png` small-phone: Settings
+- `014.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `012.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `013.png` small-phone: Settings › Other ways to sync
+- `015.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `016.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `017.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `015.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `018.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `016.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+- `019.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `017.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `020.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `018.png` small-phone: Settings › Your data
+- `021.png` small-phone: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `019.png` small-phone: Settings › Your data › Transfer between devices
+- `022.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `020.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
+- `023.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
   - Share: did nothing on screen
-- `021.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `024.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: did nothing on screen
-  - Scan another device's code: opened another app or Android's own screen
   - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
   - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
   - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
   - Care journal as CSV. One row an entry, for a spreadsheet: did nothing on screen
-- `022.png` small-phone: Settings › Your data › What's stored (over the page)
+- `025.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `023.png` small-phone: Settings › Backups
+- `026.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `024.png` small-phone: Settings › Backups › How often, Off (over the page)
+- `027.png` small-phone: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `025.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `026.png` small-phone: Settings › Backups › Password for backups (switched)
+- `028.png` small-phone: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `029.png` small-phone: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `027.png` small-phone: Settings › Backups › Cancel (over the page)
+- `030.png` small-phone: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `028.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+- `031.png` small-phone: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `029.png` small-phone: Settings › Recycle bin
+- `032.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `030.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `033.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `031.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+- `034.png` small-phone: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `032.png` small-phone: Settings › Homes and spots
+- `035.png` small-phone: Settings › Homes and spots
   - Homes and spots: opened Homes and spots
-- `033.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
+- `036.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots
   - Home. Bohle Plains, Queensland · 6 plants · 3 spots: opened Home
-- `034.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+- `037.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
   - Edit this home. Name, town, climate: opened Edit a home
-- `035.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+- `038.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Share this home. With its plants (over the page)
+  - Share this home. With its plants: changed the page
+- `039.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Send to a phone nearby (over the page)
+  - Send to a phone nearby: opened a dialog
+- `040.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
   - Lounge. Bright, indirect · 3,200 lux: opened Edit a spot
-- `036.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+- `041.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
   - Bedroom. Medium light: opened Edit a spot
-- `037.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+- `042.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
   - Back patio. Full sun · Outdoors: opened Edit a spot
-- `038.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+- `043.png` small-phone: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
   - Add a spot: opened Add a spot
-- `039.png` small-phone: Settings › Homes and spots › Add a home
+- `044.png` small-phone: Settings › Homes and spots › Add a home
   - Add a home: opened Add a home
-- `040.png` small-phone: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
+- `045.png` small-phone: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
   - Town, Skip for now: opened a dialog
-- `041.png` small-phone: Settings › Homes and spots › Add a home › Tropical (switched)
+- `046.png` small-phone: Settings › Homes and spots › Add a home › Tropical (switched)
   - Tropical: switched on, then back
-- `042.png` small-phone: Settings › Homes and spots › Add a home › Subtropical (switched)
+- `047.png` small-phone: Settings › Homes and spots › Add a home › Subtropical (switched)
   - Subtropical: switched on, then back
-- `043.png` small-phone: Settings › Homes and spots › Add a home › Temperate (switched)
+- `048.png` small-phone: Settings › Homes and spots › Add a home › Temperate (switched)
   - Temperate: switched (no change shown), then back
-- `044.png` small-phone: Settings › Homes and spots › Add a home › Arid (switched)
+- `049.png` small-phone: Settings › Homes and spots › Add a home › Arid (switched)
   - Arid: switched on, then back
-- `045.png` small-phone: Settings › Homes and spots › Add a home › Cool (switched)
+- `050.png` small-phone: Settings › Homes and spots › Add a home › Cool (switched)
   - Cool: switched on, then back
-- `046.png` small-phone: Settings › Homes and spots › Add a home › Show this home on Today (switched)
+- `051.png` small-phone: Settings › Homes and spots › Add a home › Show this home on Today (switched)
   - Show this home on Today: switched on, then back
-- `047.png` small-phone: Settings › Homes and spots › Add a home › Add (over the page)
+- `052.png` small-phone: Settings › Homes and spots › Add a home › Add (over the page)
   - Add: changed the page
-- `048.png` small-phone: Settings › Plants and care
+- `053.png` small-phone: Settings › Plants and care
   - Plants and care: opened Plants and care
-- `049.png` small-phone: Settings › Plants and care › Follow the seasons (switched)
+- `054.png` small-phone: Settings › Plants and care › Follow the seasons (switched)
   - Follow the seasons: switched on, then back
-- `050.png` small-phone: Settings › Plants and care › Follow the weather (switched)
+- `055.png` small-phone: Settings › Plants and care › Follow the weather (switched)
   - Follow the weather: switched on, then back
-- `051.png` small-phone: Settings › Plants and care › Rain that counts as a watering, 6 mm (over the page)
+- `056.png` small-phone: Settings › Plants and care › Rain that counts as a watering, 6 mm (over the page)
   - Rain that counts as a watering, 6 mm: opened a dialog
-- `052.png` small-phone: Settings › Plants and care › A hot day, 33° (over the page)
+- `057.png` small-phone: Settings › Plants and care › A hot day, 33° (over the page)
   - A hot day, 33°: opened a dialog
-- `053.png` small-phone: Settings › Plants and care › Dogs (switched)
+- `058.png` small-phone: Settings › Plants and care › Dogs (switched)
   - Dogs: switched on, then back
-- `054.png` small-phone: Settings › Plants and care › Cats (switched)
+- `059.png` small-phone: Settings › Plants and care › Cats (switched)
   - Cats: switched on, then back
-- `055.png` small-phone: Settings › Plants and care › Young kids. Used for pet and kid safety warnings (switched)
+- `060.png` small-phone: Settings › Plants and care › Young kids. Used for pet and kid safety warnings (switched)
   - Young kids. Used for pet and kid safety warnings: switched on, then back
-- `056.png` small-phone: Settings › Plants and care › Young kids (switched)
+- `061.png` small-phone: Settings › Plants and care › Young kids (switched)
   - Young kids: switched on, then back
   - Who sees new plants, The household: did nothing on screen
-- `057.png` small-phone: Settings › Plants and care › Your name in the journal, Not set (over the page)
+- `062.png` small-phone: Settings › Plants and care › Your name in the journal, Not set (over the page)
   - Your name in the journal, Not set: opened a dialog
-- `058.png` small-phone: Settings › Plants and care › Sort plants by, Needs care first (over the page)
+- `063.png` small-phone: Settings › Plants and care › Sort plants by, Needs care first (over the page)
   - Sort plants by, Needs care first: opened a dialog
-- `059.png` small-phone: Settings › Sources and AI
+- `064.png` small-phone: Settings › Sources and AI
   - Sources and AI: opened Sources and AI
-- `060.png` small-phone: Settings › Sources and AI › Identify. 4 on
+- `065.png` small-phone: Settings › Sources and AI › Identify. 4 on
   - Identify. 4 on: opened Identify
-- `061.png` small-phone: Settings › Sources and AI › Identify. 4 on › On this phone (switched)
+- `066.png` small-phone: Settings › Sources and AI › Identify. 4 on › On this phone (switched)
   - On this phone: switched on, then back
-- `062.png` small-phone: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server (switched)
+- `067.png` small-phone: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server (switched)
   - Your Plenty Connect server: switched on, then back
-- `063.png` small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet (switched)
+- `068.png` small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet (switched)
   - Pl@ntNet: switched on, then back
-- `064.png` small-phone: Settings › Sources and AI › Identify. 4 on › iNaturalist (switched)
+- `069.png` small-phone: Settings › Sources and AI › Identify. 4 on › iNaturalist (switched)
   - iNaturalist: switched on, then back
   - Add a source: did nothing on screen
-- `065.png` small-phone: Settings › Sources and AI › Identify. 4 on › Change the order (over the page)
+- `070.png` small-phone: Settings › Sources and AI › Identify. 4 on › Change the order (over the page)
   - Change the order: opened a dialog
-- `066.png` small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set (over the page)
+- `071.png` small-phone: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set (over the page)
   - Pl@ntNet key, Not set: opened a dialog
   - Get a free key: opened another app or Android's own screen
-- `067.png` small-phone: Settings › Sources and AI › Diagnose. 2 on
+- `072.png` small-phone: Settings › Sources and AI › Diagnose. 2 on
   - Diagnose. 2 on: opened Diagnose
-- `068.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Plant checker (switched)
+- `073.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Plant checker (switched)
   - Plant checker: switched on, then back
-- `069.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases (switched)
+- `074.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases (switched)
   - Pl@ntNet diseases: switched on, then back
-- `070.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Add a source
+- `075.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Add a source
   - Add a source: opened Add a source
-- `071.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Change the order (over the page)
+- `076.png` small-phone: Settings › Sources and AI › Diagnose. 2 on › Change the order (over the page)
   - Change the order: opened a dialog
   - Pl@ntNet key, Not set: did nothing on screen
   - Get a free key: opened another app or Android's own screen
-- `072.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on
+- `077.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on
   - Plant info and care. 3 on: opened Plant info and care
-- `073.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Care library (switched)
+- `078.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Care library (switched)
   - Care library: switched on, then back
-- `074.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia (switched)
+- `079.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia (switched)
   - Wikipedia: switched on, then back
-- `075.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › GBIF (switched)
+- `080.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › GBIF (switched)
   - GBIF: switched on, then back
-- `076.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+- `081.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Add a source
   - Add a source: opened Add a source
-- `077.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Change the order (over the page)
+- `082.png` small-phone: Settings › Sources and AI › Plant info and care. 3 on › Change the order (over the page)
   - Change the order: opened a dialog
-- `078.png` small-phone: Settings › Sources and AI › Safety. 3 on
+- `083.png` small-phone: Settings › Sources and AI › Safety. 3 on
   - Safety. 3 on: opened Safety
-- `079.png` small-phone: Settings › Sources and AI › Safety. 3 on › Care library safety (switched)
+- `084.png` small-phone: Settings › Sources and AI › Safety. 3 on › Care library safety (switched)
   - Care library safety: switched on, then back
-- `080.png` small-phone: Settings › Sources and AI › Safety. 3 on › ASPCA plant list (switched)
+- `085.png` small-phone: Settings › Sources and AI › Safety. 3 on › ASPCA plant list (switched)
   - ASPCA plant list: switched on, then back
-- `081.png` small-phone: Settings › Sources and AI › Safety. 3 on › Queensland weeds (switched)
+- `086.png` small-phone: Settings › Sources and AI › Safety. 3 on › Queensland weeds (switched)
   - Queensland weeds: switched on, then back
-- `082.png` small-phone: Settings › Sources and AI › Safety. 3 on › Add a source
+- `087.png` small-phone: Settings › Sources and AI › Safety. 3 on › Add a source
   - Add a source: opened Add a source
-- `083.png` small-phone: Settings › Sources and AI › Safety. 3 on › Change the order (over the page)
+- `088.png` small-phone: Settings › Sources and AI › Safety. 3 on › Change the order (over the page)
   - Change the order: opened a dialog
-- `084.png` small-phone: Settings › Sources and AI › Weather. 1 on
+- `089.png` small-phone: Settings › Sources and AI › Weather. 1 on
   - Weather. 1 on: opened Weather
-- `085.png` small-phone: Settings › Sources and AI › Weather. 1 on › Open-Meteo (switched)
+- `090.png` small-phone: Settings › Sources and AI › Weather. 1 on › Open-Meteo (switched)
   - Open-Meteo: switched on, then back
-- `086.png` small-phone: Settings › Sources and AI › Weather. 1 on › Add a source
+- `091.png` small-phone: Settings › Sources and AI › Weather. 1 on › Add a source
   - Add a source: opened Add a source
-- `087.png` small-phone: Settings › Sources and AI › Weather. 1 on › Change the order (over the page)
+- `092.png` small-phone: Settings › Sources and AI › Weather. 1 on › Change the order (over the page)
   - Change the order: opened a dialog
-- `088.png` small-phone: Settings › Sources and AI › AI write-ups. Off
+- `093.png` small-phone: Settings › Sources and AI › AI write-ups. Off
   - AI write-ups. Off: opened AI write-ups
-- `089.png` small-phone: Settings › Sources and AI › AI write-ups. Off › AI write-ups (switched)
+- `094.png` small-phone: Settings › Sources and AI › AI write-ups. Off › AI write-ups (switched)
   - AI write-ups: switched on, then back
-- `090.png` small-phone: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up (over the page)
+- `095.png` small-phone: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up (over the page)
   - Which AI, Not set up: opened a dialog
-- `091.png` small-phone: Settings › Notifications
+- `096.png` small-phone: Settings › Notifications
   - Notifications: opened Notifications
-- `092.png` small-phone: Settings › Notifications › Daily reminder. What needs watering and care today (switched)
+- `097.png` small-phone: Settings › Notifications › Daily reminder. What needs watering and care today (switched)
   - Daily reminder. What needs watering and care today: switched on, then back
-- `093.png` small-phone: Settings › Notifications › Daily reminder (switched)
+- `098.png` small-phone: Settings › Notifications › Daily reminder (switched)
   - Daily reminder: switched on, then back
-- `094.png` small-phone: Settings › Notifications › Time, 7 am (a list of 9)
-  - Time, 7 am: opened a list of 9 choices
-- `095.png` small-phone: Settings › Notifications › Away mode, Off
+- `099.png` small-phone: Settings › Notifications › Time, 7 am (over the page)
+  - Time, 7 am: opened a dialog
+- `100.png` small-phone: Settings › Notifications › Away mode, Off
   - Away mode, Off: opened Away mode
-- `096.png` small-phone: Settings › Notifications › Away mode, Off › Away until…, Pick a date (over the page)
+- `101.png` small-phone: Settings › Notifications › Away mode, Off › Away until…, Pick a date (over the page)
   - Away until…, Pick a date: opened a dialog
   - Share a note for your plant sitter: opened another app or Android's own screen
   - (came back to Settings, not Notifications)
-- `097.png` small-phone: Settings › Permissions
+- `102.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. For the daily care reminder.: opened another app or Android's own screen
   - Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.: opened another app or Android's own screen
   - App permissions: did nothing on screen
-- `098.png` small-phone: Settings › Make it yours
+- `103.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today's care widget: opened another app or Android's own screen
   - Add the Quick Settings tile: did nothing on screen
-- `099.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+- `104.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `100.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+- `105.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-  - App colour: did nothing on screen
-- `101.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `106.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `107.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `102.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `108.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `103.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `109.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `104.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `110.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `105.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `111.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `106.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `112.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `107.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `113.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `108.png` small-phone: Settings › Accessibility
+- `114.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `109.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `115.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `110.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `116.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `111.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `117.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `112.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `118.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `113.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `119.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `114.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `120.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `115.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `121.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `116.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `122.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `117.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `123.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `118.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `124.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `119.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `125.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `120.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `126.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `121.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `127.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `122.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `128.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-  - Language and region: did nothing on screen
-- `123.png` small-phone: Settings › Format
+- `129.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `130.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `131.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `132.png` small-phone: Settings › Language and region › Format
   - Format: opened Format
-- `124.png` small-phone: Settings › Format › Units, Region default: Metric (over the page)
+- `133.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `125.png` small-phone: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `134.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `126.png` small-phone: Settings › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `127.png` small-phone: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `135.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `136.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `128.png` small-phone: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `137.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `129.png` small-phone: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `130.png` small-phone: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `138.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `139.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `131.png` small-phone: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `140.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `132.png` small-phone: Settings › Privacy and security
+- `141.png` small-phone: Settings › Format
+  - Format: opened Format
+- `142.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `133.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+- `143.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `134.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+- `144.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `135.png` small-phone: Settings › Privacy and security › Identify. 3 online
+- `145.png` small-phone: Settings › Privacy and security › Identify. 3 online
   - Identify. 3 online: opened Identify
-- `136.png` small-phone: Settings › Privacy and security › Diagnose. 1 online
+- `146.png` small-phone: Settings › Privacy and security › Diagnose. 1 online
   - Diagnose. 1 online: opened Diagnose
-- `137.png` small-phone: Settings › Privacy and security › Plant info and care. 2 online
+- `147.png` small-phone: Settings › Privacy and security › Plant info and care. 2 online
   - Plant info and care. 2 online: opened Plant info and care
-- `138.png` small-phone: Settings › Privacy and security › Safety. 1 online
+- `148.png` small-phone: Settings › Privacy and security › Safety. 1 online
   - Safety. 1 online: opened Safety
-- `139.png` small-phone: Settings › Privacy and security › Weather. 1 online
+- `149.png` small-phone: Settings › Privacy and security › Weather. 1 online
   - Weather. 1 online: opened Weather
-- `140.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+- `150.png` small-phone: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched (no change shown), then back
-- `141.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `151.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `142.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+- `152.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `143.png` small-phone: Settings › Privacy and security › Share privately (switched)
+- `153.png` small-phone: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `144.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+- `154.png` small-phone: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-  - Help: opened another app or Android's own screen
-- `145.png` small-phone: Settings › About
+  - Help: did nothing on screen
+- `155.png` small-phone: Settings › About
   - About: opened About
-- `146.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `156.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `147.png` small-phone: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `157.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
