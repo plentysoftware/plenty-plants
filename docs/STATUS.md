@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077`), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
+Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077`), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -22,6 +22,31 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077
 - **Fixed (`rust` 2e5f28d to 944823f; Plenty Core 2351949):** Android's Back skipped every screen's own Back (a form left without Save your changes?, a form's picker threw the whole form away, a Settings page left Settings, the bin left Settings, Compare skipped the plant, the light meter kept the sensor on); the bottom bar kept the old tab; the Water calculator and Repot checker were empty pages (now built, 0.20.4's maths in the engine with its numbers as tests); a recent scan reopened as an empty page (now its results) and holding it also opened it; chips on a spot's, a plant's and Diagnose's forms pushed the form wider than the screen; Diagnose didn't fill in a picked plant's light and watering; the Wishlist missed wishlist plants that aren't in a home; a long safety note was cut off; the progress chart's line missed its dots (Plenty Core's `LineChart`); Compare's dates sat at the screen's foot; a single reading showed "+0" (and "9 to 9 (+0)" in the report); Done today repeated the plant's name; "1 spots", "temperate"; the + menu opened at the top (now above the +).
 - **Checked again on the fixed builds (5d705c8, then 944823f; each a fresh install and a new takeover):** Android's Back on a changed spot form asks Save your changes?, on a Settings page and the bin it goes back to Settings, from Compare to the plant; the bottom bar follows; the Water calculator (18 cm, most leafy plants, medium light: about 810 ml every 8 days) and Repot checker (Monstera with two signs: Time to repot, next pot about 25 cm; I've repotted it logged with the new pot); the Wishlist with Peace lily; the + menu above the +; Homes and spots ("1 spot", "Temperate"); a spot's chips on two lines; Done today ("Repotted · by Sam"); the progress chart's line through its dots, no "+0" with one reading; Compare's dates under its photos; Diagnose filled in from Monstera (Indoors, Medium light, 7 days); a recent scan reopening and its hold asking Delete this scan?; a library plant's full safety note; delete with Undo; About shows App version 0.21.0 and Core version 0.19.1.
 - **Not checked, and why:** pressing the reminder's All done and Snooze till tomorrow (the buttons are in the notification shade, which is off limits, and Android won't let adb send the app's own button; the logic's tests cover what they do); the widget and its done buttons (placing it needs the home screen); real plants (no camera shots); Take a photo, Scan a pot label and Transfer's code (camera); Pl@ntNet and Plant.id (no keys of Declan's; the Pl@ntNet key on the phone was made up and its source left off); Help, Plenty Software and Send feedback (they open Declan's browser or mail); Plenty Connect, a mixed household with a 0.20.4 phone, Home Assistant sensors, Sync with another device and through a folder, Transfer (no server or second phone for a debug build); App lock with a PIN (no PINs entered); shading the light sensor (nothing on the phone may be touched); tablets and sideways.
+
+## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
+
+- **0.22.0 ready:** (runs below). Plenty Core at `main` 43bf3ad (0.32.0 content), VERSION_CODE 8. Not released and not on `main`: the main session releases.
+- **Plenty Core 0.32.0's list:** `Tapped::Move` and `Tapped::Open`; `sync_restoring`: Plants keeps its own round, which already ran the restore first; `tools/slint.sh`; `GPL-3.0-only`; photos only through `files::Pick::Image` (every image pick, and Your photos, which now takes one photo at a time: the photo picker gives one); `settings::App.export`. The privacy round: Share privately and plain names on every file shared (`going_out`), offline mode, a proxy, What this app sent, Is this app genuine?
+- **Phone click-through fixed:** the first plant's notification question comes over the plant's own page (it came before it); Add a home's climates give examples outside Australia. Left as designed (handover and the Standard): Today asks for a home first (Plants' homes and spots are its shape), Add by name's care-library list, the care schedule a new plant starts with (from the care library; Change it on the plant), the toxicity warning first on a toxic plant (Declan's safety rule); Join waits for Core 0.33.0.
+- **Alignment findings (part 2 §2) fixed:** the walk that stopped at Add a home (Core 0.31.x's walk) and a whole walk's time; 0.20.4's Kotlin `app/` and root Gradle files left `rust`: Household, Tour and Screens (release build) build the Rust app through `android/`'s `:app:checkDebug` / `:app:checkRelease` (`tools/build-rust.sh`).
+
+## Feature parity (0.22.0)
+
+Against 0.20.4 (Kotlin, `main` before the rewrite), the design handover and REWRITE.md.
+
+- [x] Homes, spots, plants, the family tree, the wishlist, cuttings, notes, photos; care rules (seasons, rain, hot days, soil sensors), Done, Skip, Snooze, Away
+- [x] The reminder with All done and Snooze; Identify (Iris on the phone, Pl@ntNet, Plant.id, your server, iNaturalist); Diagnose with the AI write-up and the follow-up; recent scans
+- [x] Tools: the water calculator, repot checker, pet and kid safety, Queensland weeds, pests, the veggie calendar, guides and the care library, soil sensors, the sitter note, pot labels, propagation, supplies
+- [x] Progress updates, the chart, Compare, the report PDF
+- [x] Your data (zip, spreadsheets, backups, Transfer, What's stored, the bin, the takeover); Sources and AI; the weather; shortcuts; App lock
+- [x] Wikipedia's summary under About this plant (0.20.4's; back in 0.22.0, fetched once per open while Wikipedia is on)
+- [x] Your own web pages as "Read on …" on a plant's page (0.20.4's chips; back in 0.22.0)
+- [ ] GBIF's family filling an empty family: the fetch is there (`outside::gbif`), not yet called; round 2
+- [ ] Identify's results with "Read on …": round 2 (the plant's page has them)
+- [ ] Share a home (Plenty Connect for the home and its plants, a phone nearby, as words): round 2; a plant shares alone
+- [ ] Share with some people: the household or only you (STATUS decision of 16 Dec, single people for part 3)
+- [ ] The light meter's 20-second Measure with a countdown, the middle 60% and "doesn't suit here": round 2; it averages the last minute
+- [ ] The Quick Settings tile's add request: Plenty Core has none yet (a Core item)
 
 ## Decisions made for Declan
 
