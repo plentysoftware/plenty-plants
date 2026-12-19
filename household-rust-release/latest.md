@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: de63239849801ddb7734daeb1395347e0e9fed2d
+- commit: dd8928acc9fc4f76b7b2af32f3c950a627a86941
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50394656450
-- time: 2026-12-18T22:16:48Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50446570027
+- time: 2026-12-19T05:26:56Z
 
 ## Errors
 ```
@@ -92,7 +92,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631369738.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797657085468.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -102,7 +102,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 3s
+BUILD SUCCESSFUL in 4m 16s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:r1pO_FwCrv2kd-qqqS0uRZlDLUhxPS9msk_R_jsYrdIlEASFCw", "dev_5IloojWw.", "removed", null], ["s1:OPJD_pwzUpkgbgJt9JtUJjN9jl7HRYZR1uCxdQ-5fNkBEq4d4iE", "dev_Tfrr0DOp.", "on", null], ["s1:xWAiWCMCYGp5saEFY-cJBKLVym4Y8zYQphV3Cc2qAxxIT5sHsvBG8O7IbuerY8FduMhuziDk", "dev__DV6xhlm.", "on", null]], "records": {"planthomes": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}, "plants": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}}}
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:r1pO_FwCrv2kd-qqqS0uRZlDLUhxPS9msk_R_jsYrdIlEASFCw", "dev_5IloojWw.", "removed", null], ["s1:OPJD_pwzUpkgbgJt9JtUJjN9jl7HRYZR1uCxdQ-5fNkBEq4d4iE", "dev_Tfrr0DOp.", "on", null], ["s1:xWAiWCMCYGp5saEFY-cJBKLVym4Y8zYQphV3Cc2qAxxIT5sHsvBG8O7IbuerY8FduMhuziDk", "dev__DV6xhlm.", "on", null]], "records": {"planthomes": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}, "plants": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}}}
 3 problems
 ```

@@ -116,14 +116,14 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:r1pO_FwCrv2kd-qqqS0uRZlDLUhxPS9msk_R_jsYrdIlEASFCw", "dev_5IloojWw.", "removed", null], ["s1:OPJD_pwzUpkgbgJt9JtUJjN9jl7HRYZR1uCxdQ-5fNkBEq4d4iE", "dev_Tfrr0DOp.", "on", null], ["s1:xWAiWCMCYGp5saEFY-cJBKLVym4Y8zYQphV3Cc2qAxxIT5sHsvBG8O7IbuerY8FduMhuziDk", "dev__DV6xhlm.", "on", null]], "records": {"planthomes": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}, "plants": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}}}
 
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
 
 ![reinstalled: first open 1](shots/026-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:l2Q_VtQCF2viVVo1FryGrvFFgrBH5Ez14cczmDKvYFPol4kh-g", "dev_nJGBY99G.", "removed", null], ["s1:RG_jW_0Thif9zXoB4GtgDroWLHrQwRHem5ExGCVZEgfaBUlhdYA", "dev_alPsVSYc.", "on", null], ["s1:djuhAa2zEm-ixKZwI1V3rR62SDZkNSCnocYATpljOEkRkbB2txVeKH3z-DczLOA2WJwBU_IQ", "dev_0kcvGtHu.", "on", null]], "records": {"planthomes": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}, "plants": {"dev_alPsVSYc.": 1, "dev_nJGBY99G.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:r1pO_FwCrv2kd-qqqS0uRZlDLUhxPS9msk_R_jsYrdIlEASFCw", "dev_5IloojWw.", "removed", null], ["s1:OPJD_pwzUpkgbgJt9JtUJjN9jl7HRYZR1uCxdQ-5fNkBEq4d4iE", "dev_Tfrr0DOp.", "on", null], ["s1:xWAiWCMCYGp5saEFY-cJBKLVym4Y8zYQphV3Cc2qAxxIT5sHsvBG8O7IbuerY8FduMhuziDk", "dev__DV6xhlm.", "on", null]], "records": {"planthomes": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}, "plants": {"dev_5IloojWw.": 1, "dev_Tfrr0DOp.": 1}}}
 
 ![reinstalled: main screen](shots/027-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -150,5 +150,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-XeYOif
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-NzDJM5
 ```
