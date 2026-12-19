@@ -1,15 +1,19 @@
 # screens-rust-sideways: success
 
-- commit: de63239849801ddb7734daeb1395347e0e9fed2d
+- commit: f51761065a0796cf082a8cffec8cf4b377e6b448
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50375306767
-- time: 2026-12-18T21:30:34Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50425304407
+- time: 2026-12-19T02:37:49Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+walk: sideways: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+walk: sideways: Settings › Homes and spots › Add a home
+walk: sideways: Settings › Homes and spots › Add a home › Town, Skip for now
 walk: sideways: Settings › Homes and spots › Add a home › Tropical
 walk: sideways: Settings › Homes and spots › Add a home › Subtropical
 walk: sideways: Settings › Homes and spots › Add a home › Temperate
@@ -18,6 +22,17 @@ walk: sideways: Settings › Homes and spots › Add a home › Arid
 walk: sideways: Settings › Homes and spots › Add a home › Cool
 walk: sideways: Settings › Homes and spots › Add a home › Show this home on Today
 walk: sideways: Settings › Plants and care
+walk: sideways: Settings › Plants and care › Follow the seasons
+walk: sideways: Settings › Plants and care › Follow the weather
+walk: sideways: Settings › Plants and care › Rain that counts as a watering, 6 mm
+walk: sideways: Settings › Plants and care › A hot day, 33°
+walk: sideways: Settings › Plants and care › Dogs
+walk: sideways: Settings › Plants and care › Cats
+walk: sideways: Settings › Plants and care › Young kids. Used for pet and kid safety warnings
+walk: sideways: Settings › Plants and care › Young kids
+walk: sideways: Settings › Plants and care › Who sees new plants, The household
+walk: sideways: Settings › Plants and care › Your name in the journal, Not set
+walk: sideways: Settings › Plants and care › Sort plants by, Needs care first
 walk: sideways: Settings › Sources and AI
 walk: sideways: Settings › Sources and AI › Identify. 4 on
 walk: sideways: Settings › Sources and AI › Identify. 4 on › On this phone
@@ -36,12 +51,10 @@ walk: sideways: Settings › Sources and AI › Plant info and care. 3 on › GB
 walk: sideways: Settings › Sources and AI › Plant info and care. 3 on › Add a source
 walk: sideways: Settings › Sources and AI › Plant info and care. 3 on › Change the order
 walk: sideways: Settings › Sources and AI › Safety. 3 on
-walk: sideways: Settings › Sources and AI › Safety. 3 on › Care library safety
-walk: sideways: Settings › Sources and AI › Safety. 3 on › ASPCA plant list
-walk: sideways: Settings › Sources and AI › Safety. 3 on › Queensland weeds
-walk: sideways: Settings › Sources and AI › Safety. 3 on › Add a source
-walk: sideways: Settings › Sources and AI › Safety. 3 on › Change the order
 walk: sideways: Settings › Sources and AI › Weather. 1 on
+walk: sideways: Settings › Sources and AI › Weather. 1 on › Open-Meteo
+walk: sideways: Settings › Sources and AI › Weather. 1 on › Add a source
+walk: sideways: Settings › Sources and AI › Weather. 1 on › Change the order
 walk: sideways: Settings › Sources and AI › AI write-ups. Off
 walk: sideways: Settings › Sources and AI › AI write-ups. Off › AI write-ups
 walk: sideways: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up
@@ -70,21 +83,6 @@ walk: sideways: Settings › Make it yours › Corners, Round
 walk: sideways: Settings › Make it yours › Spacing, Normal
 walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
-walk: sideways: Settings › Accessibility › Text size, Normal
-walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
-walk: sideways: Settings › Accessibility › Bold text
-walk: sideways: Settings › Accessibility › High contrast
-walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
-walk: sideways: Settings › Accessibility › Easier reading spacing
-walk: sideways: Settings › Accessibility › Show ticks on switches
-walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
-walk: sideways: Settings › Accessibility › Bigger buttons
-walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
-walk: sideways: Settings › Accessibility › No swiping
-walk: sideways: Settings › Accessibility › Less motion
-walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
-walk: sideways: Settings › Accessibility › Messages stay longer
-walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
 walk: sideways: Settings › Language and region › Language, English
 walk: sideways: Settings › Language and region › Region, As the phone: Australia
@@ -94,7 +92,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -111,10 +109,12 @@ walk: sideways: Settings › Privacy and security › Diagnose. 1 online › Pl@
 walk: sideways: Settings › Privacy and security › Diagnose. 1 online › Get a free key
 walk: sideways: Settings › Privacy and security › Plant info and care. 2 online
 walk: sideways: Settings › Privacy and security › Safety. 1 online
+walk: sideways: Settings › Privacy and security › Safety. 1 online › Care library safety
+walk: sideways: Settings › Privacy and security › Safety. 1 online › ASPCA plant list
+walk: sideways: Settings › Privacy and security › Safety. 1 online › Queensland weeds
+walk: sideways: Settings › Privacy and security › Safety. 1 online › Add a source
+walk: sideways: Settings › Privacy and security › Safety. 1 online › Change the order
 walk: sideways: Settings › Privacy and security › Weather. 1 online
-walk: sideways: Settings › Privacy and security › Weather. 1 online › Open-Meteo
-walk: sideways: Settings › Privacy and security › Weather. 1 online › Add a source
-walk: sideways: Settings › Privacy and security › Weather. 1 online › Change the order
 walk: sideways: Settings › Privacy and security › Offline mode
 walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
 walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-136 screenshots, 0 problems: out/report.md
+129 screenshots, 0 problems: out/report.md
 ```
