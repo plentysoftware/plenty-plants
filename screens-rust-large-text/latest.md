@@ -1,15 +1,24 @@
 # screens-rust-large-text: success
 
-- commit: de63239849801ddb7734daeb1395347e0e9fed2d
+- commit: f51761065a0796cf082a8cffec8cf4b377e6b448
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50375306767
-- time: 2026-12-18T21:42:01Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50425304407
+- time: 2026-12-19T02:41:17Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Share this home. With its plants
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Send to a phone nearby
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+walk: large-text: Settings › Homes and spots › Home. Bohle Plains, Queensland · 6 plants · 3 spots › Add a spot
+walk: large-text: Settings › Homes and spots › Add a home
+walk: large-text: Settings › Homes and spots › Add a home › Town, Skip for now
+walk: large-text: Settings › Homes and spots › Add a home › Tropical
 walk: large-text: Settings › Homes and spots › Add a home › Subtropical
 walk: large-text: Settings › Homes and spots › Add a home › Temperate
 walk: large-text: Settings › Homes and spots › Add a home › Arid
@@ -57,6 +66,9 @@ walk: large-text: Settings › Notifications › Away mode, Off
 walk: large-text: Settings › Notifications › Away mode, Off › Away until…, Pick a date
 walk: large-text: Settings › Notifications › Away mode, Off › Share a note for your plant sitter
 walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Notifications, Allowed. For the daily care reminder.
+walk: large-text: Settings › Permissions › Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.
+walk: large-text: Settings › Permissions › App permissions
 walk: large-text: Settings › Make it yours
 walk: large-text: Settings › Make it yours › Add the Today's care widget
 walk: large-text: Settings › Make it yours › Add the Quick Settings tile
@@ -87,31 +99,19 @@ walk: large-text: Settings › Accessibility › Messages stay longer. Short mes
 walk: large-text: Settings › Accessibility › Messages stay longer
 walk: large-text: Settings › Accessibility › Phone's accessibility settings
 walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
-walk: large-text: Settings › Format › Units, Region default: Metric
-walk: large-text: Settings › Format › Temperature, Region default: Celsius (°C)
-walk: large-text: Settings › Format › Currency, Region default: AUD
-walk: large-text: Settings › Format › Thousands marks, $1,234.00
-walk: large-text: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Format › Date format, Region default: 18/12/2026
-walk: large-text: Settings › Format › Time format, Region default: 12-hour
-walk: large-text: Settings › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Privacy and security
-walk: large-text: Settings › Privacy and security › App lock, Off
-walk: large-text: Settings › Privacy and security › Hide from screenshots
-walk: large-text: Settings › Privacy and security › Identify. 3 online
-walk: large-text: Settings › Privacy and security › Diagnose. 1 online
-walk: large-text: Settings › Privacy and security › Plant info and care. 2 online
-walk: large-text: Settings › Privacy and security › Safety. 1 online
-walk: large-text: Settings › Privacy and security › Weather. 1 online
-walk: large-text: Settings › Privacy and security › Weather. 1 online › Open-Meteo
-walk: large-text: Settings › Privacy and security › Weather. 1 online › Add a source
-walk: large-text: Settings › Privacy and security › Weather. 1 online › Change the order
-walk: large-text: Settings › Privacy and security › Offline mode
-walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
-walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
-walk: large-text: Settings › Privacy and security › Share privately
-walk: large-text: Settings › Privacy and security › Plain file names
 walk: large-text: Settings › Help
 walk: large-text: Settings › Help › How does Plants know when to water?
 walk: large-text: Settings › Help › How does Identify a plant work?
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-137 screenshots, 0 problems: out/report.md
+128 screenshots, 0 problems: out/report.md
 ```

@@ -189,111 +189,93 @@ The app's language: en-AU.
   - Away until…, Pick a date: opened a dialog
   - Share a note for your plant sitter: opened another app or Android's own screen
   - (came back to Settings, not Notifications)
-  - Permissions: did nothing on screen
-- `086.png` large-text: Settings › Make it yours
+- `086.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For the daily care reminder.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `087.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today's care widget: opened another app or Android's own screen
-- `087.png` large-text: Settings › Make it yours › Add the Quick Settings tile
+- `088.png` large-text: Settings › Make it yours › Add the Quick Settings tile
   - Add the Quick Settings tile: opened 
-- `088.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+- `089.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `089.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+- `090.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `090.png` large-text: Settings › Make it yours › App colour (a list of 10)
+- `091.png` large-text: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
   - Accent: did nothing on screen
-- `091.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `092.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `092.png` large-text: Settings › Make it yours › Home Assistant colour (over the page)
+- `093.png` large-text: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `093.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `094.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `094.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `095.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `095.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `096.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
   - Names under the tabs, Always: did nothing on screen
-- `096.png` large-text: Settings › Accessibility
+- `097.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `097.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `098.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `098.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `099.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `099.png` large-text: Settings › Accessibility › Bold text (switched)
+- `100.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `100.png` large-text: Settings › Accessibility › High contrast (switched)
+- `101.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `101.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `102.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `102.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `103.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `103.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `104.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `104.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `105.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `105.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `106.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `106.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `107.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `107.png` large-text: Settings › Accessibility › No swiping (switched)
+- `108.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `108.png` large-text: Settings › Accessibility › Less motion (switched)
+- `109.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `109.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `110.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `110.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `111.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-  - Language and region: did nothing on screen
-- `111.png` large-text: Settings › Format
+- `112.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `113.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `114.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `115.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `112.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+- `116.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `113.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `117.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `114.png` large-text: Settings › Format › Currency, Region default: AUD (over the page)
+- `118.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `115.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `119.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `116.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `120.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `117.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `118.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `121.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `122.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `119.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `123.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `120.png` large-text: Settings › Privacy and security
-  - Privacy and security: opened Privacy and security
-- `121.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `122.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `123.png` large-text: Settings › Privacy and security › Identify. 3 online
-  - Identify. 3 online: opened Identify
-  - Diagnose. 1 online: did nothing on screen
-- `124.png` large-text: Settings › Privacy and security › Plant info and care. 2 online
-  - Plant info and care. 2 online: opened Plant info and care
-- `125.png` large-text: Settings › Privacy and security › Safety. 1 online
-  - Safety. 1 online: opened Safety
-- `126.png` large-text: Settings › Privacy and security › Weather. 1 online
-  - Weather. 1 online: opened Weather
-- `127.png` large-text: Settings › Privacy and security › Weather. 1 online › Open-Meteo (switched)
-  - Open-Meteo: switched on, then back
-- `128.png` large-text: Settings › Privacy and security › Weather. 1 online › Add a source
-  - Add a source: opened Add a source
-- `129.png` large-text: Settings › Privacy and security › Weather. 1 online › Change the order (over the page)
-  - Change the order: opened a dialog
-- `130.png` large-text: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `131.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
-  - Use a proxy or Tor, Off: opened a dialog
-  - What this app sent. Nothing this month: did nothing on screen
-- `132.png` large-text: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
-- `133.png` large-text: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched on, then back
-- `134.png` large-text: Settings › Help
+- `124.png` large-text: Settings › Format
+  - Format: opened Format
+  - Privacy and security: did nothing on screen
+- `125.png` large-text: Settings › Help
   - Help: opened Help
   - How does Plants know when to water?: did nothing on screen
   - How does Identify a plant work?: did nothing on screen
@@ -303,11 +285,11 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `135.png` large-text: Settings › About
+- `126.png` large-text: Settings › About
   - About: opened About
-- `136.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `127.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `137.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+- `128.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
