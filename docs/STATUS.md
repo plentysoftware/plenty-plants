@@ -1,8 +1,16 @@
 # Plenty Plants: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-plants/releases/tag/v0.22.0 (pre-release, beta), from `main` dd8928a, Release run 50452833942 (its first attempt failed on Maven Central's 429 Too Many Requests; the re-run was green), on Plenty Core 0.33.0 (b75dbcd).
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50460411244 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50462046202 green; plentysoftware.org/apps/plants/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Version
 
-Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077`), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.22.0 (beta)** (19 Dec 2026, `v0.22.0 at dd8928a`), on Plenty Core 0.33.0 (above). Before it: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 0867077`), on `main` and `rust`, VERSION_CODE 7 (APKs 71, 72, 73), on **Plenty Core 0.20.0** (31c14cd, Plants' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 

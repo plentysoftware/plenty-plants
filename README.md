@@ -391,7 +391,7 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-plants/iss
 
 ## Build
 
-From 0.21.0 Plenty Plants is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with Slint for its screens (branch `rust` until it's released). The Build workflow (`.github/workflows/build.yml`) is the recipe:
+From 0.21.0 Plenty Plants is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with Slint for its screens (branch `rust`, released to `main`). The Build workflow (`.github/workflows/build.yml`) is the recipe:
 
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-plants
