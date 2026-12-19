@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: de63239849801ddb7734daeb1395347e0e9fed2d
+- commit: dd8928acc9fc4f76b7b2af32f3c950a627a86941
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50394656450
-- time: 2026-12-18T22:17:20Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50446570027
+- time: 2026-12-19T05:24:40Z
 
 ## Errors
 ```
@@ -74,7 +74,7 @@ w: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631208319.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797656920000.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -84,7 +84,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 33s
+BUILD SUCCESSFUL in 1m 46s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
@@ -128,6 +128,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:8a0YUjk7TvNCmn0hEQRltbvlxE2LzIhYGlbBZt8Xu5YZMt9o8A", "dev_k1CUai2y.", "removed", null], ["s1:_JgV9zHcnKKddyRYeGNPGcKY0tgkf5mKh6YdpoOiPc1rpYVm7pc", "dev_1VSt2OuF.", "on", null]], "records": {"planthomes": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}, "plants": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:r-r9WfJV46-57d9sSgpgx3lbKvm09w5I5cSqUen5vWW0FNpgeQ", "dev_1W17f3Y4.", "removed", null], ["s1:SrWHB3bWxoYrbuOl6TY3a-eRmo-bgqSlszsDSKB8ARVioYVli28", "dev_5rYofXJz.", "on", null]], "records": {"planthomes": {"dev_1W17f3Y4.": 1, "dev_5rYofXJz.": 1}, "plants": {"dev_1W17f3Y4.": 1, "dev_5rYofXJz.": 1}}}
 3 problems
 ```

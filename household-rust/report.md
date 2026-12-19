@@ -183,7 +183,7 @@ Settings > Backups > Keep, The newest 7 > The newest 2
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:8a0YUjk7TvNCmn0hEQRltbvlxE2LzIhYGlbBZt8Xu5YZMt9o8A", "dev_k1CUai2y.", "removed", null], ["s1:_JgV9zHcnKKddyRYeGNPGcKY0tgkf5mKh6YdpoOiPc1rpYVm7pc", "dev_1VSt2OuF.", "on", null]], "records": {"planthomes": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}, "plants": {"dev_1VSt2OuF.": 1, "dev_k1CUai2y.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:r-r9WfJV46-57d9sSgpgx3lbKvm09w5I5cSqUen5vWW0FNpgeQ", "dev_1W17f3Y4.", "removed", null], ["s1:SrWHB3bWxoYrbuOl6TY3a-eRmo-bgqSlszsDSKB8ARVioYVli28", "dev_5rYofXJz.", "on", null]], "records": {"planthomes": {"dev_1W17f3Y4.": 1, "dev_5rYofXJz.": 1}, "plants": {"dev_1W17f3Y4.": 1, "dev_5rYofXJz.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -201,5 +201,5 @@ Settings > Backups > Keep, The newest 7 > The newest 2
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-nIvrVx
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-k95PPv
 ```
