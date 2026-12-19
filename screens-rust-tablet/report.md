@@ -251,9 +251,9 @@ The app's language: en-AU.
   - Home Assistant colour: opened a dialog
 - `115.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-  - Corners, Round: did nothing on screen
-- `116.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
+- `116.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
 - `117.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
 - `118.png` tablet: Settings › Accessibility
@@ -305,8 +305,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `141.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `142.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `142.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
 - `143.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `144.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
