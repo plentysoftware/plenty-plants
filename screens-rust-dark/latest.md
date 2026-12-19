@@ -1,9 +1,9 @@
 # screens-rust-dark: success
 
-- commit: de63239849801ddb7734daeb1395347e0e9fed2d
+- commit: f51761065a0796cf082a8cffec8cf4b377e6b448
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50375306767
-- time: 2026-12-18T23:04:44Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50425304407
+- time: 2026-12-19T02:39:05Z
 
 ## Errors
 ```
@@ -95,7 +95,7 @@ walk: dark: Settings › Language and region › Format › Temperature, Region 
 walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
 walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Format
