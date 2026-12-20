@@ -1,0 +1,361 @@
+# Screens check: org.plentysoftware.plants.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## tablet
+
+- `001.png` tablet: first open 1
+- `002.png` tablet: first open 2
+- `003.png` tablet: first open 3
+- `004.png` tablet: first open 4
+- `005.png` tablet: first open 5
+- `006.png` tablet: Join Plenty Connect
+- `007.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `008.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `009.png` tablet: main screen
+- `010.png` tablet: the Plants tab
+  - Plants tab: pictured
+- `011.png` tablet: the Scan tab
+  - Scan tab: pictured
+- `012.png` tablet: the Tools tab
+  - Tools tab: pictured
+- `013.png` tablet: Settings
+- `014.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `015.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `016.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `017.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `018.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `019.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `020.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `021.png` tablet: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `022.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `023.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `024.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `025.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: did nothing on screen
+  - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
+  - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
+  - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
+  - Care journal as CSV. One row an entry, for a spreadsheet: opened another app or Android's own screen
+- `026.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `027.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `028.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `029.png` tablet: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `030.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `031.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `032.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `033.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `034.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `035.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `036.png` tablet: Settings › Homes and spots
+  - Homes and spots: opened Homes and spots
+- `037.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots
+  - Home. Canberra, Queensland · 6 plants · 3 spots: opened Home
+- `038.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+  - Edit this home. Name, town, climate: opened Edit a home
+- `039.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Share this home. With its plants (over the page)
+  - Share this home. With its plants: changed the page
+- `040.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Send to a phone nearby (over the page)
+  - Send to a phone nearby: opened a dialog
+- `041.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+  - Lounge. Bright, indirect · 3,200 lux: opened Edit a spot
+- `042.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+  - Bedroom. Medium light: opened Edit a spot
+- `043.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+  - Back patio. Full sun · Outdoors: opened Edit a spot
+- `044.png` tablet: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Add a spot
+  - Add a spot: opened Add a spot
+- `045.png` tablet: Settings › Homes and spots › Add a home
+  - Add a home: opened Add a home
+- `046.png` tablet: Settings › Homes and spots › Add a home › Town, Skip for now (over the page)
+  - Town, Skip for now: opened a dialog
+- `047.png` tablet: Settings › Homes and spots › Add a home › Tropical (switched)
+  - Tropical: switched on, then back
+- `048.png` tablet: Settings › Homes and spots › Add a home › Subtropical (switched)
+  - Subtropical: switched on, then back
+- `049.png` tablet: Settings › Homes and spots › Add a home › Temperate (switched)
+  - Temperate: switched (no change shown), then back
+- `050.png` tablet: Settings › Homes and spots › Add a home › Arid (switched)
+  - Arid: switched on, then back
+- `051.png` tablet: Settings › Homes and spots › Add a home › Cool (switched)
+  - Cool: switched on, then back
+- `052.png` tablet: Settings › Homes and spots › Add a home › Show this home on Today (switched)
+  - Show this home on Today: switched on, then back
+- `053.png` tablet: Settings › Homes and spots › Add a home › Add (over the page)
+  - Add: changed the page
+- `054.png` tablet: Settings › Plants and care
+  - Plants and care: opened Plants and care
+- `055.png` tablet: Settings › Plants and care › Follow the seasons (switched)
+  - Follow the seasons: switched on, then back
+- `056.png` tablet: Settings › Plants and care › Follow the weather (switched)
+  - Follow the weather: switched on, then back
+- `057.png` tablet: Settings › Plants and care › Rain that counts as a watering, 6 mm (over the page)
+  - Rain that counts as a watering, 6 mm: opened a dialog
+- `058.png` tablet: Settings › Plants and care › A hot day, 33° (over the page)
+  - A hot day, 33°: opened a dialog
+- `059.png` tablet: Settings › Plants and care › Dogs (switched)
+  - Dogs: switched on, then back
+- `060.png` tablet: Settings › Plants and care › Cats (switched)
+  - Cats: switched on, then back
+- `061.png` tablet: Settings › Plants and care › Young kids. Used for pet and kid safety warnings (switched)
+  - Young kids. Used for pet and kid safety warnings: switched on, then back
+- `062.png` tablet: Settings › Plants and care › Young kids (switched)
+  - Young kids: switched on, then back
+- `063.png` tablet: Settings › Plants and care › Who sees new plants, The household (over the page)
+  - Who sees new plants, The household: opened a dialog
+- `064.png` tablet: Settings › Plants and care › Your name in the journal, Not set (over the page)
+  - Your name in the journal, Not set: opened a dialog
+- `065.png` tablet: Settings › Plants and care › Sort plants by, Needs care first (over the page)
+  - Sort plants by, Needs care first: opened a dialog
+- `066.png` tablet: Settings › Sources and AI
+  - Sources and AI: opened Sources and AI
+- `067.png` tablet: Settings › Sources and AI › Identify. 4 on
+  - Identify. 4 on: opened Identify
+- `068.png` tablet: Settings › Sources and AI › Identify. 4 on › On this phone (switched)
+  - On this phone: switched on, then back
+- `069.png` tablet: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `070.png` tablet: Settings › Sources and AI › Identify. 4 on › Pl@ntNet (switched)
+  - Pl@ntNet: switched on, then back
+- `071.png` tablet: Settings › Sources and AI › Identify. 4 on › iNaturalist (switched)
+  - iNaturalist: switched on, then back
+- `072.png` tablet: Settings › Sources and AI › Identify. 4 on › Add a source
+  - Add a source: opened Add a source
+- `073.png` tablet: Settings › Sources and AI › Identify. 4 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `074.png` tablet: Settings › Sources and AI › Identify. 4 on › Pl@ntNet key, Not set (over the page)
+  - Pl@ntNet key, Not set: opened a dialog
+  - Get a free key: opened another app or Android's own screen
+- `075.png` tablet: Settings › Sources and AI › Diagnose. 2 on
+  - Diagnose. 2 on: opened Diagnose
+- `076.png` tablet: Settings › Sources and AI › Diagnose. 2 on › Plant checker (switched)
+  - Plant checker: switched on, then back
+- `077.png` tablet: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet diseases (switched)
+  - Pl@ntNet diseases: switched on, then back
+- `078.png` tablet: Settings › Sources and AI › Diagnose. 2 on › Add a source
+  - Add a source: opened Add a source
+- `079.png` tablet: Settings › Sources and AI › Diagnose. 2 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `080.png` tablet: Settings › Sources and AI › Diagnose. 2 on › Pl@ntNet key, Not set (over the page)
+  - Pl@ntNet key, Not set: opened a dialog
+  - Get a free key: opened another app or Android's own screen
+- `081.png` tablet: Settings › Sources and AI › Plant info and care. 3 on
+  - Plant info and care. 3 on: opened Plant info and care
+- `082.png` tablet: Settings › Sources and AI › Plant info and care. 3 on › Care library (switched)
+  - Care library: switched on, then back
+- `083.png` tablet: Settings › Sources and AI › Plant info and care. 3 on › Wikipedia (switched)
+  - Wikipedia: switched on, then back
+- `084.png` tablet: Settings › Sources and AI › Plant info and care. 3 on › GBIF (switched)
+  - GBIF: switched on, then back
+- `085.png` tablet: Settings › Sources and AI › Plant info and care. 3 on › Add a source
+  - Add a source: opened Add a source
+- `086.png` tablet: Settings › Sources and AI › Plant info and care. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `087.png` tablet: Settings › Sources and AI › Safety. 3 on
+  - Safety. 3 on: opened Safety
+- `088.png` tablet: Settings › Sources and AI › Safety. 3 on › Care library safety (switched)
+  - Care library safety: switched on, then back
+- `089.png` tablet: Settings › Sources and AI › Safety. 3 on › ASPCA plant list (switched)
+  - ASPCA plant list: switched on, then back
+- `090.png` tablet: Settings › Sources and AI › Safety. 3 on › Queensland weeds (switched)
+  - Queensland weeds: switched on, then back
+- `091.png` tablet: Settings › Sources and AI › Safety. 3 on › Add a source
+  - Add a source: opened Add a source
+- `092.png` tablet: Settings › Sources and AI › Safety. 3 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `093.png` tablet: Settings › Sources and AI › Weather. 1 on
+  - Weather. 1 on: opened Weather
+- `094.png` tablet: Settings › Sources and AI › Weather. 1 on › Open-Meteo (switched)
+  - Open-Meteo: switched on, then back
+- `095.png` tablet: Settings › Sources and AI › Weather. 1 on › Add a source
+  - Add a source: opened Add a source
+- `096.png` tablet: Settings › Sources and AI › Weather. 1 on › Change the order (over the page)
+  - Change the order: opened a dialog
+- `097.png` tablet: Settings › Sources and AI › AI write-ups. Off
+  - AI write-ups. Off: opened AI write-ups
+- `098.png` tablet: Settings › Sources and AI › AI write-ups. Off › AI write-ups (switched)
+  - AI write-ups: switched on, then back
+- `099.png` tablet: Settings › Sources and AI › AI write-ups. Off › Which AI, Not set up (over the page)
+  - Which AI, Not set up: opened a dialog
+- `100.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `101.png` tablet: Settings › Notifications › Daily reminder. What needs watering and care today (switched)
+  - Daily reminder. What needs watering and care today: switched on, then back
+- `102.png` tablet: Settings › Notifications › Daily reminder (switched)
+  - Daily reminder: switched on, then back
+- `103.png` tablet: Settings › Notifications › Time, 7 am (a list of 9)
+  - Time, 7 am: opened a list of 9 choices
+- `104.png` tablet: Settings › Notifications › Away mode, Off
+  - Away mode, Off: opened Away mode
+- `105.png` tablet: Settings › Notifications › Away mode, Off › Away until…, Pick a date (over the page)
+  - Away until…, Pick a date: opened a dialog
+  - Share a note for your plant sitter: opened another app or Android's own screen
+  - (came back to Settings, not Notifications)
+- `106.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For the daily care reminder.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan a pot label or a Transfer code. Photos go through your camera app.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `107.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today's care widget: opened another app or Android's own screen
+- `108.png` tablet: Settings › Make it yours › Add the Quick Settings tile
+  - Add the Quick Settings tile: opened 
+  - Add the Today's care widget: opened another app or Android's own screen
+  - (came back to Make it yours, not )
+- `109.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `110.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `111.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `112.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `113.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `114.png` tablet: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `115.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `116.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `117.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `118.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `119.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `120.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `121.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `122.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `123.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `124.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `125.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `126.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `127.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `128.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `129.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `130.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `131.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `132.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `133.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `134.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `135.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+  - Region, As the phone: Australia: opened a list of 13 choices
+- `136.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `137.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `138.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `139.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+  - Currency, Region default: AUD: opened a list of 13 choices
+- `140.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `141.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `142.png` tablet: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
+  - Date format, Region default: 20/12/2026: opened a list of 9 choices
+- `143.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `144.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `145.png` tablet: Settings › Format
+  - Format: opened Format
+- `146.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `147.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `148.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `149.png` tablet: Settings › Privacy and security › Identify. 3 online
+  - Identify. 3 online: opened Identify
+- `150.png` tablet: Settings › Privacy and security › Diagnose. 1 online
+  - Diagnose. 1 online: opened Diagnose
+- `151.png` tablet: Settings › Privacy and security › Plant info and care. 2 online
+  - Plant info and care. 2 online: opened Plant info and care
+- `152.png` tablet: Settings › Privacy and security › Safety. 1 online
+  - Safety. 1 online: opened Safety
+- `153.png` tablet: Settings › Privacy and security › Weather. 1 online
+  - Weather. 1 online: opened Weather
+- `154.png` tablet: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `155.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+  - What this app sent. Nothing this month: did nothing on screen
+- `156.png` tablet: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `157.png` tablet: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `158.png` tablet: Settings › Help
+  - Help: opened Help
+  - How does Plants know when to water?: did nothing on screen
+  - How does Identify a plant work?: did nothing on screen
+  - Is my plant safe for pets and kids?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `159.png` tablet: Settings › About
+  - About: opened About
+- `160.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `161.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
