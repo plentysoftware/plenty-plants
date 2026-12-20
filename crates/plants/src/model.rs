@@ -238,7 +238,7 @@ pub struct Home {
     pub id: String,
     /// Its name.
     pub name: String,
-    /// The town it's in, as picked from the place search ("Canberra, Queensland").
+    /// The town it's in, as picked from the place search ("Canberra, Australian Capital Territory").
     pub place: String,
     /// Latitude (0 with `lon` 0: no town yet).
     pub lat: f64,
@@ -1163,7 +1163,7 @@ mod tests {
 
     #[test]
     fn climate_guess() {
-        assert_eq!(Climate::guess(-19.3), Climate::Tropical); // Canberra
+        assert_eq!(Climate::guess(-16.9), Climate::Tropical); // Cairns
         assert_eq!(Climate::guess(-27.5), Climate::Subtropical); // Brisbane
         assert_eq!(Climate::guess(-37.8), Climate::Temperate); // Melbourne
         assert_eq!(Climate::guess(-42.9), Climate::Cool); // Hobart
