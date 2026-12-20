@@ -413,7 +413,7 @@ pub(crate) const CLIMATES: [(&str, &str, &str); 5] = [
     (
         "tropical",
         "Tropical",
-        "Wet and dry seasons (Canberra, Cairns, Darwin, Singapore): the dry season is the cool one.",
+        "Wet and dry seasons (Cairns, Darwin, Singapore): the dry season is the cool one.",
     ),
     (
         "subtropical",

@@ -230,7 +230,7 @@ pub struct Place {
 }
 
 impl Place {
-    /// "Canberra, Queensland".
+    /// "Canberra, Australian Capital Territory".
     pub fn label(&self) -> String {
         [self.name.as_str(), self.region.as_str()]
             .iter()
@@ -337,12 +337,12 @@ mod tests {
             "https://geocoding-api.open-meteo.com/v1/search?name=Canberra&count=10&language=en&format=json"
         );
         let p = read_search(
-            r#"{"results":[{"name":"Canberra","admin1":"Queensland","country":"Australia","latitude":-35.23,"longitude":149.2}]}"#,
+            r#"{"results":[{"name":"Canberra","admin1":"Australian Capital Territory","country":"Australia","latitude":-35.23,"longitude":149.2}]}"#,
         );
-        assert_eq!(p[0].label(), "Canberra, Queensland");
+        assert_eq!(p[0].label(), "Canberra, Australian Capital Territory");
         let mut h = Home::new("h", "Home", 0);
         p[0].apply_to(&mut h);
-        assert_eq!(h.climate, "tropical");
+        assert_eq!(h.climate, "temperate");
         assert!(h.has_place());
     }
 }
