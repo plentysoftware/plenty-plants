@@ -13,7 +13,7 @@
 //!
 //! ```
 //! use plants::model::{Climate, Light};
-//! assert_eq!(Climate::guess(-19.3), Climate::Tropical);
+//! assert_eq!(Climate::guess(-16.9), Climate::Tropical); // Cairns
 //! assert_eq!(Light::of_lux(1800), Light::Medium);
 //! ```
 
