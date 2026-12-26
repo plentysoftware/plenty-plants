@@ -24,7 +24,8 @@ android {
     // the plant identifier (Iris 9 by Bruno Paiva, CC BY 4.0) is fetched into src/main/assets by the build, converted
     // to ONNX and checked against its pinned SHA-256 (tools/iris-model.sh); never kept in the repo (read whole through
     // Android's AssetManager: files::asset in plenty-shell)
-    // releases are signed with the Plenty Apps key (alias plenty-maps, as 0.20.4), in GitHub Actions only (its secrets)
+    // releases are built unsigned, and signed afterwards in the release's own sign job (.github/workflows/release.yml:
+    // the Plenty Apps key only ever in that job and the plenty-release environment)
     signingConfigs {
         // debug builds (GitHub's and any computer's) signed with one key kept here, so each new debug build installs
         // over the last on the test phone (each GitHub runner made its own key, and Android refused the update). A
@@ -34,12 +35,6 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
-        }
-        create("release") {
-            System.getenv("SIGNING_STORE_FILE")?.let { storeFile = file(it) }
-            storePassword = System.getenv("SIGNING_STORE_PASSWORD")
-            keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-            keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
         }
     }
     packaging { jniLibs { useLegacyPackaging = false } }
@@ -57,13 +52,12 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
-        // releases are built and signed with the Plenty Apps key in GitHub Actions only
+        // releases are built unsigned here, and signed in the release's own sign job
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             // plenty-shell's classes are reached from Rust by name (the light sensor's PlentySensor among them)
             proguardFiles("proguard-rules.pro")
-            if (System.getenv("SIGNING_STORE_FILE") != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 }
