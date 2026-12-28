@@ -1,15 +1,47 @@
-# screens: success
+# screens: cancelled
 
-- commit: 2433e02b3a4dbcd77becd585fbb32602a04e95df
+- commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50601989050
-- time: 2026-12-20T09:39:24Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165567
+- time: 2026-12-28T06:45:55Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Recycle bin › Cancel
+walk: normal: Settings › Homes and spots
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Share this home. With its plants
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Send to a phone nearby
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Bedroom. Medium light
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
+walk: normal: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Add a spot
+walk: normal: Settings › Homes and spots › Add a home
+walk: normal: Settings › Homes and spots › Add a home › Town, Skip for now
+walk: normal: Settings › Homes and spots › Add a home › Tropical
+walk: normal: Settings › Homes and spots › Add a home › Subtropical
+walk: normal: Settings › Homes and spots › Add a home › Temperate
+walk: normal: Settings › Homes and spots › Add a home › Arid
+walk: normal: Settings › Homes and spots › Add a home › Cool
+walk: normal: Settings › Homes and spots › Add a home › Show this home on Today
+walk: normal: Settings › Homes and spots › Add a home › Add
+walk: normal: Settings › Plants and care
+walk: normal: Settings › Plants and care › Follow the seasons
+walk: normal: Settings › Plants and care › Follow the weather
+walk: normal: Settings › Plants and care › Rain that counts as a watering, 6 mm
+walk: normal: Settings › Plants and care › A hot day, 33°
+walk: normal: Settings › Plants and care › Dogs
+walk: normal: Settings › Plants and care › Cats
+walk: normal: Settings › Plants and care › Young kids. Used for pet and kid safety warnings
+walk: normal: Settings › Plants and care › Young kids
+walk: normal: Settings › Plants and care › Who sees new plants, The household
+walk: normal: Settings › Plants and care › Your name in the journal, Not set
+walk: normal: Settings › Plants and care › Sort plants by, Needs care first
 walk: normal: Settings › Sources and AI
 walk: normal: Settings › Sources and AI › Identify. 4 on
 walk: normal: Settings › Sources and AI › Identify. 4 on › On this phone
@@ -95,39 +127,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 20/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 28/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
-walk: normal: Settings › Format
-walk: normal: Settings › Privacy and security
-walk: normal: Settings › Privacy and security › App lock, Off
-walk: normal: Settings › Privacy and security › Hide from screenshots
-walk: normal: Settings › Privacy and security › Identify. 3 online
-walk: normal: Settings › Privacy and security › Diagnose. 1 online
-walk: normal: Settings › Privacy and security › Plant info and care. 2 online
-walk: normal: Settings › Privacy and security › Safety. 1 online
-walk: normal: Settings › Privacy and security › Weather. 1 online
-walk: normal: Settings › Privacy and security › Offline mode
-walk: normal: Settings › Privacy and security › Use a proxy or Tor, Off
-walk: normal: Settings › Privacy and security › What this app sent. Nothing this month
-walk: normal: Settings › Privacy and security › Share privately
-walk: normal: Settings › Privacy and security › Plain file names
-walk: normal: Settings › Help
-walk: normal: Settings › Help › How does Plants know when to water?
-walk: normal: Settings › Help › How does Identify a plant work?
-walk: normal: Settings › Help › Is my plant safe for pets and kids?
-walk: normal: Settings › Help › Is it really free? What's the catch?
-walk: normal: Settings › Help › Do I need a server or an account?
-walk: normal: Settings › Help › How do I keep my things safe?
-walk: normal: Settings › Help › How do I get updates?
-walk: normal: Settings › Help › More help on the web
-walk: normal: Settings › About
-walk: normal: Settings › About › App version, 0.22.0
-walk: normal: Settings › About › Core version, 0.33.0
-walk: normal: Settings › About › Made by, Plenty Software
-walk: normal: Settings › About › What's new
-walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: normal: Settings › About › Privacy
-walk: normal: Settings › Plenty Software
-159 screenshots, 0 problems: out/report.md
 ```
