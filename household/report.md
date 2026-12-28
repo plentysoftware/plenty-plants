@@ -2,9 +2,10 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Your data > Choose what to export**
-- Nothing happened after tapping **Settings > Your data > Choose what to import**
-- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
+- The Plenty Connect app didn't join the test household
+- Fresh install: 2 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
+- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
 - screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -15,10 +16,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 - screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 
-![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
-Plenty Connect app: joined
-
-- the Plenty Connect app joined the test household
+![Plenty Connect app: didn't join](shots/001-plenty-connect-app-didn-t-join.png)  
+Plenty Connect app: didn't join
 
 
 ## light
@@ -83,107 +82,32 @@ Settings > Plenty Connect > Join Plenty Connect
 
 - Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/019-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
+![Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect](shots/019-settings-plenty-connect-join-plenty-connect-yes-use-plenty-c.png)  
+Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect
 
-- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
-
-- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
-
-![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/020-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
-Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
-
-- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
-
-![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/021-settings-plenty-connect-join-plenty-connect-join-changed.png)  
-Settings > Plenty Connect > Join Plenty Connect > Join (changed)
-
-![Settings > Other ways to sync](shots/022-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with another device, Off](shots/023-settings-other-ways-to-sync-sync-with-another-device-off.png)  
-Settings > Other ways to sync > Sync with another device, Off
-
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-
-![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/024-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
-Settings > Other ways to sync > Sync with another device, Off > Pair a device
-
-- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/025-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-
-- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
-
-- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
-
-![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)](shots/026-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
-Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)
-
-![Settings > Your data](shots/027-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-- Settings > Your data > Choose what to export: **nothing happened**
-
-- Settings > Your data > Choose what to import: **nothing happened**
-
-![Settings > Your data > Transfer between devices](shots/028-settings-your-data-transfer-between-devices.png)  
-Settings > Your data > Transfer between devices
-
-- Settings > Your data > Transfer between devices: opened a new screen
-
-- Settings > Your data > Transfer between devices > Save to a folder: changed something on the page
-
-![Settings > Your data > Transfer between devices > Save to a folder (changed)](shots/029-settings-your-data-transfer-between-devices-save-to-a-folder.png)  
-Settings > Your data > Transfer between devices > Save to a folder (changed)
-
-- Settings > Your data > Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > Plants as CSV. One row a plant, for a spreadsheet: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > Care journal as CSV. One row an entry, for a spreadsheet: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > What's stored: changed something on the page
-
-![Settings > Your data > What's stored (changed)](shots/030-settings-your-data-what-s-stored-changed.png)  
-Settings > Your data > What's stored (changed)
-
-![Settings > Backups](shots/031-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
-
-- Settings > Backups > How often, Off: changed something on the page
-
-![Settings > Backups > How often, Off (changed)](shots/032-settings-backups-how-often-off-changed.png)  
-Settings > Backups > How often, Off (changed)
-
-![Settings > Backups > Keep, The newest 7](shots/033-settings-backups-keep-the-newest-7.png)  
-Settings > Backups > Keep, The newest 7
-
-- Settings > Backups > Keep, The newest 7: opened a new screen
-
-![Settings > Backups > Keep, The newest 7 > The newest 2](shots/034-settings-backups-keep-the-newest-7-the-newest-2.png)  
-Settings > Backups > Keep, The newest 7 > The newest 2
-
-- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:iuMhROM5EnPlbyjBLiPA_ycTMJ_90pqcQH5Y2DCDLpYxgVKrjA", "dev_A9Uh3mBB.", "removed", null], ["s1:bSqWiev87C2D-d2rYRRf4w_NaaKY8zr-JUZsuvEF4TXOLOaFoq0", "dev_VGlV-HUy.", "on", null]], "records": {"planthomes": {"dev_A9Uh3mBB.": 1, "dev_VGlV-HUy.": 1}, "plants": {"dev_A9Uh3mBB.": 1, "dev_VGlV-HUy.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:LbmUlNgoT-IIobDPdTvXWMRl0nuuaSpoGYj9N_wptS_ztyO2RA", "dev_eyg8c0Ji.", "removed", null], ["s1:hVh03CAY1RhIjaRtHuV1J8Wqr-RJFc4NrVxz6bEfmrdsfVvcQx4", "dev_zYTPCXyL.", "on", null], ["s1:k6VCdxFOS_pGu6gL08QC_oTmyuwbbmYhvAU3JADr0zG0qWTCqBpgOhGqxtFuVrButY7pI3HF", "dev_MFEUnyV2.", "on", null]], "records": {"planthomes": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}, "plants": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}}}
+
+- screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
+
+![reinstalled: first open 1](shots/020-reinstalled-first-open-1.png)  
+reinstalled: first open 1
+
+- uninstalled and installed again: {"devices": [["s1:LbmUlNgoT-IIobDPdTvXWMRl0nuuaSpoGYj9N_wptS_ztyO2RA", "dev_eyg8c0Ji.", "removed", null], ["s1:hVh03CAY1RhIjaRtHuV1J8Wqr-RJFc4NrVxz6bEfmrdsfVvcQx4", "dev_zYTPCXyL.", "on", null], ["s1:k6VCdxFOS_pGu6gL08QC_oTmyuwbbmYhvAU3JADr0zG0qWTCqBpgOhGqxtFuVrButY7pI3HF", "dev_MFEUnyV2.", "on", null]], "records": {"planthomes": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}, "plants": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}}}
+
+![reinstalled: main screen](shots/021-reinstalled-main-screen.png)  
+reinstalled: main screen
+
+![Plenty Connect page](shots/022-plenty-connect-page.png)  
+Plenty Connect page
+
+![Plenty Connect page: no Disconnect this app](shots/023-plenty-connect-page-no-disconnect-this-app.png)  
+Plenty Connect page: no Disconnect this app
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -201,5 +125,5 @@ Settings > Backups > Keep, The newest 7 > The newest 2
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-CQOVJF
+Plenty Connect 0.35.5 on port 8787, data in /data
 ```
