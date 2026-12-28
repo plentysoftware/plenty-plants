@@ -1,15 +1,18 @@
-# screens-tablet: success
+# screens-tablet: cancelled
 
-- commit: 2433e02b3a4dbcd77becd585fbb32602a04e95df
+- commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/50601989050
-- time: 2026-12-20T09:36:16Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165567
+- time: 2026-12-28T06:46:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Plants and care › Your name in the journal, Not set
+walk: tablet: Settings › Plants and care › Sort plants by, Needs care first
+walk: tablet: Settings › Sources and AI
 walk: tablet: Settings › Sources and AI › Identify. 4 on
 walk: tablet: Settings › Sources and AI › Identify. 4 on › On this phone
 walk: tablet: Settings › Sources and AI › Identify. 4 on › Your Plenty Connect server
@@ -95,7 +98,7 @@ walk: tablet: Settings › Language and region › Format › Temperature, Regio
 walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
 walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Language and region › Format › Date format, Region default: 20/12/2026
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 28/12/2026
 walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Format
@@ -127,7 +130,4 @@ walk: tablet: Settings › About › Core version, 0.33.0
 walk: tablet: Settings › About › Made by, Plenty Software
 walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: tablet: Settings › About › Privacy
-walk: tablet: Settings › Plenty Software
-161 screenshots, 0 problems: out/report.md
 ```
