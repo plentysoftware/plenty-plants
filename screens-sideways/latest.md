@@ -1,30 +1,15 @@
-# screens-sideways: cancelled
+# screens-sideways: success
 
 - commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165567
-- time: 2026-12-28T06:45:56Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52526749183
+- time: 2026-12-29T14:08:06Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: sideways: Settings › Your data
-walk: sideways: Settings › Your data › Choose what to export
-walk: sideways: Settings › Your data › Choose what to import
-walk: sideways: Settings › Your data › Transfer between devices
-walk: sideways: Settings › Your data › Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.
-walk: sideways: Settings › Your data › Bring in a .zip. Adds the homes and plants it has that aren't here
-walk: sideways: Settings › Your data › Plants as CSV. One row a plant, for a spreadsheet
-walk: sideways: Settings › Your data › Care journal as CSV. One row an entry, for a spreadsheet
-walk: sideways: Settings › Your data › What's stored
-walk: sideways: Settings › Backups
-walk: sideways: Settings › Backups › Backup folder, Not chosen
-walk: sideways: Settings › Backups › How often, Off
-walk: sideways: Settings › Backups › Keep, The newest 7
 walk: sideways: Settings › Backups › Password for backups
 walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › Back up now, Never
@@ -107,7 +92,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -130,4 +115,19 @@ walk: sideways: Settings › Privacy and security › Safety. 1 online › Queen
 walk: sideways: Settings › Privacy and security › Safety. 1 online › Add a source
 walk: sideways: Settings › Privacy and security › Safety. 1 online › Change the order
 walk: sideways: Settings › Privacy and security › Weather. 1 online
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
+walk: sideways: Settings › Privacy and security › Share privately
+walk: sideways: Settings › Privacy and security › Plain file names
+walk: sideways: Settings › Help
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+116 screenshots, 0 problems: out/report.md
 ```
