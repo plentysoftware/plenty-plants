@@ -2,27 +2,27 @@
 
 - commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165956
-- time: 2026-12-28T06:08:14Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52526756653
+- time: 2026-12-29T13:30:06Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell:exportReleaseConsumerProguardFiles
+> Task :app:processReleaseNavigationResources
 > Task :app:parseReleaseLocalResources
 > Task :app:generateReleaseRFile
-> Task :app:javaPreCompileRelease
-> Task :shell:prepareReleaseArtProfile
 > Task :shell:bundleLibCompileToJarRelease
-> Task :app:mergeReleaseArtProfile
+> Task :app:javaPreCompileRelease
 > Task :app:compileReleaseKotlin NO-SOURCE
 > Task :app:compileReleaseJavaWithJavac
+> Task :shell:prepareReleaseArtProfile
+> Task :app:mergeReleaseArtProfile
 > Task :app:mapReleaseSourceSetPaths
 > Task :shell:writeReleaseAarMetadata
-> Task :app:checkReleaseAarMetadata
 > Task :app:compileReleaseNavigationResources
+> Task :app:checkReleaseAarMetadata
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :shell:extractDeepLinksRelease
@@ -61,12 +61,12 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :shell:prepareLintJarForPublish
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:expandReleaseArtProfileWildcards
 > Task :shell:checkReleaseAarMetadata
 > Task :shell:extractDeepLinksForAarRelease
 > Task :shell:extractReleaseAnnotations
 > Task :shell:mergeReleaseConsumerProguardFiles
 > Task :shell:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
 > Task :shell:syncReleaseLibJars
 > Task :shell:bundleReleaseLocalLintAar
 > Task :shell:lintVitalAnalyzeRelease
@@ -96,7 +96,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798437252317.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798550203528.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-plants/plenty-plants/.household/plenty-connect/app/android/build/reports/problems/problems-report.html
 
@@ -106,7 +106,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 22s
+BUILD SUCCESSFUL in 55s
 83 actionable tasks: 83 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:6t504iWZ4OVaI9SU8GXmgWYYbV9uFS8_S94FLI04LYkI2cj4zQ", "dev_gggOlYGy.", "removed", null], ["s1:5tKNoKrOnjzoLBRzvYyNEGIoEbNqfS4eZkZwo9vpi-LiF_t3Oi0", "dev_Q6Ue6xiE.", "on", null], ["s1:_atsyZe78OVNz7QuEa-kvNjfexA7XEGqopL1cbccoWdRxO2WuTuKYupUk2s_EQIsnZ4Y8OeF", "dev_jpu4399J.", "on", null]], "records": {"planthomes": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}, "plants": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:c7yIqkgpXoHlTFflrH998e2WyQiokVfIz9S8XubwscR_NXYjpg", "dev_SdLnIsKW.", "removed", null], ["s1:xfae4maQHGICdlosoH9Wxrsgh2EfG32erdJkWdMf8N9gIaI6xb4", "dev_SGhqoJQM.", "on", null], ["s1:c5bWQKNGkVJyj4nQx6NKs_6WTUPGnQ7Smfnctsfu-dFszLAiwZpWTFo3za3txuD3SpLNZ3Mk", "dev_IJscWTDX.", "on", null]], "records": {"planthomes": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}, "plants": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}}}
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:6t504iWZ4OVaI9SU8GXmgWYYbV9uFS8_S94FLI04LYkI2cj4zQ", "dev_gggOlYGy.", "removed", null], ["s1:5tKNoKrOnjzoLBRzvYyNEGIoEbNqfS4eZkZwo9vpi-LiF_t3Oi0", "dev_Q6Ue6xiE.", "on", null], ["s1:_atsyZe78OVNz7QuEa-kvNjfexA7XEGqopL1cbccoWdRxO2WuTuKYupUk2s_EQIsnZ4Y8OeF", "dev_jpu4399J.", "on", null]], "records": {"planthomes": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}, "plants": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:c7yIqkgpXoHlTFflrH998e2WyQiokVfIz9S8XubwscR_NXYjpg", "dev_SdLnIsKW.", "removed", null], ["s1:xfae4maQHGICdlosoH9Wxrsgh2EfG32erdJkWdMf8N9gIaI6xb4", "dev_SGhqoJQM.", "on", null], ["s1:c5bWQKNGkVJyj4nQx6NKs_6WTUPGnQ7Smfnctsfu-dFszLAiwZpWTFo3za3txuD3SpLNZ3Mk", "dev_IJscWTDX.", "on", null]], "records": {"planthomes": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}, "plants": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}}}
 4 problems
 ```

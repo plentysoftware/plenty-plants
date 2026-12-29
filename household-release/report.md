@@ -91,14 +91,14 @@ Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:6t504iWZ4OVaI9SU8GXmgWYYbV9uFS8_S94FLI04LYkI2cj4zQ", "dev_gggOlYGy.", "removed", null], ["s1:5tKNoKrOnjzoLBRzvYyNEGIoEbNqfS4eZkZwo9vpi-LiF_t3Oi0", "dev_Q6Ue6xiE.", "on", null], ["s1:_atsyZe78OVNz7QuEa-kvNjfexA7XEGqopL1cbccoWdRxO2WuTuKYupUk2s_EQIsnZ4Y8OeF", "dev_jpu4399J.", "on", null]], "records": {"planthomes": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}, "plants": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:c7yIqkgpXoHlTFflrH998e2WyQiokVfIz9S8XubwscR_NXYjpg", "dev_SdLnIsKW.", "removed", null], ["s1:xfae4maQHGICdlosoH9Wxrsgh2EfG32erdJkWdMf8N9gIaI6xb4", "dev_SGhqoJQM.", "on", null], ["s1:c5bWQKNGkVJyj4nQx6NKs_6WTUPGnQ7Smfnctsfu-dFszLAiwZpWTFo3za3txuD3SpLNZ3Mk", "dev_IJscWTDX.", "on", null]], "records": {"planthomes": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}, "plants": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}}}
 
 - screenshots allowed in org.plentysoftware.plants before its first start (su)
 
 ![reinstalled: first open 1](shots/020-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:6t504iWZ4OVaI9SU8GXmgWYYbV9uFS8_S94FLI04LYkI2cj4zQ", "dev_gggOlYGy.", "removed", null], ["s1:5tKNoKrOnjzoLBRzvYyNEGIoEbNqfS4eZkZwo9vpi-LiF_t3Oi0", "dev_Q6Ue6xiE.", "on", null], ["s1:_atsyZe78OVNz7QuEa-kvNjfexA7XEGqopL1cbccoWdRxO2WuTuKYupUk2s_EQIsnZ4Y8OeF", "dev_jpu4399J.", "on", null]], "records": {"planthomes": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}, "plants": {"dev_Q6Ue6xiE.": 1, "dev_gggOlYGy.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:c7yIqkgpXoHlTFflrH998e2WyQiokVfIz9S8XubwscR_NXYjpg", "dev_SdLnIsKW.", "removed", null], ["s1:xfae4maQHGICdlosoH9Wxrsgh2EfG32erdJkWdMf8N9gIaI6xb4", "dev_SGhqoJQM.", "on", null], ["s1:c5bWQKNGkVJyj4nQx6NKs_6WTUPGnQ7Smfnctsfu-dFszLAiwZpWTFo3za3txuD3SpLNZ3Mk", "dev_IJscWTDX.", "on", null]], "records": {"planthomes": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}, "plants": {"dev_SGhqoJQM.": 1, "dev_SdLnIsKW.": 1}}}
 
 ![reinstalled: main screen](shots/021-reinstalled-main-screen.png)  
 reinstalled: main screen
