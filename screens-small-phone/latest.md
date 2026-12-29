@@ -1,38 +1,15 @@
-# screens-small-phone: cancelled
+# screens-small-phone: success
 
 - commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165567
-- time: 2026-12-28T06:46:01Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52526749183
+- time: 2026-12-29T14:12:44Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Recycle bin › Cancel
-walk: small-phone: Settings › Homes and spots
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Share this home. With its plants
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Send to a phone nearby
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Bedroom. Medium light
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
-walk: small-phone: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Add a spot
-walk: small-phone: Settings › Homes and spots › Add a home
-walk: small-phone: Settings › Homes and spots › Add a home › Town, Skip for now
-walk: small-phone: Settings › Homes and spots › Add a home › Tropical
-walk: small-phone: Settings › Homes and spots › Add a home › Subtropical
-walk: small-phone: Settings › Homes and spots › Add a home › Temperate
-walk: small-phone: Settings › Homes and spots › Add a home › Arid
-walk: small-phone: Settings › Homes and spots › Add a home › Cool
-walk: small-phone: Settings › Homes and spots › Add a home › Show this home on Today
-walk: small-phone: Settings › Homes and spots › Add a home › Add
-walk: small-phone: Settings › Plants and care
-walk: small-phone: Settings › Plants and care › Follow the seasons
-walk: small-phone: Settings › Plants and care › Follow the weather
-walk: small-phone: Settings › Plants and care › Rain that counts as a watering, 6 mm
 walk: small-phone: Settings › Plants and care › A hot day, 33°
 walk: small-phone: Settings › Plants and care › Dogs
 walk: small-phone: Settings › Plants and care › Cats
@@ -126,8 +103,31 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Identify. 3 online
+walk: small-phone: Settings › Privacy and security › Diagnose. 1 online
+walk: small-phone: Settings › Privacy and security › Plant info and care. 2 online
+walk: small-phone: Settings › Privacy and security › Safety. 1 online
+walk: small-phone: Settings › Privacy and security › Weather. 1 online
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Privacy and security › Share privately
+walk: small-phone: Settings › Privacy and security › Plain file names
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+157 screenshots, 0 problems: out/report.md
 ```

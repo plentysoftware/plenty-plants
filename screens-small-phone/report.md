@@ -57,7 +57,7 @@ The app's language: en-AU.
   - Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.: opened another app or Android's own screen
   - Bring in a .zip. Adds the homes and plants it has that aren't here: opened another app or Android's own screen
   - Plants as CSV. One row a plant, for a spreadsheet: opened another app or Android's own screen
-  - Care journal as CSV. One row an entry, for a spreadsheet: did nothing on screen
+  - Care journal as CSV. One row an entry, for a spreadsheet: opened another app or Android's own screen
 - `025.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
 - `026.png` small-phone: Settings › Backups
@@ -233,110 +233,111 @@ The app's language: en-AU.
   - Widget style, Match the app: opened a dialog
 - `105.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-  - App colour: did nothing on screen
-- `106.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `106.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `107.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `107.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `108.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `108.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `109.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `109.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `110.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `110.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `111.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `111.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `112.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `112.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `113.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `113.png` small-phone: Settings › Accessibility
+- `114.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `114.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `115.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `115.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `116.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `116.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `117.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `117.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `118.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `118.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `119.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `119.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `120.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `120.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `121.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `121.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `122.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `122.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `123.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `123.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `124.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `124.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `125.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `125.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `126.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `126.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `127.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `127.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `128.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `128.png` small-phone: Settings › Language and region
+- `129.png` small-phone: Settings › Language and region
   - Language and region: opened Language and region
-- `129.png` small-phone: Settings › Language and region › Language, English (over the page)
+- `130.png` small-phone: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `130.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `131.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `131.png` small-phone: Settings › Language and region › Format
+- `132.png` small-phone: Settings › Language and region › Format
   - Format: opened Format
-- `132.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `133.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `133.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `134.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `134.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `135.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `135.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `136.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `136.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `137.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `137.png` small-phone: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (over the page)
-  - Date format, Region default: 20/12/2026: opened a dialog
-- `138.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `138.png` small-phone: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (over the page)
+  - Date format, Region default: 29/12/2026: opened a dialog
+- `139.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `139.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `140.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `140.png` small-phone: Settings › Format
+- `141.png` small-phone: Settings › Format
   - Format: opened Format
-- `141.png` small-phone: Settings › Privacy and security
+- `142.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `142.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+- `143.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `143.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+- `144.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `144.png` small-phone: Settings › Privacy and security › Identify. 3 online
+- `145.png` small-phone: Settings › Privacy and security › Identify. 3 online
   - Identify. 3 online: opened Identify
-- `145.png` small-phone: Settings › Privacy and security › Diagnose. 1 online
+- `146.png` small-phone: Settings › Privacy and security › Diagnose. 1 online
   - Diagnose. 1 online: opened Diagnose
-- `146.png` small-phone: Settings › Privacy and security › Plant info and care. 2 online
+- `147.png` small-phone: Settings › Privacy and security › Plant info and care. 2 online
   - Plant info and care. 2 online: opened Plant info and care
-- `147.png` small-phone: Settings › Privacy and security › Safety. 1 online
+- `148.png` small-phone: Settings › Privacy and security › Safety. 1 online
   - Safety. 1 online: opened Safety
-- `148.png` small-phone: Settings › Privacy and security › Weather. 1 online
+- `149.png` small-phone: Settings › Privacy and security › Weather. 1 online
   - Weather. 1 online: opened Weather
-- `149.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+- `150.png` small-phone: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched (no change shown), then back
-- `150.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `151.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `151.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+- `152.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `152.png` small-phone: Settings › Privacy and security › Share privately (switched)
+- `153.png` small-phone: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `153.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+- `154.png` small-phone: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
   - Help: did nothing on screen
-- `154.png` small-phone: Settings › About
+- `155.png` small-phone: Settings › About
   - About: opened About
-- `155.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `156.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `156.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+- `157.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
