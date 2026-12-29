@@ -91,14 +91,14 @@ Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:LbmUlNgoT-IIobDPdTvXWMRl0nuuaSpoGYj9N_wptS_ztyO2RA", "dev_eyg8c0Ji.", "removed", null], ["s1:hVh03CAY1RhIjaRtHuV1J8Wqr-RJFc4NrVxz6bEfmrdsfVvcQx4", "dev_zYTPCXyL.", "on", null], ["s1:k6VCdxFOS_pGu6gL08QC_oTmyuwbbmYhvAU3JADr0zG0qWTCqBpgOhGqxtFuVrButY7pI3HF", "dev_MFEUnyV2.", "on", null]], "records": {"planthomes": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}, "plants": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:FZ5ZgnEjit0ugNJPEDW-E9Dc4AN9dIWB-6b9MyiapdlkxUfwAg", "dev_EBKSbdxH.", "removed", null], ["s1:_wM76e1xOujuyBjcfSiwP2WVzEB1b2bKYewSc4-C6RsLSNoxKgg", "dev_AT561dQK.", "on", null], ["s1:48NYkLRH5zuAZpEPeXIeViNugdtnNtxYbS65oKZDBX30ycr2qmsABzrsWzFEYPf4eEytZDEO", "dev_jElletkK.", "on", null]], "records": {"planthomes": {"dev_AT561dQK.": 1, "dev_EBKSbdxH.": 1}, "plants": {"dev_AT561dQK.": 1, "dev_EBKSbdxH.": 1}}}
 
 - screenshots allowed in org.plentysoftware.plants.debug before its first start (run-as)
 
 ![reinstalled: first open 1](shots/020-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:LbmUlNgoT-IIobDPdTvXWMRl0nuuaSpoGYj9N_wptS_ztyO2RA", "dev_eyg8c0Ji.", "removed", null], ["s1:hVh03CAY1RhIjaRtHuV1J8Wqr-RJFc4NrVxz6bEfmrdsfVvcQx4", "dev_zYTPCXyL.", "on", null], ["s1:k6VCdxFOS_pGu6gL08QC_oTmyuwbbmYhvAU3JADr0zG0qWTCqBpgOhGqxtFuVrButY7pI3HF", "dev_MFEUnyV2.", "on", null]], "records": {"planthomes": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}, "plants": {"dev_eyg8c0Ji.": 1, "dev_zYTPCXyL.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:FZ5ZgnEjit0ugNJPEDW-E9Dc4AN9dIWB-6b9MyiapdlkxUfwAg", "dev_EBKSbdxH.", "removed", null], ["s1:_wM76e1xOujuyBjcfSiwP2WVzEB1b2bKYewSc4-C6RsLSNoxKgg", "dev_AT561dQK.", "on", null], ["s1:48NYkLRH5zuAZpEPeXIeViNugdtnNtxYbS65oKZDBX30ycr2qmsABzrsWzFEYPf4eEytZDEO", "dev_jElletkK.", "on", null]], "records": {"planthomes": {"dev_AT561dQK.": 1, "dev_EBKSbdxH.": 1}, "plants": {"dev_AT561dQK.": 1, "dev_EBKSbdxH.": 1}}}
 
 ![reinstalled: main screen](shots/021-reinstalled-main-screen.png)  
 reinstalled: main screen
