@@ -1,49 +1,15 @@
-# screens-large-text: cancelled
+# screens-large-text: success
 
 - commit: e76c21b3f4f46c05fdb3a5bb22f267dc2b19bb36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52233165567
-- time: 2026-12-28T06:45:55Z
+- run: https://github.com/plentysoftware/plenty-plants/actions/runs/52526749183
+- time: 2026-12-29T14:18:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Your data
-walk: large-text: Settings › Your data › Choose what to export
-walk: large-text: Settings › Your data › Choose what to import
-walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
-walk: large-text: Settings › Your data › Transfer between devices › Share
-walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: large-text: Settings › Your data › Transfer between devices › From a file
-walk: large-text: Settings › Your data › Everything as a .zip. Homes, plants, journals, progress and photos. Plants (and 0.20.4) can bring it back in.
-walk: large-text: Settings › Your data › Bring in a .zip. Adds the homes and plants it has that aren't here
-walk: large-text: Settings › Your data › Plants as CSV. One row a plant, for a spreadsheet
-walk: large-text: Settings › Your data › Care journal as CSV. One row an entry, for a spreadsheet
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Backups › Backup folder, Not chosen
-walk: large-text: Settings › Backups › How often, Off
-walk: large-text: Settings › Backups › Keep, The newest 7
-walk: large-text: Settings › Backups › Password for backups
-walk: large-text: Settings › Backups › Back up now, Never
-walk: large-text: Settings › Recycle bin
-walk: large-text: Settings › Recycle bin › Use the recycle bin
-walk: large-text: Settings › Recycle bin › Cancel
-walk: large-text: Settings › Homes and spots
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Edit this home. Name, town, climate
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Share this home. With its plants
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Send to a phone nearby
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Lounge. Bright, indirect · 3,200 lux
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Bedroom. Medium light
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Back patio. Full sun · Outdoors
-walk: large-text: Settings › Homes and spots › Home. Canberra, Queensland · 6 plants · 3 spots › Add a spot
-walk: large-text: Settings › Homes and spots › Add a home
-walk: large-text: Settings › Homes and spots › Add a home › Town, Skip for now
-walk: large-text: Settings › Homes and spots › Add a home › Tropical
 walk: large-text: Settings › Homes and spots › Add a home › Subtropical
 walk: large-text: Settings › Homes and spots › Add a home › Temperate
 walk: large-text: Settings › Homes and spots › Add a home › Arid
@@ -127,7 +93,41 @@ walk: large-text: Settings › Format › Temperature, Region default: Celsius (
 walk: large-text: Settings › Format › Currency, Region default: AUD
 walk: large-text: Settings › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Format › Date format, Region default: 28/12/2026
+walk: large-text: Settings › Format › Date format, Region default: 29/12/2026
 walk: large-text: Settings › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Identify. 3 online
+walk: large-text: Settings › Privacy and security › Diagnose. 1 online
+walk: large-text: Settings › Privacy and security › Plant info and care. 2 online
+walk: large-text: Settings › Privacy and security › Safety. 1 online
+walk: large-text: Settings › Privacy and security › Weather. 1 online
+walk: large-text: Settings › Privacy and security › Weather. 1 online › Open-Meteo
+walk: large-text: Settings › Privacy and security › Weather. 1 online › Add a source
+walk: large-text: Settings › Privacy and security › Weather. 1 online › Change the order
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › How does Plants know when to water?
+walk: large-text: Settings › Help › How does Identify a plant work?
+walk: large-text: Settings › Help › Is my plant safe for pets and kids?
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+136 screenshots, 0 problems: out/report.md
 ```
