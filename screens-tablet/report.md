@@ -253,92 +253,93 @@ The app's language: en-AU.
   - Style, Plenty: opened a dialog
 - `116.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-  - Spacing, Normal: did nothing on screen
-- `117.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `117.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `118.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `118.png` tablet: Settings › Accessibility
+- `119.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `119.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `120.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `120.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `121.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `121.png` tablet: Settings › Accessibility › Bold text (switched)
+- `122.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `122.png` tablet: Settings › Accessibility › High contrast (switched)
+- `123.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `123.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `124.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `124.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `125.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `125.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `126.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `126.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `127.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `127.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `128.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `128.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `129.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `129.png` tablet: Settings › Accessibility › No swiping (switched)
+- `130.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `130.png` tablet: Settings › Accessibility › Less motion (switched)
+- `131.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `131.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `132.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `132.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `133.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `133.png` tablet: Settings › Language and region
+- `134.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `134.png` tablet: Settings › Language and region › Language, English (over the page)
+- `135.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `135.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+- `136.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
   - Region, As the phone: Australia: opened a list of 13 choices
-- `136.png` tablet: Settings › Language and region › Format
+- `137.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `137.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `138.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `138.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `139.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `139.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+- `140.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `140.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `141.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `141.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `142.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `142.png` tablet: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
-  - Date format, Region default: 20/12/2026: opened a list of 9 choices
-- `143.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `143.png` tablet: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (a list of 9)
+  - Date format, Region default: 29/12/2026: opened a list of 9 choices
+- `144.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `144.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `145.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `145.png` tablet: Settings › Format
+- `146.png` tablet: Settings › Format
   - Format: opened Format
-- `146.png` tablet: Settings › Privacy and security
+- `147.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `147.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `148.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `148.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `149.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `149.png` tablet: Settings › Privacy and security › Identify. 3 online
+- `150.png` tablet: Settings › Privacy and security › Identify. 3 online
   - Identify. 3 online: opened Identify
-- `150.png` tablet: Settings › Privacy and security › Diagnose. 1 online
+- `151.png` tablet: Settings › Privacy and security › Diagnose. 1 online
   - Diagnose. 1 online: opened Diagnose
-- `151.png` tablet: Settings › Privacy and security › Plant info and care. 2 online
+- `152.png` tablet: Settings › Privacy and security › Plant info and care. 2 online
   - Plant info and care. 2 online: opened Plant info and care
-- `152.png` tablet: Settings › Privacy and security › Safety. 1 online
+- `153.png` tablet: Settings › Privacy and security › Safety. 1 online
   - Safety. 1 online: opened Safety
-- `153.png` tablet: Settings › Privacy and security › Weather. 1 online
+- `154.png` tablet: Settings › Privacy and security › Weather. 1 online
   - Weather. 1 online: opened Weather
-- `154.png` tablet: Settings › Privacy and security › Offline mode (switched)
+- `155.png` tablet: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `155.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `156.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
   - What this app sent. Nothing this month: did nothing on screen
-- `156.png` tablet: Settings › Privacy and security › Share privately (switched)
+- `157.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `157.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `158.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `158.png` tablet: Settings › Help
+- `159.png` tablet: Settings › Help
   - Help: opened Help
   - How does Plants know when to water?: did nothing on screen
   - How does Identify a plant work?: did nothing on screen
@@ -348,11 +349,11 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `159.png` tablet: Settings › About
+- `160.png` tablet: Settings › About
   - About: opened About
-- `160.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `161.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `161.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `162.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
